@@ -1,0 +1,22 @@
+[0.926s] Invoking command in '/home/tianpeng/Grace/ros2_ws/src/python_parameters': PYTHONPATH=/home/tianpeng/Grace/ros2_ws/build/python_parameters/prefix_override:/home/tianpeng/Grace/ros2_ws/install/python_parameters/lib/python3.8/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/python_parameters build --build-base /home/tianpeng/Grace/ros2_ws/build/python_parameters/build install --record /home/tianpeng/Grace/ros2_ws/build/python_parameters/install.log --install-scripts $base/lib/python_parameters --single-version-externally-managed
+[1.234s] running egg_info
+[1.235s] writing ../../build/python_parameters/python_parameters.egg-info/PKG-INFO
+[1.235s] writing dependency_links to ../../build/python_parameters/python_parameters.egg-info/dependency_links.txt
+[1.236s] writing entry points to ../../build/python_parameters/python_parameters.egg-info/entry_points.txt
+[1.236s] writing requirements to ../../build/python_parameters/python_parameters.egg-info/requires.txt
+[1.236s] writing top-level names to ../../build/python_parameters/python_parameters.egg-info/top_level.txt
+[1.275s] reading manifest file '../../build/python_parameters/python_parameters.egg-info/SOURCES.txt'
+[1.276s] writing manifest file '../../build/python_parameters/python_parameters.egg-info/SOURCES.txt'
+[1.276s] running build
+[1.277s] running build_py
+[1.277s] running install
+[1.277s] running install_lib
+[1.280s] running install_data
+[1.281s] copying launch/python_parameters_launch.py -> /home/tianpeng/Grace/ros2_ws/install/python_parameters/share/python_parameters
+[1.282s] running install_egg_info
+[1.285s] removing '/home/tianpeng/Grace/ros2_ws/install/python_parameters/lib/python3.8/site-packages/python_parameters-0.0.0-py3.8.egg-info' (and everything under it)
+[1.285s] Copying ../../build/python_parameters/python_parameters.egg-info to /home/tianpeng/Grace/ros2_ws/install/python_parameters/lib/python3.8/site-packages/python_parameters-0.0.0-py3.8.egg-info
+[1.287s] running install_scripts
+[1.305s] Installing minimal_param_node script to /home/tianpeng/Grace/ros2_ws/install/python_parameters/lib/python_parameters
+[1.306s] writing list of installed files to '/home/tianpeng/Grace/ros2_ws/build/python_parameters/install.log'
+[1.342s] Invoked command in '/home/tianpeng/Grace/ros2_ws/src/python_parameters' returned '0': PYTHONPATH=/home/tianpeng/Grace/ros2_ws/build/python_parameters/prefix_override:/home/tianpeng/Grace/ros2_ws/install/python_parameters/lib/python3.8/site-packages:${PYTHONPATH} /usr/bin/python3 setup.py egg_info --egg-base ../../build/python_parameters build --build-base /home/tianpeng/Grace/ros2_ws/build/python_parameters/build install --record /home/tianpeng/Grace/ros2_ws/build/python_parameters/install.log --install-scripts $base/lib/python_parameters --single-version-externally-managed

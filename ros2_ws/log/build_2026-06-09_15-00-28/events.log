@@ -1,0 +1,368 @@
+[0.000000] (-) TimerEvent: {}
+[0.001243] (my_package) JobQueued: {'identifier': 'my_package', 'dependencies': OrderedDict()}
+[0.001444] (turtlesim) JobQueued: {'identifier': 'turtlesim', 'dependencies': OrderedDict()}
+[0.001512] (my_package) JobStarted: {'identifier': 'my_package'}
+[0.022222] (turtlesim) JobStarted: {'identifier': 'turtlesim'}
+[0.098797] (-) TimerEvent: {}
+[0.199551] (-) TimerEvent: {}
+[0.300104] (-) TimerEvent: {}
+[0.401039] (-) TimerEvent: {}
+[0.436963] (turtlesim) JobProgress: {'identifier': 'turtlesim', 'progress': 'cmake'}
+[0.438744] (turtlesim) JobProgress: {'identifier': 'turtlesim', 'progress': 'build'}
+[0.440207] (turtlesim) Command: {'cmd': ['/opt/cmake-3.29.3/bin/cmake', '--build', '/home/tianpeng/Grace/ros2_ws/build/turtlesim', '--', '-j8', '-l8'], 'cwd': '/home/tianpeng/Grace/ros2_ws/build/turtlesim', 'env': OrderedDict([('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'tianpeng'), ('SSH_AGENT_PID', '4597'), ('XDG_SESSION_TYPE', 'x11'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/foxy/opt/yaml_cpp_vendor/lib:/opt/ros/foxy/opt/rviz_ogre_vendor/lib:/opt/ros/foxy/lib/x86_64-linux-gnu:/opt/ros/foxy/lib'), ('HOME', '/home/tianpeng'), ('OLDPWD', '/home/tianpeng/Grace/ros2_ws/src'), ('DESKTOP_SESSION', 'ubuntu'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('MANAGERPID', '4412'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('IM_CONFIG_PHASE', '1'), ('COLCON_PREFIX_PATH', '/home/tianpeng/turtlebot3_ws/src/install:/home/tianpeng/turtlebot3_ws/install'), ('CSW_PYTHON', 'python3'), ('ROS_DISTRO', 'foxy'), ('LOGNAME', 'tianpeng'), ('JOURNAL_STREAM', '8:73112'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'tianpeng'), ('TERM', 'xterm-256color'), ('GAZEBO_MODEL_PATH', ':/home/tianpeng/turtlebot3_ws/src/dist_bo/models:/home/tianpeng/turtlebot3_ws/src/dist_bo/models'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/opt/cmake-3.29.3/bin:/opt/cmake-3.29.3/bin:/opt/ros/foxy/bin:/home/tianpeng/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('SESSION_MANAGER', 'local/tianpeng-Lenovo-ideapad-720S-13ARR:@/tmp/.ICE-unix/4657,unix/tianpeng-Lenovo-ideapad-720S-13ARR:/tmp/.ICE-unix/4657'), ('INVOCATION_ID', '3f057e36c5dd4156b88fb8c6af41d485'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_TERMINAL_SCREEN', '/org/gnome/Terminal/screen/afb5e476_4904_4898_b057_dcfeb15d942c'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'en_US.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('GNOME_TERMINAL_SERVICE', ':1.229'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('ROS_DOMAIN_ID', '30'), ('AMENT_PREFIX_PATH', '/home/tianpeng/turtlebot3_ws/src/install/goal_publisher:/home/tianpeng/turtlebot3_ws/src/install/fim_track_2:/home/tianpeng/turtlebot3_ws/src/install/dist_bo:/home/tianpeng/turtlebot3_ws/install/goal_publisher:/opt/ros/foxy'), ('SHELL', '/bin/bash'), ('QT_ACCESSIBILITY', '1'), ('ROS_MASTER_URI', 'http://localhost:11311'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/tianpeng/Grace/ros2_ws/build/turtlesim'), ('TURTLEBOT3_MODEL', 'burger'), ('LC_ALL', 'en_US.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/tianpeng/turtlebot3_ws/src/build/goal_publisher:/home/tianpeng/turtlebot3_ws/src/install/goal_publisher/lib/python3.8/site-packages:/home/tianpeng/turtlebot3_ws/src/build/fim_track_2:/home/tianpeng/turtlebot3_ws/src/install/fim_track_2/lib/python3.8/site-packages:/home/tianpeng/turtlebot3_ws/src/build/dist_bo:/home/tianpeng/turtlebot3_ws/src/install/dist_bo/lib/python3.8/site-packages:/home/tianpeng/turtlebot3_ws/build/goal_publisher:/home/tianpeng/turtlebot3_ws/install/goal_publisher/lib/python3.8/site-packages:/opt/ros/foxy/lib/python3.8/site-packages'), ('ROS_HOSTNAME', 'localhost'), ('COLCON', '1'), ('VTE_VERSION', '6003'), ('CMAKE_PREFIX_PATH', '/home/tianpeng/turtlebot3_ws/src/install/goal_publisher:/home/tianpeng/turtlebot3_ws/src/install/fim_track_2:/home/tianpeng/turtlebot3_ws/src/install/dist_bo:/home/tianpeng/turtlebot3_ws/install/goal_publisher:/opt/ros/foxy')]), 'shell': False}
+[0.494646] (turtlesim) StdoutLine: {'line': b'[ 10%] Built target turtlesim__rosidl_generator_c\n'}
+[0.497927] (turtlesim) StdoutLine: {'line': b'[ 11%] Built target turtlesim__cpp\n'}
+[0.501178] (-) TimerEvent: {}
+[0.518515] (turtlesim) StdoutLine: {'line': b'[ 22%] Built target turtlesim__rosidl_typesupport_introspection_c\n'}
+[0.519705] (turtlesim) StdoutLine: {'line': b'[ 31%] Built target turtlesim__rosidl_typesupport_c\n'}
+[0.523052] (turtlesim) StdoutLine: {'line': b'[ 41%] Built target turtlesim__rosidl_typesupport_cpp\n'}
+[0.525990] (turtlesim) StdoutLine: {'line': b'[ 51%] Built target turtlesim__rosidl_typesupport_introspection_cpp\n'}
+[0.536443] (turtlesim) StdoutLine: {'line': b'[ 61%] Built target turtlesim__rosidl_typesupport_fastrtps_cpp\n'}
+[0.565726] (turtlesim) StdoutLine: {'line': b'[ 71%] Built target turtlesim__rosidl_typesupport_fastrtps_c\n'}
+[0.586330] (turtlesim) StdoutLine: {'line': b'[ 71%] Built target turtlesim\n'}
+[0.601284] (-) TimerEvent: {}
+[0.609191] (turtlesim) StdoutLine: {'line': b'[ 72%] Built target turtlesim__py\n'}
+[0.612370] (turtlesim) StdoutLine: {'line': b'[ 74%] Built target turtle_teleop_key\n'}
+[0.615064] (turtlesim) StdoutLine: {'line': b'[ 76%] Built target mimic\n'}
+[0.619085] (turtlesim) StdoutLine: {'line': b'[ 78%] Built target draw_square\n'}
+[0.637336] (turtlesim) StdoutLine: {'line': b'[ 87%] Built target turtlesim__python\n'}
+[0.657418] (turtlesim) StdoutLine: {'line': b'[ 89%] Built target turtlesim__rosidl_typesupport_introspection_c__pyext\n'}
+[0.659606] (turtlesim) StdoutLine: {'line': b'[ 95%] Built target turtlesim_node\n'}
+[0.660673] (turtlesim) StdoutLine: {'line': b'[100%] Built target turtlesim__rosidl_typesupport_fastrtps_c__pyext\n'}
+[0.660912] (turtlesim) StdoutLine: {'line': b'[100%] Built target turtlesim__rosidl_typesupport_c__pyext\n'}
+[0.672925] (turtlesim) CommandEnded: {'returncode': 0}
+[0.701440] (-) TimerEvent: {}
+[0.801878] (-) TimerEvent: {}
+[0.902214] (-) TimerEvent: {}
+[1.002561] (-) TimerEvent: {}
+[1.089123] (turtlesim) JobProgress: {'identifier': 'turtlesim', 'progress': 'install'}
+[1.103290] (-) TimerEvent: {}
+[1.111389] (turtlesim) Command: {'cmd': ['/opt/cmake-3.29.3/bin/cmake', '--install', '/home/tianpeng/Grace/ros2_ws/build/turtlesim'], 'cwd': '/home/tianpeng/Grace/ros2_ws/build/turtlesim', 'env': OrderedDict([('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'tianpeng'), ('SSH_AGENT_PID', '4597'), ('XDG_SESSION_TYPE', 'x11'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/foxy/opt/yaml_cpp_vendor/lib:/opt/ros/foxy/opt/rviz_ogre_vendor/lib:/opt/ros/foxy/lib/x86_64-linux-gnu:/opt/ros/foxy/lib'), ('HOME', '/home/tianpeng'), ('OLDPWD', '/home/tianpeng/Grace/ros2_ws/src'), ('DESKTOP_SESSION', 'ubuntu'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('MANAGERPID', '4412'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('IM_CONFIG_PHASE', '1'), ('COLCON_PREFIX_PATH', '/home/tianpeng/turtlebot3_ws/src/install:/home/tianpeng/turtlebot3_ws/install'), ('CSW_PYTHON', 'python3'), ('ROS_DISTRO', 'foxy'), ('LOGNAME', 'tianpeng'), ('JOURNAL_STREAM', '8:73112'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'tianpeng'), ('TERM', 'xterm-256color'), ('GAZEBO_MODEL_PATH', ':/home/tianpeng/turtlebot3_ws/src/dist_bo/models:/home/tianpeng/turtlebot3_ws/src/dist_bo/models'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/opt/cmake-3.29.3/bin:/opt/cmake-3.29.3/bin:/opt/ros/foxy/bin:/home/tianpeng/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('SESSION_MANAGER', 'local/tianpeng-Lenovo-ideapad-720S-13ARR:@/tmp/.ICE-unix/4657,unix/tianpeng-Lenovo-ideapad-720S-13ARR:/tmp/.ICE-unix/4657'), ('INVOCATION_ID', '3f057e36c5dd4156b88fb8c6af41d485'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_TERMINAL_SCREEN', '/org/gnome/Terminal/screen/afb5e476_4904_4898_b057_dcfeb15d942c'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'en_US.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('GNOME_TERMINAL_SERVICE', ':1.229'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('ROS_DOMAIN_ID', '30'), ('AMENT_PREFIX_PATH', '/home/tianpeng/turtlebot3_ws/src/install/goal_publisher:/home/tianpeng/turtlebot3_ws/src/install/fim_track_2:/home/tianpeng/turtlebot3_ws/src/install/dist_bo:/home/tianpeng/turtlebot3_ws/install/goal_publisher:/opt/ros/foxy'), ('SHELL', '/bin/bash'), ('QT_ACCESSIBILITY', '1'), ('ROS_MASTER_URI', 'http://localhost:11311'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/tianpeng/Grace/ros2_ws/build/turtlesim'), ('TURTLEBOT3_MODEL', 'burger'), ('LC_ALL', 'en_US.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/tianpeng/turtlebot3_ws/src/build/goal_publisher:/home/tianpeng/turtlebot3_ws/src/install/goal_publisher/lib/python3.8/site-packages:/home/tianpeng/turtlebot3_ws/src/build/fim_track_2:/home/tianpeng/turtlebot3_ws/src/install/fim_track_2/lib/python3.8/site-packages:/home/tianpeng/turtlebot3_ws/src/build/dist_bo:/home/tianpeng/turtlebot3_ws/src/install/dist_bo/lib/python3.8/site-packages:/home/tianpeng/turtlebot3_ws/build/goal_publisher:/home/tianpeng/turtlebot3_ws/install/goal_publisher/lib/python3.8/site-packages:/opt/ros/foxy/lib/python3.8/site-packages'), ('ROS_HOSTNAME', 'localhost'), ('COLCON', '1'), ('VTE_VERSION', '6003'), ('CMAKE_PREFIX_PATH', '/home/tianpeng/turtlebot3_ws/src/install/goal_publisher:/home/tianpeng/turtlebot3_ws/src/install/fim_track_2:/home/tianpeng/turtlebot3_ws/src/install/dist_bo:/home/tianpeng/turtlebot3_ws/install/goal_publisher:/opt/ros/foxy')]), 'shell': False}
+[1.118812] (turtlesim) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[1.125094] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/ament_index/resource_index/rosidl_interfaces/turtlesim\n'}
+[1.126560] (my_package) Command: {'cmd': ['/usr/bin/python3', 'setup.py', 'egg_info', '--egg-base', '../../build/my_package', 'build', '--build-base', '/home/tianpeng/Grace/ros2_ws/build/my_package/build', 'install', '--record', '/home/tianpeng/Grace/ros2_ws/build/my_package/install.log', '--install-scripts', '$base/lib/my_package', '--single-version-externally-managed'], 'cwd': '/home/tianpeng/Grace/ros2_ws/src/my_package', 'env': {'GJS_DEBUG_TOPICS': 'JS ERROR;JS LOG', 'LESSOPEN': '| /usr/bin/lesspipe %s', 'USER': 'tianpeng', 'SSH_AGENT_PID': '4597', 'XDG_SESSION_TYPE': 'x11', 'SHLVL': '1', 'LD_LIBRARY_PATH': '/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/foxy/opt/yaml_cpp_vendor/lib:/opt/ros/foxy/opt/rviz_ogre_vendor/lib:/opt/ros/foxy/lib/x86_64-linux-gnu:/opt/ros/foxy/lib', 'HOME': '/home/tianpeng', 'OLDPWD': '/home/tianpeng/Grace/ros2_ws/src', 'DESKTOP_SESSION': 'ubuntu', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'MANAGERPID': '4412', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'IM_CONFIG_PHASE': '1', 'COLCON_PREFIX_PATH': '/home/tianpeng/turtlebot3_ws/src/install:/home/tianpeng/turtlebot3_ws/install', 'CSW_PYTHON': 'python3', 'ROS_DISTRO': 'foxy', 'LOGNAME': 'tianpeng', 'JOURNAL_STREAM': '8:73112', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'XDG_SESSION_CLASS': 'user', 'USERNAME': 'tianpeng', 'TERM': 'xterm-256color', 'GAZEBO_MODEL_PATH': ':/home/tianpeng/turtlebot3_ws/src/dist_bo/models:/home/tianpeng/turtlebot3_ws/src/dist_bo/models', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'ROS_LOCALHOST_ONLY': '0', 'WINDOWPATH': '2', 'PATH': '/opt/cmake-3.29.3/bin:/opt/cmake-3.29.3/bin:/opt/ros/foxy/bin:/home/tianpeng/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin', 'SESSION_MANAGER': 'local/tianpeng-Lenovo-ideapad-720S-13ARR:@/tmp/.ICE-unix/4657,unix/tianpeng-Lenovo-ideapad-720S-13ARR:/tmp/.ICE-unix/4657', 'INVOCATION_ID': '3f057e36c5dd4156b88fb8c6af41d485', 'XDG_MENU_PREFIX': 'gnome-', 'GNOME_TERMINAL_SCREEN': '/org/gnome/Terminal/screen/afb5e476_4904_4898_b057_dcfeb15d942c', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':0', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'XMODIFIERS': '@im=ibus', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/gdm/Xauthority', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:', 'GNOME_TERMINAL_SERVICE': ':1.229', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'ROS_DOMAIN_ID': '30', 'AMENT_PREFIX_PATH': '/home/tianpeng/turtlebot3_ws/src/install/goal_publisher:/home/tianpeng/turtlebot3_ws/src/install/fim_track_2:/home/tianpeng/turtlebot3_ws/src/install/dist_bo:/home/tianpeng/turtlebot3_ws/install/goal_publisher:/opt/ros/foxy', 'SHELL': '/bin/bash', 'QT_ACCESSIBILITY': '1', 'ROS_MASTER_URI': 'http://localhost:11311', 'GDMSESSION': 'ubuntu', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'GPG_AGENT_INFO': '/run/user/1000/gnupg/S.gpg-agent:0:1', 'GJS_DEBUG_OUTPUT': 'stderr', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/tianpeng/Grace/ros2_ws/build/my_package', 'TURTLEBOT3_MODEL': 'burger', 'LC_ALL': 'en_US.UTF-8', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'XDG_DATA_DIRS': '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'PYTHONPATH': '/home/tianpeng/Grace/ros2_ws/build/my_package/prefix_override:/home/tianpeng/Grace/ros2_ws/install/my_package/lib/python3.8/site-packages:/home/tianpeng/turtlebot3_ws/src/build/goal_publisher:/home/tianpeng/turtlebot3_ws/src/install/goal_publisher/lib/python3.8/site-packages:/home/tianpeng/turtlebot3_ws/src/build/fim_track_2:/home/tianpeng/turtlebot3_ws/src/install/fim_track_2/lib/python3.8/site-packages:/home/tianpeng/turtlebot3_ws/src/build/dist_bo:/home/tianpeng/turtlebot3_ws/src/install/dist_bo/lib/python3.8/site-packages:/home/tianpeng/turtlebot3_ws/build/goal_publisher:/home/tianpeng/turtlebot3_ws/install/goal_publisher/lib/python3.8/site-packages:/opt/ros/foxy/lib/python3.8/site-packages', 'ROS_HOSTNAME': 'localhost', 'COLCON': '1', 'VTE_VERSION': '6003'}, 'shell': False}
+[1.132947] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim\n'}
+[1.133123] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv\n'}
+[1.133226] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/spawn.h\n'}
+[1.133336] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/teleport_relative.h\n'}
+[1.133455] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/teleport_absolute.h\n'}
+[1.133565] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/kill.h\n'}
+[1.133750] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/set_pen.h\n'}
+[1.135372] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail\n'}
+[1.135484] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_relative__functions.h\n'}
+[1.135579] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/kill__type_support.h\n'}
+[1.135691] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_absolute__struct.h\n'}
+[1.135786] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/kill__functions.h\n'}
+[1.135901] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_relative__type_support.h\n'}
+[1.136131] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/spawn__functions.c\n'}
+[1.136317] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/kill__functions.c\n'}
+[1.136485] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/set_pen__functions.h\n'}
+[1.136838] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/spawn__type_support.h\n'}
+[1.136998] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/kill__struct.h\n'}
+[1.137120] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/set_pen__struct.h\n'}
+[1.137222] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_absolute__functions.h\n'}
+[1.137364] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/spawn__struct.h\n'}
+[1.138256] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_absolute__functions.c\n'}
+[1.138432] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/set_pen__type_support.h\n'}
+[1.138571] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/spawn__functions.h\n'}
+[1.138718] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_relative__struct.h\n'}
+[1.138853] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/set_pen__functions.c\n'}
+[1.138948] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_relative__functions.c\n'}
+[1.139088] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_absolute__type_support.h\n'}
+[1.139218] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action\n'}
+[1.139390] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/rotate_absolute.h\n'}
+[1.139514] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail\n'}
+[1.139606] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail/rotate_absolute__type_support.h\n'}
+[1.139696] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail/rotate_absolute__functions.h\n'}
+[1.139784] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail/rotate_absolute__struct.h\n'}
+[1.139871] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail/rotate_absolute__functions.c\n'}
+[1.139957] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg\n'}
+[1.140045] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/pose.h\n'}
+[1.140131] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/rosidl_generator_c__visibility_control.h\n'}
+[1.140224] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/color.h\n'}
+[1.140312] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail\n'}
+[1.140400] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/pose__functions.c\n'}
+[1.140489] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/color__functions.c\n'}
+[1.140578] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/color__type_support.h\n'}
+[1.140668] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/pose__type_support.h\n'}
+[1.140755] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/pose__functions.h\n'}
+[1.140872] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/color__functions.h\n'}
+[1.141018] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/color__struct.h\n'}
+[1.141168] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/pose__struct.h\n'}
+[1.141303] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/environment/library_path.sh\n'}
+[1.141445] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/environment/library_path.dsv\n'}
+[1.141596] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_generator_c.so\n'}
+[1.141743] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim\n'}
+[1.141879] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv\n'}
+[1.142011] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail\n'}
+[1.142141] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_absolute__rosidl_typesupport_fastrtps_c.h\n'}
+[1.142278] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/set_pen__rosidl_typesupport_fastrtps_c.h\n'}
+[1.142420] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/spawn__rosidl_typesupport_fastrtps_c.h\n'}
+[1.142547] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_relative__rosidl_typesupport_fastrtps_c.h\n'}
+[1.142659] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/kill__rosidl_typesupport_fastrtps_c.h\n'}
+[1.142783] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action\n'}
+[1.142925] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail\n'}
+[1.143071] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail/rotate_absolute__rosidl_typesupport_fastrtps_c.h\n'}
+[1.143212] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg\n'}
+[1.143359] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail\n'}
+[1.143498] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/color__rosidl_typesupport_fastrtps_c.h\n'}
+[1.143636] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/pose__rosidl_typesupport_fastrtps_c.h\n'}
+[1.143780] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/rosidl_typesupport_fastrtps_c__visibility_control.h\n'}
+[1.143917] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_fastrtps_c.so\n'}
+[1.144075] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim\n'}
+[1.144207] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv\n'}
+[1.144343] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail\n'}
+[1.144486] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/dds_fastrtps\n'}
+[1.144631] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_relative__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[1.144786] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_absolute__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[1.144939] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/kill__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[1.145077] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/spawn__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[1.145221] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/set_pen__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[1.145369] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action\n'}
+[1.145495] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail\n'}
+[1.145765] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail/dds_fastrtps\n'}
+[1.145943] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail/rotate_absolute__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[1.146095] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg\n'}
+[1.146199] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h\n'}
+[1.146309] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail\n'}
+[1.146408] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/dds_fastrtps\n'}
+[1.146517] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/color__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[1.146623] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/pose__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[1.146741] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_fastrtps_cpp.so\n'}
+[1.146861] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim\n'}
+[1.146983] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv\n'}
+[1.147111] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail\n'}
+[1.147224] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/set_pen__type_support.c\n'}
+[1.147345] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_relative__type_support.c\n'}
+[1.147475] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_absolute__type_support.c\n'}
+[1.147606] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/set_pen__rosidl_typesupport_introspection_c.h\n'}
+[1.147732] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_absolute__rosidl_typesupport_introspection_c.h\n'}
+[1.147835] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/spawn__rosidl_typesupport_introspection_c.h\n'}
+[1.147934] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/kill__rosidl_typesupport_introspection_c.h\n'}
+[1.148038] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_relative__rosidl_typesupport_introspection_c.h\n'}
+[1.148162] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/kill__type_support.c\n'}
+[1.148289] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/spawn__type_support.c\n'}
+[1.148432] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action\n'}
+[1.148554] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail\n'}
+[1.148666] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail/rotate_absolute__type_support.c\n'}
+[1.148778] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail/rotate_absolute__rosidl_typesupport_introspection_c.h\n'}
+[1.148878] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg\n'}
+[1.149019] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/rosidl_typesupport_introspection_c__visibility_control.h\n'}
+[1.149135] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail\n'}
+[1.149251] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/pose__rosidl_typesupport_introspection_c.h\n'}
+[1.149360] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/pose__type_support.c\n'}
+[1.149480] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/color__rosidl_typesupport_introspection_c.h\n'}
+[1.149583] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/color__type_support.c\n'}
+[1.149712] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_introspection_c.so\n'}
+[1.149890] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_c.so\n'}
+[1.150044] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim\n'}
+[1.150194] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv\n'}
+[1.150366] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/set_pen.hpp\n'}
+[1.150517] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/kill.hpp\n'}
+[1.150677] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/teleport_absolute.hpp\n'}
+[1.150831] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/teleport_relative.hpp\n'}
+[1.150976] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail\n'}
+[1.151129] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/set_pen__builder.hpp\n'}
+[1.151285] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/spawn__builder.hpp\n'}
+[1.151438] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_relative__builder.hpp\n'}
+[1.151587] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/spawn__traits.hpp\n'}
+[1.151745] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/set_pen__struct.hpp\n'}
+[1.151904] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_absolute__struct.hpp\n'}
+[1.152065] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/kill__builder.hpp\n'}
+[1.152224] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_absolute__traits.hpp\n'}
+[1.152377] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/kill__struct.hpp\n'}
+[1.152532] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/spawn__struct.hpp\n'}
+[1.152693] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_relative__struct.hpp\n'}
+[1.152876] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/kill__traits.hpp\n'}
+[1.153027] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/set_pen__traits.hpp\n'}
+[1.153189] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_absolute__builder.hpp\n'}
+[1.153363] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_relative__traits.hpp\n'}
+[1.153530] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/spawn.hpp\n'}
+[1.153759] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action\n'}
+[1.153942] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/rotate_absolute.hpp\n'}
+[1.154133] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail\n'}
+[1.154298] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail/rotate_absolute__traits.hpp\n'}
+[1.154461] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail/rotate_absolute__builder.hpp\n'}
+[1.154631] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail/rotate_absolute__struct.hpp\n'}
+[1.154789] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg\n'}
+[1.154949] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/pose.hpp\n'}
+[1.155104] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/color.hpp\n'}
+[1.155252] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail\n'}
+[1.155409] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/color__struct.hpp\n'}
+[1.155572] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/pose__struct.hpp\n'}
+[1.155728] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/color__traits.hpp\n'}
+[1.155899] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/color__builder.hpp\n'}
+[1.156081] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/pose__builder.hpp\n'}
+[1.156307] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/pose__traits.hpp\n'}
+[1.156471] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim\n'}
+[1.156624] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv\n'}
+[1.156778] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail\n'}
+[1.156942] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_absolute__type_support.cpp\n'}
+[1.157098] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/set_pen__rosidl_typesupport_introspection_cpp.hpp\n'}
+[1.157275] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/set_pen__type_support.cpp\n'}
+[1.157419] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_relative__type_support.cpp\n'}
+[1.157570] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/kill__type_support.cpp\n'}
+[1.157751] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/spawn__type_support.cpp\n'}
+[1.157925] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_relative__rosidl_typesupport_introspection_cpp.hpp\n'}
+[1.158086] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/kill__rosidl_typesupport_introspection_cpp.hpp\n'}
+[1.158247] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/teleport_absolute__rosidl_typesupport_introspection_cpp.hpp\n'}
+[1.158409] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/srv/detail/spawn__rosidl_typesupport_introspection_cpp.hpp\n'}
+[1.158572] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action\n'}
+[1.159570] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail\n'}
+[1.159828] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail/rotate_absolute__rosidl_typesupport_introspection_cpp.hpp\n'}
+[1.159991] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/action/detail/rotate_absolute__type_support.cpp\n'}
+[1.160132] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg\n'}
+[1.160289] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail\n'}
+[1.160460] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/pose__rosidl_typesupport_introspection_cpp.hpp\n'}
+[1.160618] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/color__rosidl_typesupport_introspection_cpp.hpp\n'}
+[1.160772] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/pose__type_support.cpp\n'}
+[1.160978] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/include/turtlesim/msg/detail/color__type_support.cpp\n'}
+[1.161139] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_introspection_cpp.so\n'}
+[1.161292] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/libturtlesim__rosidl_typesupport_cpp.so\n'}
+[1.161458] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/environment/pythonpath.sh\n'}
+[1.161607] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/environment/pythonpath.dsv\n'}
+[1.161779] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/__init__.py\n'}
+[1.203449] (-) TimerEvent: {}
+[1.223912] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/action\n'}
+[1.224276] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/action/_rotate_absolute_s.c\n'}
+[1.226143] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/action/_rotate_absolute.py\n'}
+[1.226762] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/action/__init__.py\n'}
+[1.226942] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/msg\n'}
+[1.227079] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/msg/_color.py\n'}
+[1.227267] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/msg/_pose.py\n'}
+[1.227407] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/msg/__init__.py\n'}
+[1.227533] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/msg/_color_s.c\n'}
+[1.227672] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/msg/_pose_s.c\n'}
+[1.227803] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/srv\n'}
+[1.227929] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/srv/_kill.py\n'}
+[1.228066] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/srv/_set_pen_s.c\n'}
+[1.228264] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/srv/_set_pen.py\n'}
+[1.228403] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/srv/__init__.py\n'}
+[1.228580] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/srv/_teleport_relative_s.c\n'}
+[1.228788] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/srv/_teleport_absolute_s.c\n'}
+[1.228962] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/srv/_kill_s.c\n'}
+[1.229177] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/srv/_teleport_relative.py\n'}
+[1.229392] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/srv/_teleport_absolute.py\n'}
+[1.229757] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/srv/_spawn_s.c\n'}
+[1.230009] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/srv/_spawn.py\n'}
+[1.230205] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/turtlesim_s__rosidl_typesupport_fastrtps_c.cpython-38-x86_64-linux-gnu.so\n'}
+[1.230405] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/turtlesim_s__rosidl_typesupport_introspection_c.cpython-38-x86_64-linux-gnu.so\n'}
+[1.230662] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/python3.8/site-packages/turtlesim/turtlesim_s__rosidl_typesupport_c.cpython-38-x86_64-linux-gnu.so\n'}
+[1.230901] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/libturtlesim__python.so\n'}
+[1.231222] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/action/RotateAbsolute.idl\n'}
+[1.231359] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/msg/Color.idl\n'}
+[1.231480] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/msg/Pose.idl\n'}
+[1.231666] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/Kill.idl\n'}
+[1.231791] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/SetPen.idl\n'}
+[1.231911] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/Spawn.idl\n'}
+[1.232033] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportAbsolute.idl\n'}
+[1.232181] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportRelative.idl\n'}
+[1.232304] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/action/RotateAbsolute.action\n'}
+[1.232427] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/msg/Color.msg\n'}
+[1.232567] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/msg/Pose.msg\n'}
+[1.232694] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/Kill.srv\n'}
+[1.232848] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/Kill_Request.msg\n'}
+[1.232970] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/Kill_Response.msg\n'}
+[1.233114] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/SetPen.srv\n'}
+[1.233343] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/SetPen_Request.msg\n'}
+[1.233516] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/SetPen_Response.msg\n'}
+[1.233828] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/Spawn.srv\n'}
+[1.234215] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/Spawn_Request.msg\n'}
+[1.234596] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/Spawn_Response.msg\n'}
+[1.234941] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportAbsolute.srv\n'}
+[1.235300] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportAbsolute_Request.msg\n'}
+[1.235574] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportAbsolute_Response.msg\n'}
+[1.235890] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportRelative.srv\n'}
+[1.236302] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportRelative_Request.msg\n'}
+[1.236904] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/srv/TeleportRelative_Response.msg\n'}
+[1.237388] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/turtlesim/turtlesim_node\n'}
+[1.237868] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/turtlesim/turtle_teleop_key\n'}
+[1.238351] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/turtlesim/draw_square\n'}
+[1.238775] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/lib/turtlesim/mimic\n'}
+[1.239169] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/images\n'}
+[1.239454] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/images/ardent.png\n'}
+[1.239713] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/images/eloquent.png\n'}
+[1.239907] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/images/bouncy.png\n'}
+[1.240077] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/images/foxy.png\n'}
+[1.240246] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/images/crystal.png\n'}
+[1.240412] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/images/dashing.png\n'}
+[1.240581] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/launch\n'}
+[1.240728] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/launch/multisim.launch.py\n'}
+[1.240861] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/ament_index/resource_index/package_run_dependencies/turtlesim\n'}
+[1.241000] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/ament_index/resource_index/parent_prefix_path/turtlesim\n'}
+[1.241125] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/environment/ament_prefix_path.sh\n'}
+[1.241254] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/environment/ament_prefix_path.dsv\n'}
+[1.241376] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/environment/path.sh\n'}
+[1.241561] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/environment/path.dsv\n'}
+[1.241774] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/local_setup.bash\n'}
+[1.241950] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/local_setup.sh\n'}
+[1.242109] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/local_setup.zsh\n'}
+[1.242285] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/local_setup.dsv\n'}
+[1.242460] (turtlesim) StdoutLine: {'line': b'-- Installing: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/package.dsv\n'}
+[1.242631] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/ament_index/resource_index/packages/turtlesim\n'}
+[1.242979] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_generator_cExport.cmake\n'}
+[1.244704] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_generator_cExport-noconfig.cmake\n'}
+[1.246741] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_typesupport_introspection_cExport.cmake\n'}
+[1.249968] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_typesupport_introspection_cExport-noconfig.cmake\n'}
+[1.250461] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_typesupport_cExport.cmake\n'}
+[1.250710] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_typesupport_cExport-noconfig.cmake\n'}
+[1.250927] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_generator_cppExport.cmake\n'}
+[1.254031] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_typesupport_introspection_cppExport.cmake\n'}
+[1.254386] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_typesupport_introspection_cppExport-noconfig.cmake\n'}
+[1.254579] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_typesupport_cppExport.cmake\n'}
+[1.254753] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesim__rosidl_typesupport_cppExport-noconfig.cmake\n'}
+[1.254982] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/rosidl_cmake-extras.cmake\n'}
+[1.255391] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/ament_cmake_export_dependencies-extras.cmake\n'}
+[1.255580] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[1.256168] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/ament_cmake_export_targets-extras.cmake\n'}
+[1.256414] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[1.257801] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake\n'}
+[1.258248] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake\n'}
+[1.259813] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesimConfig.cmake\n'}
+[1.260114] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/cmake/turtlesimConfig-version.cmake\n'}
+[1.260231] (turtlesim) StdoutLine: {'line': b'-- Up-to-date: /home/tianpeng/Grace/ros2_ws/install/turtlesim/share/turtlesim/package.xml\n'}
+[1.260342] (turtlesim) CommandEnded: {'returncode': 0}
+[1.303751] (-) TimerEvent: {}
+[1.404245] (-) TimerEvent: {}
+[1.504806] (-) TimerEvent: {}
+[1.559915] (my_package) StdoutLine: {'line': b'running egg_info\n'}
+[1.560632] (my_package) StdoutLine: {'line': b'creating ../../build/my_package/my_package.egg-info\n'}
+[1.561072] (my_package) StdoutLine: {'line': b'writing ../../build/my_package/my_package.egg-info/PKG-INFO\n'}
+[1.561801] (my_package) StdoutLine: {'line': b'writing dependency_links to ../../build/my_package/my_package.egg-info/dependency_links.txt\n'}
+[1.562123] (my_package) StdoutLine: {'line': b'writing entry points to ../../build/my_package/my_package.egg-info/entry_points.txt\n'}
+[1.562427] (my_package) StdoutLine: {'line': b'writing requirements to ../../build/my_package/my_package.egg-info/requires.txt\n'}
+[1.562685] (my_package) StdoutLine: {'line': b'writing top-level names to ../../build/my_package/my_package.egg-info/top_level.txt\n'}
+[1.563471] (my_package) StdoutLine: {'line': b"writing manifest file '../../build/my_package/my_package.egg-info/SOURCES.txt'\n"}
+[1.604929] (-) TimerEvent: {}
+[1.622844] (my_package) StdoutLine: {'line': b"reading manifest file '../../build/my_package/my_package.egg-info/SOURCES.txt'\n"}
+[1.624349] (my_package) StdoutLine: {'line': b"writing manifest file '../../build/my_package/my_package.egg-info/SOURCES.txt'\n"}
+[1.624642] (my_package) StdoutLine: {'line': b'running build\n'}
+[1.624801] (my_package) StdoutLine: {'line': b'running build_py\n'}
+[1.625115] (my_package) StdoutLine: {'line': b'creating /home/tianpeng/Grace/ros2_ws/build/my_package/build\n'}
+[1.625288] (my_package) StdoutLine: {'line': b'creating /home/tianpeng/Grace/ros2_ws/build/my_package/build/lib\n'}
+[1.625446] (my_package) StdoutLine: {'line': b'creating /home/tianpeng/Grace/ros2_ws/build/my_package/build/lib/my_package\n'}
+[1.625600] (my_package) StdoutLine: {'line': b'copying my_package/my_node.py -> /home/tianpeng/Grace/ros2_ws/build/my_package/build/lib/my_package\n'}
+[1.625899] (my_package) StdoutLine: {'line': b'copying my_package/__init__.py -> /home/tianpeng/Grace/ros2_ws/build/my_package/build/lib/my_package\n'}
+[1.626063] (my_package) StdoutLine: {'line': b'running install\n'}
+[1.629609] (my_package) StdoutLine: {'line': b'running install_lib\n'}
+[1.629951] (my_package) StdoutLine: {'line': b'creating /home/tianpeng/Grace/ros2_ws/install/my_package/lib/python3.8/site-packages/my_package\n'}
+[1.630253] (my_package) StdoutLine: {'line': b'copying /home/tianpeng/Grace/ros2_ws/build/my_package/build/lib/my_package/my_node.py -> /home/tianpeng/Grace/ros2_ws/install/my_package/lib/python3.8/site-packages/my_package\n'}
+[1.630445] (my_package) StdoutLine: {'line': b'copying /home/tianpeng/Grace/ros2_ws/build/my_package/build/lib/my_package/__init__.py -> /home/tianpeng/Grace/ros2_ws/install/my_package/lib/python3.8/site-packages/my_package\n'}
+[1.631547] (my_package) StdoutLine: {'line': b'byte-compiling /home/tianpeng/Grace/ros2_ws/install/my_package/lib/python3.8/site-packages/my_package/my_node.py to my_node.cpython-38.pyc\n'}
+[1.635291] (my_package) StdoutLine: {'line': b'byte-compiling /home/tianpeng/Grace/ros2_ws/install/my_package/lib/python3.8/site-packages/my_package/__init__.py to __init__.cpython-38.pyc\n'}
+[1.636196] (my_package) StdoutLine: {'line': b'running install_data\n'}
+[1.636564] (my_package) StdoutLine: {'line': b'creating /home/tianpeng/Grace/ros2_ws/install/my_package/share/ament_index\n'}
+[1.636816] (my_package) StdoutLine: {'line': b'creating /home/tianpeng/Grace/ros2_ws/install/my_package/share/ament_index/resource_index\n'}
+[1.636990] (my_package) StdoutLine: {'line': b'creating /home/tianpeng/Grace/ros2_ws/install/my_package/share/ament_index/resource_index/packages\n'}
+[1.637279] (my_package) StdoutLine: {'line': b'copying resource/my_package -> /home/tianpeng/Grace/ros2_ws/install/my_package/share/ament_index/resource_index/packages\n'}
+[1.637665] (my_package) StdoutLine: {'line': b'copying package.xml -> /home/tianpeng/Grace/ros2_ws/install/my_package/share/my_package\n'}
+[1.637901] (my_package) StdoutLine: {'line': b'running install_egg_info\n'}
+[1.640811] (my_package) StdoutLine: {'line': b'Copying ../../build/my_package/my_package.egg-info to /home/tianpeng/Grace/ros2_ws/install/my_package/lib/python3.8/site-packages/my_package-0.0.0-py3.8.egg-info\n'}
+[1.643112] (my_package) StdoutLine: {'line': b'running install_scripts\n'}
+[1.674496] (my_package) StdoutLine: {'line': b'Installing my_node script to /home/tianpeng/Grace/ros2_ws/install/my_package/lib/my_package\n'}
+[1.675137] (my_package) StdoutLine: {'line': b"writing list of installed files to '/home/tianpeng/Grace/ros2_ws/build/my_package/install.log'\n"}
+[1.705102] (-) TimerEvent: {}
+[1.753508] (turtlesim) JobEnded: {'identifier': 'turtlesim', 'rc': 0}
+[1.757750] (my_package) CommandEnded: {'returncode': 0}
+[1.766949] (my_package) JobEnded: {'identifier': 'my_package', 'rc': 0}
+[1.768166] (-) EventReactorShutdown: {}
