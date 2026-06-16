@@ -14,7 +14,7 @@ class DriveCircle(Node):
 
         self.publisher_ = self.create_publisher(
             Twist,
-            '/MobileSensor4/cmd_vel',
+            '/cmd_vel',
             10
         )
 
@@ -47,6 +47,7 @@ def main(args=None):
     rclpy.init(args=args)
 
     drive_circle = DriveCircle()
+    rclpy.spin(drive_circle)
 
     drive_circle.destroy_node()
     rclpy.shutdown()

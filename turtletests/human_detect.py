@@ -49,14 +49,11 @@ def draw_landmarks_on_image(rgb_image, detection_result):
   return annotated_image, True
 
 
-# Calculate midpoint of 2 Landmark type objects (in World Coordinates) 
-# IN: 2 Landmark() objects
+# Return numpy array version of Landmark type object (in World Coordinates) 
+# IN: 1 Landmark() object
 # OUT: 1 numpy array representing [x, y, z]
-def landmark_midpoint(lm1, lm2):
-   point1 = np.array([lm1.x, lm1.y, lm1.z])
-   point2 = np.array([lm2.x, lm2.y, lm2.z])
-   return (point1 + point2) / 2
-
+def lm2np(landmark):
+   return np.array([landmark.x, landmark.y, landmark.z])
 
 
 # Startup videocam live feed
@@ -95,35 +92,22 @@ with PoseLandmarker.create_from_options(options) as landmarker:
 
 
 
-      # FACING SCORE - comparing various methods
+      # FACING SCORE - yaw score, see face
+      # TODO: adapt scoring system based on how much of the body is in frame
       if latest_result is None or not latest_result.pose_landmarks:
          print("No human detected")
       else:
         print("Human detected")
         pose_points = latest_result.pose_world_landmarks[0]
         
-        shoulderL = pose_points[11]
-        shoulderR = pose_points[12]
-        shoulder_vector = np.array([shoulderR.x - shoulderL.x,
-                                    shoulderR.y - shoulderL.y,
-                                    shoulderR.z - shoulderL.z
-                                    ])
+        shoulderL = lm2np(pose_points[11])
+        shoulderR = lm2np(pose_points[12])
         
         # Yaw
-        yaw_score = abs(shoulder_vector[0]) / (abs(shoulder_vector[0]) + abs(shoulder_vector[2]))
+        yaw_score = abs(shoulderR[0] - shoulderL[0]) / (abs(shoulderR[0] - shoulderL[0]) + abs(shoulderR[2] - shoulderL[2]))
         print("Yaw: ", yaw_score)
 
-        # Torso Vector
-        chest_center = landmark_midpoint(shoulderL, shoulderR)
-        """hip_center = landmark_midpoint(hips)
-        horizontal = right_shoulder - left_shoulder
-vertical   = shoulder_mid - hip_mid
-normal =    np.cross(horizontal, vertical)
-now compare normal to camera direction
-"""
-
-
-      #print("Human detected: ", human_detected == True)
+        
 
       if cv2.waitKey(1) & 0xFF == ord("q"):
           break
