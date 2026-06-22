@@ -1,1 +1,0 @@
-/home/tianpeng/Grace/ros2_ws/src/simulations/launch/spawn_cambot.launch.py
