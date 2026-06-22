@@ -5,6 +5,10 @@
 
 # Import statements for member types
 
+import builtins  # noqa: E402, I100
+
+import math  # noqa: E402, I100
+
 import rosidl_parser.definition  # noqa: E402, I100
 
 
@@ -120,7 +124,7 @@ class TeleportAbsolute_Request(metaclass=Metaclass_TeleportAbsolute_Request):
         from copy import copy
         return copy(cls._fields_and_field_types)
 
-    @property
+    @builtins.property
     def x(self):
         """Message field 'x'."""
         return self._x
@@ -131,9 +135,11 @@ class TeleportAbsolute_Request(metaclass=Metaclass_TeleportAbsolute_Request):
             assert \
                 isinstance(value, float), \
                 "The 'x' field must be of type 'float'"
+            assert not (value < -3.402823466e+38 or value > 3.402823466e+38) or math.isinf(value), \
+                "The 'x' field must be a float in [-3.402823466e+38, 3.402823466e+38]"
         self._x = value
 
-    @property
+    @builtins.property
     def y(self):
         """Message field 'y'."""
         return self._y
@@ -144,9 +150,11 @@ class TeleportAbsolute_Request(metaclass=Metaclass_TeleportAbsolute_Request):
             assert \
                 isinstance(value, float), \
                 "The 'y' field must be of type 'float'"
+            assert not (value < -3.402823466e+38 or value > 3.402823466e+38) or math.isinf(value), \
+                "The 'y' field must be a float in [-3.402823466e+38, 3.402823466e+38]"
         self._y = value
 
-    @property
+    @builtins.property
     def theta(self):
         """Message field 'theta'."""
         return self._theta
@@ -157,6 +165,8 @@ class TeleportAbsolute_Request(metaclass=Metaclass_TeleportAbsolute_Request):
             assert \
                 isinstance(value, float), \
                 "The 'theta' field must be of type 'float'"
+            assert not (value < -3.402823466e+38 or value > 3.402823466e+38) or math.isinf(value), \
+                "The 'theta' field must be a float in [-3.402823466e+38, 3.402823466e+38]"
         self._theta = value
 
 

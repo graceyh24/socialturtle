@@ -5,6 +5,10 @@
 
 # Import statements for member types
 
+import builtins  # noqa: E402, I100
+
+import math  # noqa: E402, I100
+
 import rosidl_parser.definition  # noqa: E402, I100
 
 
@@ -132,7 +136,7 @@ class Pose(metaclass=Metaclass_Pose):
         from copy import copy
         return copy(cls._fields_and_field_types)
 
-    @property
+    @builtins.property
     def x(self):
         """Message field 'x'."""
         return self._x
@@ -143,9 +147,11 @@ class Pose(metaclass=Metaclass_Pose):
             assert \
                 isinstance(value, float), \
                 "The 'x' field must be of type 'float'"
+            assert not (value < -3.402823466e+38 or value > 3.402823466e+38) or math.isinf(value), \
+                "The 'x' field must be a float in [-3.402823466e+38, 3.402823466e+38]"
         self._x = value
 
-    @property
+    @builtins.property
     def y(self):
         """Message field 'y'."""
         return self._y
@@ -156,9 +162,11 @@ class Pose(metaclass=Metaclass_Pose):
             assert \
                 isinstance(value, float), \
                 "The 'y' field must be of type 'float'"
+            assert not (value < -3.402823466e+38 or value > 3.402823466e+38) or math.isinf(value), \
+                "The 'y' field must be a float in [-3.402823466e+38, 3.402823466e+38]"
         self._y = value
 
-    @property
+    @builtins.property
     def theta(self):
         """Message field 'theta'."""
         return self._theta
@@ -169,9 +177,11 @@ class Pose(metaclass=Metaclass_Pose):
             assert \
                 isinstance(value, float), \
                 "The 'theta' field must be of type 'float'"
+            assert not (value < -3.402823466e+38 or value > 3.402823466e+38) or math.isinf(value), \
+                "The 'theta' field must be a float in [-3.402823466e+38, 3.402823466e+38]"
         self._theta = value
 
-    @property
+    @builtins.property
     def linear_velocity(self):
         """Message field 'linear_velocity'."""
         return self._linear_velocity
@@ -182,9 +192,11 @@ class Pose(metaclass=Metaclass_Pose):
             assert \
                 isinstance(value, float), \
                 "The 'linear_velocity' field must be of type 'float'"
+            assert not (value < -3.402823466e+38 or value > 3.402823466e+38) or math.isinf(value), \
+                "The 'linear_velocity' field must be a float in [-3.402823466e+38, 3.402823466e+38]"
         self._linear_velocity = value
 
-    @property
+    @builtins.property
     def angular_velocity(self):
         """Message field 'angular_velocity'."""
         return self._angular_velocity
@@ -195,4 +207,6 @@ class Pose(metaclass=Metaclass_Pose):
             assert \
                 isinstance(value, float), \
                 "The 'angular_velocity' field must be of type 'float'"
+            assert not (value < -3.402823466e+38 or value > 3.402823466e+38) or math.isinf(value), \
+                "The 'angular_velocity' field must be a float in [-3.402823466e+38, 3.402823466e+38]"
         self._angular_velocity = value

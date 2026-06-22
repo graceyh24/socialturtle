@@ -7,5 +7,6 @@
 #include "turtlesim/srv/detail/teleport_absolute__struct.hpp"
 #include "turtlesim/srv/detail/teleport_absolute__builder.hpp"
 #include "turtlesim/srv/detail/teleport_absolute__traits.hpp"
+#include "turtlesim/srv/detail/teleport_absolute__type_support.hpp"
 
 #endif  // TURTLESIM__SRV__TELEPORT_ABSOLUTE_HPP_

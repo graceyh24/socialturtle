@@ -5,6 +5,10 @@
 
 # Import statements for member types
 
+import builtins  # noqa: E402, I100
+
+import math  # noqa: E402, I100
+
 import rosidl_parser.definition  # noqa: E402, I100
 
 
@@ -114,7 +118,7 @@ class TeleportRelative_Request(metaclass=Metaclass_TeleportRelative_Request):
         from copy import copy
         return copy(cls._fields_and_field_types)
 
-    @property
+    @builtins.property
     def linear(self):
         """Message field 'linear'."""
         return self._linear
@@ -125,9 +129,11 @@ class TeleportRelative_Request(metaclass=Metaclass_TeleportRelative_Request):
             assert \
                 isinstance(value, float), \
                 "The 'linear' field must be of type 'float'"
+            assert not (value < -3.402823466e+38 or value > 3.402823466e+38) or math.isinf(value), \
+                "The 'linear' field must be a float in [-3.402823466e+38, 3.402823466e+38]"
         self._linear = value
 
-    @property
+    @builtins.property
     def angular(self):
         """Message field 'angular'."""
         return self._angular
@@ -138,6 +144,8 @@ class TeleportRelative_Request(metaclass=Metaclass_TeleportRelative_Request):
             assert \
                 isinstance(value, float), \
                 "The 'angular' field must be of type 'float'"
+            assert not (value < -3.402823466e+38 or value > 3.402823466e+38) or math.isinf(value), \
+                "The 'angular' field must be a float in [-3.402823466e+38, 3.402823466e+38]"
         self._angular = value
 
 

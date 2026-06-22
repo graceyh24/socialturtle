@@ -5,6 +5,8 @@
 
 # Import statements for member types
 
+import builtins  # noqa: E402, I100
+
 import rosidl_parser.definition  # noqa: E402, I100
 
 
@@ -132,7 +134,7 @@ class SetPen_Request(metaclass=Metaclass_SetPen_Request):
         from copy import copy
         return copy(cls._fields_and_field_types)
 
-    @property
+    @builtins.property
     def r(self):
         """Message field 'r'."""
         return self._r
@@ -147,7 +149,7 @@ class SetPen_Request(metaclass=Metaclass_SetPen_Request):
                 "The 'r' field must be an unsigned integer in [0, 255]"
         self._r = value
 
-    @property
+    @builtins.property
     def g(self):
         """Message field 'g'."""
         return self._g
@@ -162,7 +164,7 @@ class SetPen_Request(metaclass=Metaclass_SetPen_Request):
                 "The 'g' field must be an unsigned integer in [0, 255]"
         self._g = value
 
-    @property
+    @builtins.property
     def b(self):
         """Message field 'b'."""
         return self._b
@@ -177,7 +179,7 @@ class SetPen_Request(metaclass=Metaclass_SetPen_Request):
                 "The 'b' field must be an unsigned integer in [0, 255]"
         self._b = value
 
-    @property
+    @builtins.property
     def width(self):
         """Message field 'width'."""
         return self._width
@@ -192,7 +194,7 @@ class SetPen_Request(metaclass=Metaclass_SetPen_Request):
                 "The 'width' field must be an unsigned integer in [0, 255]"
         self._width = value
 
-    @property
+    @builtins.property
     def off(self):
         """Message field 'off'."""
         return self._off

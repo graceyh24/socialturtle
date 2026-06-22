@@ -17,7 +17,7 @@ extern "C"
 
 // Constants defined in the message
 
-// Struct defined in action/RotateAbsolute in the package turtlesim.
+/// Struct defined in action/RotateAbsolute in the package turtlesim.
 typedef struct turtlesim__action__RotateAbsolute_Goal
 {
   float theta;
@@ -36,7 +36,7 @@ typedef struct turtlesim__action__RotateAbsolute_Goal__Sequence
 
 // Constants defined in the message
 
-// Struct defined in action/RotateAbsolute in the package turtlesim.
+/// Struct defined in action/RotateAbsolute in the package turtlesim.
 typedef struct turtlesim__action__RotateAbsolute_Result
 {
   float delta;
@@ -55,7 +55,7 @@ typedef struct turtlesim__action__RotateAbsolute_Result__Sequence
 
 // Constants defined in the message
 
-// Struct defined in action/RotateAbsolute in the package turtlesim.
+/// Struct defined in action/RotateAbsolute in the package turtlesim.
 typedef struct turtlesim__action__RotateAbsolute_Feedback
 {
   float remaining;
@@ -80,7 +80,7 @@ typedef struct turtlesim__action__RotateAbsolute_Feedback__Sequence
 // Member 'goal'
 #include "turtlesim/action/detail/rotate_absolute__struct.h"
 
-// Struct defined in action/RotateAbsolute in the package turtlesim.
+/// Struct defined in action/RotateAbsolute in the package turtlesim.
 typedef struct turtlesim__action__RotateAbsolute_SendGoal_Request
 {
   unique_identifier_msgs__msg__UUID goal_id;
@@ -104,7 +104,7 @@ typedef struct turtlesim__action__RotateAbsolute_SendGoal_Request__Sequence
 // Member 'stamp'
 #include "builtin_interfaces/msg/detail/time__struct.h"
 
-// Struct defined in action/RotateAbsolute in the package turtlesim.
+/// Struct defined in action/RotateAbsolute in the package turtlesim.
 typedef struct turtlesim__action__RotateAbsolute_SendGoal_Response
 {
   bool accepted;
@@ -129,7 +129,7 @@ typedef struct turtlesim__action__RotateAbsolute_SendGoal_Response__Sequence
 // already included above
 // #include "unique_identifier_msgs/msg/detail/uuid__struct.h"
 
-// Struct defined in action/RotateAbsolute in the package turtlesim.
+/// Struct defined in action/RotateAbsolute in the package turtlesim.
 typedef struct turtlesim__action__RotateAbsolute_GetResult_Request
 {
   unique_identifier_msgs__msg__UUID goal_id;
@@ -153,7 +153,7 @@ typedef struct turtlesim__action__RotateAbsolute_GetResult_Request__Sequence
 // already included above
 // #include "turtlesim/action/detail/rotate_absolute__struct.h"
 
-// Struct defined in action/RotateAbsolute in the package turtlesim.
+/// Struct defined in action/RotateAbsolute in the package turtlesim.
 typedef struct turtlesim__action__RotateAbsolute_GetResult_Response
 {
   int8_t status;
@@ -181,7 +181,7 @@ typedef struct turtlesim__action__RotateAbsolute_GetResult_Response__Sequence
 // already included above
 // #include "turtlesim/action/detail/rotate_absolute__struct.h"
 
-// Struct defined in action/RotateAbsolute in the package turtlesim.
+/// Struct defined in action/RotateAbsolute in the package turtlesim.
 typedef struct turtlesim__action__RotateAbsolute_FeedbackMessage
 {
   unique_identifier_msgs__msg__UUID goal_id;

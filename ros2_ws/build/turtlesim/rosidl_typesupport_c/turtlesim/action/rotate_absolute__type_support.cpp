@@ -4,8 +4,8 @@
 
 #include "cstddef"
 #include "rosidl_runtime_c/message_type_support_struct.h"
-#include "turtlesim/msg/rosidl_typesupport_c__visibility_control.h"
 #include "turtlesim/action/detail/rotate_absolute__struct.h"
+#include "turtlesim/action/detail/rotate_absolute__type_support.h"
 #include "rosidl_typesupport_c/identifier.h"
 #include "rosidl_typesupport_c/message_type_support_dispatch.h"
 #include "rosidl_typesupport_c/type_support_map.h"
@@ -85,7 +85,6 @@ extern "C"
 {
 #endif
 
-ROSIDL_TYPESUPPORT_C_EXPORT_turtlesim
 const rosidl_message_type_support_t *
 ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesim, action, RotateAbsolute_Goal)() {
   return &::turtlesim::action::rosidl_typesupport_c::RotateAbsolute_Goal_message_type_support_handle;
@@ -100,9 +99,9 @@ ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesi
 // already included above
 // #include "rosidl_runtime_c/message_type_support_struct.h"
 // already included above
-// #include "turtlesim/msg/rosidl_typesupport_c__visibility_control.h"
-// already included above
 // #include "turtlesim/action/detail/rotate_absolute__struct.h"
+// already included above
+// #include "turtlesim/action/detail/rotate_absolute__type_support.h"
 // already included above
 // #include "rosidl_typesupport_c/identifier.h"
 // already included above
@@ -187,7 +186,6 @@ extern "C"
 {
 #endif
 
-ROSIDL_TYPESUPPORT_C_EXPORT_turtlesim
 const rosidl_message_type_support_t *
 ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesim, action, RotateAbsolute_Result)() {
   return &::turtlesim::action::rosidl_typesupport_c::RotateAbsolute_Result_message_type_support_handle;
@@ -202,9 +200,9 @@ ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesi
 // already included above
 // #include "rosidl_runtime_c/message_type_support_struct.h"
 // already included above
-// #include "turtlesim/msg/rosidl_typesupport_c__visibility_control.h"
-// already included above
 // #include "turtlesim/action/detail/rotate_absolute__struct.h"
+// already included above
+// #include "turtlesim/action/detail/rotate_absolute__type_support.h"
 // already included above
 // #include "rosidl_typesupport_c/identifier.h"
 // already included above
@@ -289,7 +287,6 @@ extern "C"
 {
 #endif
 
-ROSIDL_TYPESUPPORT_C_EXPORT_turtlesim
 const rosidl_message_type_support_t *
 ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesim, action, RotateAbsolute_Feedback)() {
   return &::turtlesim::action::rosidl_typesupport_c::RotateAbsolute_Feedback_message_type_support_handle;
@@ -304,9 +301,9 @@ ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesi
 // already included above
 // #include "rosidl_runtime_c/message_type_support_struct.h"
 // already included above
-// #include "turtlesim/msg/rosidl_typesupport_c__visibility_control.h"
-// already included above
 // #include "turtlesim/action/detail/rotate_absolute__struct.h"
+// already included above
+// #include "turtlesim/action/detail/rotate_absolute__type_support.h"
 // already included above
 // #include "rosidl_typesupport_c/identifier.h"
 // already included above
@@ -391,7 +388,6 @@ extern "C"
 {
 #endif
 
-ROSIDL_TYPESUPPORT_C_EXPORT_turtlesim
 const rosidl_message_type_support_t *
 ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesim, action, RotateAbsolute_SendGoal_Request)() {
   return &::turtlesim::action::rosidl_typesupport_c::RotateAbsolute_SendGoal_Request_message_type_support_handle;
@@ -406,9 +402,9 @@ ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesi
 // already included above
 // #include "rosidl_runtime_c/message_type_support_struct.h"
 // already included above
-// #include "turtlesim/msg/rosidl_typesupport_c__visibility_control.h"
-// already included above
 // #include "turtlesim/action/detail/rotate_absolute__struct.h"
+// already included above
+// #include "turtlesim/action/detail/rotate_absolute__type_support.h"
 // already included above
 // #include "rosidl_typesupport_c/identifier.h"
 // already included above
@@ -493,7 +489,6 @@ extern "C"
 {
 #endif
 
-ROSIDL_TYPESUPPORT_C_EXPORT_turtlesim
 const rosidl_message_type_support_t *
 ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesim, action, RotateAbsolute_SendGoal_Response)() {
   return &::turtlesim::action::rosidl_typesupport_c::RotateAbsolute_SendGoal_Response_message_type_support_handle;
@@ -507,7 +502,7 @@ ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesi
 // #include "cstddef"
 #include "rosidl_runtime_c/service_type_support_struct.h"
 // already included above
-// #include "turtlesim/msg/rosidl_typesupport_c__visibility_control.h"
+// #include "turtlesim/action/detail/rotate_absolute__type_support.h"
 // already included above
 // #include "rosidl_typesupport_c/identifier.h"
 #include "rosidl_typesupport_c/service_type_support_dispatch.h"
@@ -589,7 +584,6 @@ extern "C"
 {
 #endif
 
-ROSIDL_TYPESUPPORT_C_EXPORT_turtlesim
 const rosidl_service_type_support_t *
 ROSIDL_TYPESUPPORT_INTERFACE__SERVICE_SYMBOL_NAME(rosidl_typesupport_c, turtlesim, action, RotateAbsolute_SendGoal)() {
   return &::turtlesim::action::rosidl_typesupport_c::RotateAbsolute_SendGoal_service_type_support_handle;
@@ -604,9 +598,9 @@ ROSIDL_TYPESUPPORT_INTERFACE__SERVICE_SYMBOL_NAME(rosidl_typesupport_c, turtlesi
 // already included above
 // #include "rosidl_runtime_c/message_type_support_struct.h"
 // already included above
-// #include "turtlesim/msg/rosidl_typesupport_c__visibility_control.h"
-// already included above
 // #include "turtlesim/action/detail/rotate_absolute__struct.h"
+// already included above
+// #include "turtlesim/action/detail/rotate_absolute__type_support.h"
 // already included above
 // #include "rosidl_typesupport_c/identifier.h"
 // already included above
@@ -691,7 +685,6 @@ extern "C"
 {
 #endif
 
-ROSIDL_TYPESUPPORT_C_EXPORT_turtlesim
 const rosidl_message_type_support_t *
 ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesim, action, RotateAbsolute_GetResult_Request)() {
   return &::turtlesim::action::rosidl_typesupport_c::RotateAbsolute_GetResult_Request_message_type_support_handle;
@@ -706,9 +699,9 @@ ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesi
 // already included above
 // #include "rosidl_runtime_c/message_type_support_struct.h"
 // already included above
-// #include "turtlesim/msg/rosidl_typesupport_c__visibility_control.h"
-// already included above
 // #include "turtlesim/action/detail/rotate_absolute__struct.h"
+// already included above
+// #include "turtlesim/action/detail/rotate_absolute__type_support.h"
 // already included above
 // #include "rosidl_typesupport_c/identifier.h"
 // already included above
@@ -793,7 +786,6 @@ extern "C"
 {
 #endif
 
-ROSIDL_TYPESUPPORT_C_EXPORT_turtlesim
 const rosidl_message_type_support_t *
 ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesim, action, RotateAbsolute_GetResult_Response)() {
   return &::turtlesim::action::rosidl_typesupport_c::RotateAbsolute_GetResult_Response_message_type_support_handle;
@@ -808,7 +800,7 @@ ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesi
 // already included above
 // #include "rosidl_runtime_c/service_type_support_struct.h"
 // already included above
-// #include "turtlesim/msg/rosidl_typesupport_c__visibility_control.h"
+// #include "turtlesim/action/detail/rotate_absolute__type_support.h"
 // already included above
 // #include "rosidl_typesupport_c/identifier.h"
 // already included above
@@ -891,7 +883,6 @@ extern "C"
 {
 #endif
 
-ROSIDL_TYPESUPPORT_C_EXPORT_turtlesim
 const rosidl_service_type_support_t *
 ROSIDL_TYPESUPPORT_INTERFACE__SERVICE_SYMBOL_NAME(rosidl_typesupport_c, turtlesim, action, RotateAbsolute_GetResult)() {
   return &::turtlesim::action::rosidl_typesupport_c::RotateAbsolute_GetResult_service_type_support_handle;
@@ -906,9 +897,9 @@ ROSIDL_TYPESUPPORT_INTERFACE__SERVICE_SYMBOL_NAME(rosidl_typesupport_c, turtlesi
 // already included above
 // #include "rosidl_runtime_c/message_type_support_struct.h"
 // already included above
-// #include "turtlesim/msg/rosidl_typesupport_c__visibility_control.h"
-// already included above
 // #include "turtlesim/action/detail/rotate_absolute__struct.h"
+// already included above
+// #include "turtlesim/action/detail/rotate_absolute__type_support.h"
 // already included above
 // #include "rosidl_typesupport_c/identifier.h"
 // already included above
@@ -993,7 +984,6 @@ extern "C"
 {
 #endif
 
-ROSIDL_TYPESUPPORT_C_EXPORT_turtlesim
 const rosidl_message_type_support_t *
 ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesim, action, RotateAbsolute_FeedbackMessage)() {
   return &::turtlesim::action::rosidl_typesupport_c::RotateAbsolute_FeedbackMessage_message_type_support_handle;
@@ -1006,7 +996,8 @@ ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesi
 #include "action_msgs/msg/goal_status_array.h"
 #include "action_msgs/srv/cancel_goal.h"
 #include "turtlesim/action/rotate_absolute.h"
-#include "turtlesim/action/detail/rotate_absolute__type_support.h"
+// already included above
+// #include "turtlesim/action/detail/rotate_absolute__type_support.h"
 
 static rosidl_action_type_support_t _turtlesim__action__RotateAbsolute__typesupport_c;
 
@@ -1015,7 +1006,6 @@ extern "C"
 {
 #endif
 
-ROSIDL_TYPESUPPORT_C_EXPORT_turtlesim
 const rosidl_action_type_support_t *
 ROSIDL_TYPESUPPORT_INTERFACE__ACTION_SYMBOL_NAME(
   rosidl_typesupport_c, turtlesim, action, RotateAbsolute)()

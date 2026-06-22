@@ -5,13 +5,15 @@
 #ifndef TURTLESIM__SRV__DETAIL__TELEPORT_RELATIVE__STRUCT_HPP_
 #define TURTLESIM__SRV__DETAIL__TELEPORT_RELATIVE__STRUCT_HPP_
 
-#include <rosidl_runtime_cpp/bounded_vector.hpp>
-#include <rosidl_runtime_cpp/message_initialization.hpp>
 #include <algorithm>
 #include <array>
+#include <cstdint>
 #include <memory>
 #include <string>
 #include <vector>
+
+#include "rosidl_runtime_cpp/bounded_vector.hpp"
+#include "rosidl_runtime_cpp/message_initialization.hpp"
 
 
 #ifndef _WIN32

@@ -1,0 +1,33 @@
+[0.024s] Invoking command in '/home/tianpeng/Grace/ros2_ws/build/simulations': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tianpeng/Grace/ros2_ws/install/py_srvcli:/home/tianpeng/Grace/ros2_ws/install/python_parameters:/home/tianpeng/Grace/ros2_ws/install/py_pubsub:/home/tianpeng/Grace/ros2_ws/install/my_package:/home/tianpeng/turtlebot3_ws/install/turtlebot3_teleop:/home/tianpeng/turtlebot3_ws/install/turtlebot3_example:/home/tianpeng/turtlebot3_ws/install/goal_publisher:/home/tianpeng/turtlebot3_ws/install/fim_track_2:/home/tianpeng/turtlebot3_ws/install/dist_bo:/opt/ros/humble /opt/cmake-3.29.3/bin/cmake --build /home/tianpeng/Grace/ros2_ws/build/simulations -- -j8 -l8
+[0.057s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.386s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.411s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[0.584s] -- Added test 'flake8' to check Python code syntax and style conventions
+[0.586s] -- Added test 'lint_cmake' to check CMake code style
+[0.587s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[0.591s] -- Added test 'xmllint' to check XML markup files
+[0.594s] -- Configuring done (0.5s)
+[0.600s] -- Generating done (0.0s)
+[0.603s] -- Build files have been written to: /home/tianpeng/Grace/ros2_ws/build/simulations
+[0.623s] Invoked command in '/home/tianpeng/Grace/ros2_ws/build/simulations' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tianpeng/Grace/ros2_ws/install/py_srvcli:/home/tianpeng/Grace/ros2_ws/install/python_parameters:/home/tianpeng/Grace/ros2_ws/install/py_pubsub:/home/tianpeng/Grace/ros2_ws/install/my_package:/home/tianpeng/turtlebot3_ws/install/turtlebot3_teleop:/home/tianpeng/turtlebot3_ws/install/turtlebot3_example:/home/tianpeng/turtlebot3_ws/install/goal_publisher:/home/tianpeng/turtlebot3_ws/install/fim_track_2:/home/tianpeng/turtlebot3_ws/install/dist_bo:/opt/ros/humble /opt/cmake-3.29.3/bin/cmake --build /home/tianpeng/Grace/ros2_ws/build/simulations -- -j8 -l8
+[0.631s] Invoking command in '/home/tianpeng/Grace/ros2_ws/build/simulations': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tianpeng/Grace/ros2_ws/install/py_srvcli:/home/tianpeng/Grace/ros2_ws/install/python_parameters:/home/tianpeng/Grace/ros2_ws/install/py_pubsub:/home/tianpeng/Grace/ros2_ws/install/my_package:/home/tianpeng/turtlebot3_ws/install/turtlebot3_teleop:/home/tianpeng/turtlebot3_ws/install/turtlebot3_example:/home/tianpeng/turtlebot3_ws/install/goal_publisher:/home/tianpeng/turtlebot3_ws/install/fim_track_2:/home/tianpeng/turtlebot3_ws/install/dist_bo:/opt/ros/humble /opt/cmake-3.29.3/bin/cmake --install /home/tianpeng/Grace/ros2_ws/build/simulations
+[0.636s] -- Install configuration: ""
+[0.637s] -- Execute custom install script
+[0.638s] -- Up-to-date symlink: /home/tianpeng/Grace/ros2_ws/install/simulations/share/simulations/launch/camworld.launch.py
+[0.639s] -- Symlinking: /home/tianpeng/Grace/ros2_ws/install/simulations/share/simulations/worlds/turtlebot3_world.world
+[0.647s] -- Up-to-date symlink: /home/tianpeng/Grace/ros2_ws/install/simulations/share/ament_index/resource_index/package_run_dependencies/simulations
+[0.648s] -- Up-to-date symlink: /home/tianpeng/Grace/ros2_ws/install/simulations/share/ament_index/resource_index/parent_prefix_path/simulations
+[0.648s] -- Up-to-date symlink: /home/tianpeng/Grace/ros2_ws/install/simulations/share/simulations/environment/ament_prefix_path.sh
+[0.649s] -- Up-to-date symlink: /home/tianpeng/Grace/ros2_ws/install/simulations/share/simulations/environment/ament_prefix_path.dsv
+[0.649s] -- Up-to-date symlink: /home/tianpeng/Grace/ros2_ws/install/simulations/share/simulations/environment/path.sh
+[0.650s] -- Up-to-date symlink: /home/tianpeng/Grace/ros2_ws/install/simulations/share/simulations/environment/path.dsv
+[0.650s] -- Up-to-date symlink: /home/tianpeng/Grace/ros2_ws/install/simulations/share/simulations/local_setup.bash
+[0.652s] -- Up-to-date symlink: /home/tianpeng/Grace/ros2_ws/install/simulations/share/simulations/local_setup.sh
+[0.652s] -- Up-to-date symlink: /home/tianpeng/Grace/ros2_ws/install/simulations/share/simulations/local_setup.zsh
+[0.653s] -- Up-to-date symlink: /home/tianpeng/Grace/ros2_ws/install/simulations/share/simulations/local_setup.dsv
+[0.653s] -- Symlinking: /home/tianpeng/Grace/ros2_ws/install/simulations/share/simulations/package.dsv
+[0.660s] -- Up-to-date symlink: /home/tianpeng/Grace/ros2_ws/install/simulations/share/ament_index/resource_index/packages/simulations
+[0.661s] -- Up-to-date symlink: /home/tianpeng/Grace/ros2_ws/install/simulations/share/simulations/cmake/simulationsConfig.cmake
+[0.661s] -- Up-to-date symlink: /home/tianpeng/Grace/ros2_ws/install/simulations/share/simulations/cmake/simulationsConfig-version.cmake
+[0.662s] -- Up-to-date symlink: /home/tianpeng/Grace/ros2_ws/install/simulations/share/simulations/package.xml
+[0.665s] Invoked command in '/home/tianpeng/Grace/ros2_ws/build/simulations' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tianpeng/Grace/ros2_ws/install/py_srvcli:/home/tianpeng/Grace/ros2_ws/install/python_parameters:/home/tianpeng/Grace/ros2_ws/install/py_pubsub:/home/tianpeng/Grace/ros2_ws/install/my_package:/home/tianpeng/turtlebot3_ws/install/turtlebot3_teleop:/home/tianpeng/turtlebot3_ws/install/turtlebot3_example:/home/tianpeng/turtlebot3_ws/install/goal_publisher:/home/tianpeng/turtlebot3_ws/install/fim_track_2:/home/tianpeng/turtlebot3_ws/install/dist_bo:/opt/ros/humble /opt/cmake-3.29.3/bin/cmake --install /home/tianpeng/Grace/ros2_ws/build/simulations

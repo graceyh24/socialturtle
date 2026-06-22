@@ -5,10 +5,11 @@
 #ifndef TURTLESIM__MSG__DETAIL__COLOR__BUILDER_HPP_
 #define TURTLESIM__MSG__DETAIL__COLOR__BUILDER_HPP_
 
-#include "turtlesim/msg/detail/color__struct.hpp"
-#include <rosidl_runtime_cpp/message_initialization.hpp>
 #include <algorithm>
 #include <utility>
+
+#include "turtlesim/msg/detail/color__struct.hpp"
+#include "rosidl_runtime_cpp/message_initialization.hpp"
 
 
 namespace turtlesim

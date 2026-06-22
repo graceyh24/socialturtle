@@ -21,7 +21,7 @@ extern "C"
 {
 #endif
 
-void Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_init_function(
+void turtlesim__srv__Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_init_function(
   void * message_memory, enum rosidl_runtime_c__message_initialization _init)
 {
   // TODO(karsten1987): initializers are not yet implemented for typesupport c
@@ -30,12 +30,12 @@ void Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_init_functio
   turtlesim__srv__Kill_Request__init(message_memory);
 }
 
-void Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_fini_function(void * message_memory)
+void turtlesim__srv__Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_fini_function(void * message_memory)
 {
   turtlesim__srv__Kill_Request__fini(message_memory);
 }
 
-static rosidl_typesupport_introspection_c__MessageMember Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_message_member_array[1] = {
+static rosidl_typesupport_introspection_c__MessageMember turtlesim__srv__Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_message_member_array[1] = {
   {
     "name",  // name
     rosidl_typesupport_introspection_c__ROS_TYPE_STRING,  // type
@@ -49,36 +49,38 @@ static rosidl_typesupport_introspection_c__MessageMember Kill_Request__rosidl_ty
     NULL,  // size() function pointer
     NULL,  // get_const(index) function pointer
     NULL,  // get(index) function pointer
+    NULL,  // fetch(index, &value) function pointer
+    NULL,  // assign(index, value) function pointer
     NULL  // resize(index) function pointer
   }
 };
 
-static const rosidl_typesupport_introspection_c__MessageMembers Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_message_members = {
+static const rosidl_typesupport_introspection_c__MessageMembers turtlesim__srv__Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_message_members = {
   "turtlesim__srv",  // message namespace
   "Kill_Request",  // message name
   1,  // number of fields
   sizeof(turtlesim__srv__Kill_Request),
-  Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_message_member_array,  // message members
-  Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_init_function,  // function to initialize message memory (memory has to be allocated)
-  Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_fini_function  // function to terminate message instance (will not free memory)
+  turtlesim__srv__Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_message_member_array,  // message members
+  turtlesim__srv__Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_init_function,  // function to initialize message memory (memory has to be allocated)
+  turtlesim__srv__Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_fini_function  // function to terminate message instance (will not free memory)
 };
 
 // this is not const since it must be initialized on first access
 // since C does not allow non-integral compile-time constants
-static rosidl_message_type_support_t Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_message_type_support_handle = {
+static rosidl_message_type_support_t turtlesim__srv__Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_message_type_support_handle = {
   0,
-  &Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_message_members,
+  &turtlesim__srv__Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_message_members,
   get_message_typesupport_handle_function,
 };
 
 ROSIDL_TYPESUPPORT_INTROSPECTION_C_EXPORT_turtlesim
 const rosidl_message_type_support_t *
 ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_introspection_c, turtlesim, srv, Kill_Request)() {
-  if (!Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_message_type_support_handle.typesupport_identifier) {
-    Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_message_type_support_handle.typesupport_identifier =
+  if (!turtlesim__srv__Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_message_type_support_handle.typesupport_identifier) {
+    turtlesim__srv__Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_message_type_support_handle.typesupport_identifier =
       rosidl_typesupport_introspection_c__identifier;
   }
-  return &Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_message_type_support_handle;
+  return &turtlesim__srv__Kill_Request__rosidl_typesupport_introspection_c__Kill_Request_message_type_support_handle;
 }
 #ifdef __cplusplus
 }
@@ -107,7 +109,7 @@ extern "C"
 {
 #endif
 
-void Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_init_function(
+void turtlesim__srv__Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_init_function(
   void * message_memory, enum rosidl_runtime_c__message_initialization _init)
 {
   // TODO(karsten1987): initializers are not yet implemented for typesupport c
@@ -116,12 +118,12 @@ void Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_init_funct
   turtlesim__srv__Kill_Response__init(message_memory);
 }
 
-void Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_fini_function(void * message_memory)
+void turtlesim__srv__Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_fini_function(void * message_memory)
 {
   turtlesim__srv__Kill_Response__fini(message_memory);
 }
 
-static rosidl_typesupport_introspection_c__MessageMember Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_message_member_array[1] = {
+static rosidl_typesupport_introspection_c__MessageMember turtlesim__srv__Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_message_member_array[1] = {
   {
     "structure_needs_at_least_one_member",  // name
     rosidl_typesupport_introspection_c__ROS_TYPE_UINT8,  // type
@@ -135,36 +137,38 @@ static rosidl_typesupport_introspection_c__MessageMember Kill_Response__rosidl_t
     NULL,  // size() function pointer
     NULL,  // get_const(index) function pointer
     NULL,  // get(index) function pointer
+    NULL,  // fetch(index, &value) function pointer
+    NULL,  // assign(index, value) function pointer
     NULL  // resize(index) function pointer
   }
 };
 
-static const rosidl_typesupport_introspection_c__MessageMembers Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_message_members = {
+static const rosidl_typesupport_introspection_c__MessageMembers turtlesim__srv__Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_message_members = {
   "turtlesim__srv",  // message namespace
   "Kill_Response",  // message name
   1,  // number of fields
   sizeof(turtlesim__srv__Kill_Response),
-  Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_message_member_array,  // message members
-  Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_init_function,  // function to initialize message memory (memory has to be allocated)
-  Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_fini_function  // function to terminate message instance (will not free memory)
+  turtlesim__srv__Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_message_member_array,  // message members
+  turtlesim__srv__Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_init_function,  // function to initialize message memory (memory has to be allocated)
+  turtlesim__srv__Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_fini_function  // function to terminate message instance (will not free memory)
 };
 
 // this is not const since it must be initialized on first access
 // since C does not allow non-integral compile-time constants
-static rosidl_message_type_support_t Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_message_type_support_handle = {
+static rosidl_message_type_support_t turtlesim__srv__Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_message_type_support_handle = {
   0,
-  &Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_message_members,
+  &turtlesim__srv__Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_message_members,
   get_message_typesupport_handle_function,
 };
 
 ROSIDL_TYPESUPPORT_INTROSPECTION_C_EXPORT_turtlesim
 const rosidl_message_type_support_t *
 ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_introspection_c, turtlesim, srv, Kill_Response)() {
-  if (!Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_message_type_support_handle.typesupport_identifier) {
-    Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_message_type_support_handle.typesupport_identifier =
+  if (!turtlesim__srv__Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_message_type_support_handle.typesupport_identifier) {
+    turtlesim__srv__Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_message_type_support_handle.typesupport_identifier =
       rosidl_typesupport_introspection_c__identifier;
   }
-  return &Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_message_type_support_handle;
+  return &turtlesim__srv__Kill_Response__rosidl_typesupport_introspection_c__Kill_Response_message_type_support_handle;
 }
 #ifdef __cplusplus
 }

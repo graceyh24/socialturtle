@@ -17,7 +17,7 @@ extern "C"
 
 // Constants defined in the message
 
-// Struct defined in msg/Pose in the package turtlesim.
+/// Struct defined in msg/Pose in the package turtlesim.
 typedef struct turtlesim__msg__Pose
 {
   float x;

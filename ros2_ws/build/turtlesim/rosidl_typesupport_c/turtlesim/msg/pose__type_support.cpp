@@ -4,8 +4,8 @@
 
 #include "cstddef"
 #include "rosidl_runtime_c/message_type_support_struct.h"
-#include "turtlesim/msg/rosidl_typesupport_c__visibility_control.h"
 #include "turtlesim/msg/detail/pose__struct.h"
+#include "turtlesim/msg/detail/pose__type_support.h"
 #include "rosidl_typesupport_c/identifier.h"
 #include "rosidl_typesupport_c/message_type_support_dispatch.h"
 #include "rosidl_typesupport_c/type_support_map.h"
@@ -85,7 +85,6 @@ extern "C"
 {
 #endif
 
-ROSIDL_TYPESUPPORT_C_EXPORT_turtlesim
 const rosidl_message_type_support_t *
 ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_c, turtlesim, msg, Pose)() {
   return &::turtlesim::msg::rosidl_typesupport_c::Pose_message_type_support_handle;

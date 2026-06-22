@@ -72,7 +72,7 @@ static bool _RotateAbsolute_Goal__cdr_deserialize(
   }
 
   return true;
-}
+}  // NOLINT(readability/fn_size)
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t get_serialized_size_turtlesim__action__RotateAbsolute_Goal(
@@ -108,31 +108,59 @@ static uint32_t _RotateAbsolute_Goal__get_serialized_size(const void * untyped_r
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_Goal(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment)
 {
   size_t initial_alignment = current_alignment;
 
   const size_t padding = 4;
   const size_t wchar_size = 4;
+  size_t last_member_size = 0;
+  (void)last_member_size;
   (void)padding;
   (void)wchar_size;
-  (void)full_bounded;
+
+  full_bounded = true;
+  is_plain = true;
 
   // member: theta
   {
     size_t array_size = 1;
 
+    last_member_size = array_size * sizeof(uint32_t);
     current_alignment += array_size * sizeof(uint32_t) +
       eprosima::fastcdr::Cdr::alignment(current_alignment, sizeof(uint32_t));
   }
 
-  return current_alignment - initial_alignment;
+  size_t ret_val = current_alignment - initial_alignment;
+  if (is_plain) {
+    // All members are plain, and type is not empty.
+    // We still need to check that the in-memory alignment
+    // is the same as the CDR mandated alignment.
+    using DataType = turtlesim__action__RotateAbsolute_Goal;
+    is_plain =
+      (
+      offsetof(DataType, theta) +
+      last_member_size
+      ) == ret_val;
+  }
+
+  return ret_val;
 }
 
-static size_t _RotateAbsolute_Goal__max_serialized_size(bool & full_bounded)
+static size_t _RotateAbsolute_Goal__max_serialized_size(char & bounds_info)
 {
-  return max_serialized_size_turtlesim__action__RotateAbsolute_Goal(
-    full_bounded, 0);
+  bool full_bounded;
+  bool is_plain;
+  size_t ret_val;
+
+  ret_val = max_serialized_size_turtlesim__action__RotateAbsolute_Goal(
+    full_bounded, is_plain, 0);
+
+  bounds_info =
+    is_plain ? ROSIDL_TYPESUPPORT_FASTRTPS_PLAIN_TYPE :
+    full_bounded ? ROSIDL_TYPESUPPORT_FASTRTPS_BOUNDED_TYPE : ROSIDL_TYPESUPPORT_FASTRTPS_UNBOUNDED_TYPE;
+  return ret_val;
 }
 
 
@@ -238,7 +266,7 @@ static bool _RotateAbsolute_Result__cdr_deserialize(
   }
 
   return true;
-}
+}  // NOLINT(readability/fn_size)
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t get_serialized_size_turtlesim__action__RotateAbsolute_Result(
@@ -274,31 +302,59 @@ static uint32_t _RotateAbsolute_Result__get_serialized_size(const void * untyped
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_Result(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment)
 {
   size_t initial_alignment = current_alignment;
 
   const size_t padding = 4;
   const size_t wchar_size = 4;
+  size_t last_member_size = 0;
+  (void)last_member_size;
   (void)padding;
   (void)wchar_size;
-  (void)full_bounded;
+
+  full_bounded = true;
+  is_plain = true;
 
   // member: delta
   {
     size_t array_size = 1;
 
+    last_member_size = array_size * sizeof(uint32_t);
     current_alignment += array_size * sizeof(uint32_t) +
       eprosima::fastcdr::Cdr::alignment(current_alignment, sizeof(uint32_t));
   }
 
-  return current_alignment - initial_alignment;
+  size_t ret_val = current_alignment - initial_alignment;
+  if (is_plain) {
+    // All members are plain, and type is not empty.
+    // We still need to check that the in-memory alignment
+    // is the same as the CDR mandated alignment.
+    using DataType = turtlesim__action__RotateAbsolute_Result;
+    is_plain =
+      (
+      offsetof(DataType, delta) +
+      last_member_size
+      ) == ret_val;
+  }
+
+  return ret_val;
 }
 
-static size_t _RotateAbsolute_Result__max_serialized_size(bool & full_bounded)
+static size_t _RotateAbsolute_Result__max_serialized_size(char & bounds_info)
 {
-  return max_serialized_size_turtlesim__action__RotateAbsolute_Result(
-    full_bounded, 0);
+  bool full_bounded;
+  bool is_plain;
+  size_t ret_val;
+
+  ret_val = max_serialized_size_turtlesim__action__RotateAbsolute_Result(
+    full_bounded, is_plain, 0);
+
+  bounds_info =
+    is_plain ? ROSIDL_TYPESUPPORT_FASTRTPS_PLAIN_TYPE :
+    full_bounded ? ROSIDL_TYPESUPPORT_FASTRTPS_BOUNDED_TYPE : ROSIDL_TYPESUPPORT_FASTRTPS_UNBOUNDED_TYPE;
+  return ret_val;
 }
 
 
@@ -404,7 +460,7 @@ static bool _RotateAbsolute_Feedback__cdr_deserialize(
   }
 
   return true;
-}
+}  // NOLINT(readability/fn_size)
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t get_serialized_size_turtlesim__action__RotateAbsolute_Feedback(
@@ -440,31 +496,59 @@ static uint32_t _RotateAbsolute_Feedback__get_serialized_size(const void * untyp
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_Feedback(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment)
 {
   size_t initial_alignment = current_alignment;
 
   const size_t padding = 4;
   const size_t wchar_size = 4;
+  size_t last_member_size = 0;
+  (void)last_member_size;
   (void)padding;
   (void)wchar_size;
-  (void)full_bounded;
+
+  full_bounded = true;
+  is_plain = true;
 
   // member: remaining
   {
     size_t array_size = 1;
 
+    last_member_size = array_size * sizeof(uint32_t);
     current_alignment += array_size * sizeof(uint32_t) +
       eprosima::fastcdr::Cdr::alignment(current_alignment, sizeof(uint32_t));
   }
 
-  return current_alignment - initial_alignment;
+  size_t ret_val = current_alignment - initial_alignment;
+  if (is_plain) {
+    // All members are plain, and type is not empty.
+    // We still need to check that the in-memory alignment
+    // is the same as the CDR mandated alignment.
+    using DataType = turtlesim__action__RotateAbsolute_Feedback;
+    is_plain =
+      (
+      offsetof(DataType, remaining) +
+      last_member_size
+      ) == ret_val;
+  }
+
+  return ret_val;
 }
 
-static size_t _RotateAbsolute_Feedback__max_serialized_size(bool & full_bounded)
+static size_t _RotateAbsolute_Feedback__max_serialized_size(char & bounds_info)
 {
-  return max_serialized_size_turtlesim__action__RotateAbsolute_Feedback(
-    full_bounded, 0);
+  bool full_bounded;
+  bool is_plain;
+  size_t ret_val;
+
+  ret_val = max_serialized_size_turtlesim__action__RotateAbsolute_Feedback(
+    full_bounded, is_plain, 0);
+
+  bounds_info =
+    is_plain ? ROSIDL_TYPESUPPORT_FASTRTPS_PLAIN_TYPE :
+    full_bounded ? ROSIDL_TYPESUPPORT_FASTRTPS_BOUNDED_TYPE : ROSIDL_TYPESUPPORT_FASTRTPS_UNBOUNDED_TYPE;
+  return ret_val;
 }
 
 
@@ -543,6 +627,7 @@ size_t get_serialized_size_turtlesim__action__RotateAbsolute_Goal(
 
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_Goal(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 const rosidl_message_type_support_t *
@@ -555,6 +640,7 @@ size_t get_serialized_size_unique_identifier_msgs__msg__UUID(
 ROSIDL_TYPESUPPORT_FASTRTPS_C_IMPORT_turtlesim
 size_t max_serialized_size_unique_identifier_msgs__msg__UUID(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_IMPORT_turtlesim
@@ -642,7 +728,7 @@ static bool _RotateAbsolute_SendGoal_Request__cdr_deserialize(
   }
 
   return true;
-}
+}  // NOLINT(readability/fn_size)
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t get_serialized_size_turtlesim__action__RotateAbsolute_SendGoal_Request(
@@ -680,25 +766,38 @@ static uint32_t _RotateAbsolute_SendGoal_Request__get_serialized_size(const void
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_SendGoal_Request(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment)
 {
   size_t initial_alignment = current_alignment;
 
   const size_t padding = 4;
   const size_t wchar_size = 4;
+  size_t last_member_size = 0;
+  (void)last_member_size;
   (void)padding;
   (void)wchar_size;
-  (void)full_bounded;
+
+  full_bounded = true;
+  is_plain = true;
 
   // member: goal_id
   {
     size_t array_size = 1;
 
 
+    last_member_size = 0;
     for (size_t index = 0; index < array_size; ++index) {
-      current_alignment +=
+      bool inner_full_bounded;
+      bool inner_is_plain;
+      size_t inner_size;
+      inner_size =
         max_serialized_size_unique_identifier_msgs__msg__UUID(
-        full_bounded, current_alignment);
+        inner_full_bounded, inner_is_plain, current_alignment);
+      last_member_size += inner_size;
+      current_alignment += inner_size;
+      full_bounded &= inner_full_bounded;
+      is_plain &= inner_is_plain;
     }
   }
   // member: goal
@@ -706,20 +805,50 @@ size_t max_serialized_size_turtlesim__action__RotateAbsolute_SendGoal_Request(
     size_t array_size = 1;
 
 
+    last_member_size = 0;
     for (size_t index = 0; index < array_size; ++index) {
-      current_alignment +=
+      bool inner_full_bounded;
+      bool inner_is_plain;
+      size_t inner_size;
+      inner_size =
         max_serialized_size_turtlesim__action__RotateAbsolute_Goal(
-        full_bounded, current_alignment);
+        inner_full_bounded, inner_is_plain, current_alignment);
+      last_member_size += inner_size;
+      current_alignment += inner_size;
+      full_bounded &= inner_full_bounded;
+      is_plain &= inner_is_plain;
     }
   }
 
-  return current_alignment - initial_alignment;
+  size_t ret_val = current_alignment - initial_alignment;
+  if (is_plain) {
+    // All members are plain, and type is not empty.
+    // We still need to check that the in-memory alignment
+    // is the same as the CDR mandated alignment.
+    using DataType = turtlesim__action__RotateAbsolute_SendGoal_Request;
+    is_plain =
+      (
+      offsetof(DataType, goal) +
+      last_member_size
+      ) == ret_val;
+  }
+
+  return ret_val;
 }
 
-static size_t _RotateAbsolute_SendGoal_Request__max_serialized_size(bool & full_bounded)
+static size_t _RotateAbsolute_SendGoal_Request__max_serialized_size(char & bounds_info)
 {
-  return max_serialized_size_turtlesim__action__RotateAbsolute_SendGoal_Request(
-    full_bounded, 0);
+  bool full_bounded;
+  bool is_plain;
+  size_t ret_val;
+
+  ret_val = max_serialized_size_turtlesim__action__RotateAbsolute_SendGoal_Request(
+    full_bounded, is_plain, 0);
+
+  bounds_info =
+    is_plain ? ROSIDL_TYPESUPPORT_FASTRTPS_PLAIN_TYPE :
+    full_bounded ? ROSIDL_TYPESUPPORT_FASTRTPS_BOUNDED_TYPE : ROSIDL_TYPESUPPORT_FASTRTPS_UNBOUNDED_TYPE;
+  return ret_val;
 }
 
 
@@ -798,6 +927,7 @@ size_t get_serialized_size_builtin_interfaces__msg__Time(
 ROSIDL_TYPESUPPORT_FASTRTPS_C_IMPORT_turtlesim
 size_t max_serialized_size_builtin_interfaces__msg__Time(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_IMPORT_turtlesim
@@ -869,7 +999,7 @@ static bool _RotateAbsolute_SendGoal_Response__cdr_deserialize(
   }
 
   return true;
-}
+}  // NOLINT(readability/fn_size)
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t get_serialized_size_turtlesim__action__RotateAbsolute_SendGoal_Response(
@@ -909,20 +1039,26 @@ static uint32_t _RotateAbsolute_SendGoal_Response__get_serialized_size(const voi
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_SendGoal_Response(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment)
 {
   size_t initial_alignment = current_alignment;
 
   const size_t padding = 4;
   const size_t wchar_size = 4;
+  size_t last_member_size = 0;
+  (void)last_member_size;
   (void)padding;
   (void)wchar_size;
-  (void)full_bounded;
+
+  full_bounded = true;
+  is_plain = true;
 
   // member: accepted
   {
     size_t array_size = 1;
 
+    last_member_size = array_size * sizeof(uint8_t);
     current_alignment += array_size * sizeof(uint8_t);
   }
   // member: stamp
@@ -930,20 +1066,50 @@ size_t max_serialized_size_turtlesim__action__RotateAbsolute_SendGoal_Response(
     size_t array_size = 1;
 
 
+    last_member_size = 0;
     for (size_t index = 0; index < array_size; ++index) {
-      current_alignment +=
+      bool inner_full_bounded;
+      bool inner_is_plain;
+      size_t inner_size;
+      inner_size =
         max_serialized_size_builtin_interfaces__msg__Time(
-        full_bounded, current_alignment);
+        inner_full_bounded, inner_is_plain, current_alignment);
+      last_member_size += inner_size;
+      current_alignment += inner_size;
+      full_bounded &= inner_full_bounded;
+      is_plain &= inner_is_plain;
     }
   }
 
-  return current_alignment - initial_alignment;
+  size_t ret_val = current_alignment - initial_alignment;
+  if (is_plain) {
+    // All members are plain, and type is not empty.
+    // We still need to check that the in-memory alignment
+    // is the same as the CDR mandated alignment.
+    using DataType = turtlesim__action__RotateAbsolute_SendGoal_Response;
+    is_plain =
+      (
+      offsetof(DataType, stamp) +
+      last_member_size
+      ) == ret_val;
+  }
+
+  return ret_val;
 }
 
-static size_t _RotateAbsolute_SendGoal_Response__max_serialized_size(bool & full_bounded)
+static size_t _RotateAbsolute_SendGoal_Response__max_serialized_size(char & bounds_info)
 {
-  return max_serialized_size_turtlesim__action__RotateAbsolute_SendGoal_Response(
-    full_bounded, 0);
+  bool full_bounded;
+  bool is_plain;
+  size_t ret_val;
+
+  ret_val = max_serialized_size_turtlesim__action__RotateAbsolute_SendGoal_Response(
+    full_bounded, is_plain, 0);
+
+  bounds_info =
+    is_plain ? ROSIDL_TYPESUPPORT_FASTRTPS_PLAIN_TYPE :
+    full_bounded ? ROSIDL_TYPESUPPORT_FASTRTPS_BOUNDED_TYPE : ROSIDL_TYPESUPPORT_FASTRTPS_UNBOUNDED_TYPE;
+  return ret_val;
 }
 
 
@@ -1058,6 +1224,7 @@ size_t get_serialized_size_unique_identifier_msgs__msg__UUID(
 ROSIDL_TYPESUPPORT_FASTRTPS_C_IMPORT_turtlesim
 size_t max_serialized_size_unique_identifier_msgs__msg__UUID(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_IMPORT_turtlesim
@@ -1117,7 +1284,7 @@ static bool _RotateAbsolute_GetResult_Request__cdr_deserialize(
   }
 
   return true;
-}
+}  // NOLINT(readability/fn_size)
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t get_serialized_size_turtlesim__action__RotateAbsolute_GetResult_Request(
@@ -1151,35 +1318,70 @@ static uint32_t _RotateAbsolute_GetResult_Request__get_serialized_size(const voi
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_GetResult_Request(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment)
 {
   size_t initial_alignment = current_alignment;
 
   const size_t padding = 4;
   const size_t wchar_size = 4;
+  size_t last_member_size = 0;
+  (void)last_member_size;
   (void)padding;
   (void)wchar_size;
-  (void)full_bounded;
+
+  full_bounded = true;
+  is_plain = true;
 
   // member: goal_id
   {
     size_t array_size = 1;
 
 
+    last_member_size = 0;
     for (size_t index = 0; index < array_size; ++index) {
-      current_alignment +=
+      bool inner_full_bounded;
+      bool inner_is_plain;
+      size_t inner_size;
+      inner_size =
         max_serialized_size_unique_identifier_msgs__msg__UUID(
-        full_bounded, current_alignment);
+        inner_full_bounded, inner_is_plain, current_alignment);
+      last_member_size += inner_size;
+      current_alignment += inner_size;
+      full_bounded &= inner_full_bounded;
+      is_plain &= inner_is_plain;
     }
   }
 
-  return current_alignment - initial_alignment;
+  size_t ret_val = current_alignment - initial_alignment;
+  if (is_plain) {
+    // All members are plain, and type is not empty.
+    // We still need to check that the in-memory alignment
+    // is the same as the CDR mandated alignment.
+    using DataType = turtlesim__action__RotateAbsolute_GetResult_Request;
+    is_plain =
+      (
+      offsetof(DataType, goal_id) +
+      last_member_size
+      ) == ret_val;
+  }
+
+  return ret_val;
 }
 
-static size_t _RotateAbsolute_GetResult_Request__max_serialized_size(bool & full_bounded)
+static size_t _RotateAbsolute_GetResult_Request__max_serialized_size(char & bounds_info)
 {
-  return max_serialized_size_turtlesim__action__RotateAbsolute_GetResult_Request(
-    full_bounded, 0);
+  bool full_bounded;
+  bool is_plain;
+  size_t ret_val;
+
+  ret_val = max_serialized_size_turtlesim__action__RotateAbsolute_GetResult_Request(
+    full_bounded, is_plain, 0);
+
+  bounds_info =
+    is_plain ? ROSIDL_TYPESUPPORT_FASTRTPS_PLAIN_TYPE :
+    full_bounded ? ROSIDL_TYPESUPPORT_FASTRTPS_BOUNDED_TYPE : ROSIDL_TYPESUPPORT_FASTRTPS_UNBOUNDED_TYPE;
+  return ret_val;
 }
 
 
@@ -1257,6 +1459,7 @@ size_t get_serialized_size_turtlesim__action__RotateAbsolute_Result(
 
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_Result(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 const rosidl_message_type_support_t *
@@ -1325,7 +1528,7 @@ static bool _RotateAbsolute_GetResult_Response__cdr_deserialize(
   }
 
   return true;
-}
+}  // NOLINT(readability/fn_size)
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t get_serialized_size_turtlesim__action__RotateAbsolute_GetResult_Response(
@@ -1365,20 +1568,26 @@ static uint32_t _RotateAbsolute_GetResult_Response__get_serialized_size(const vo
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_GetResult_Response(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment)
 {
   size_t initial_alignment = current_alignment;
 
   const size_t padding = 4;
   const size_t wchar_size = 4;
+  size_t last_member_size = 0;
+  (void)last_member_size;
   (void)padding;
   (void)wchar_size;
-  (void)full_bounded;
+
+  full_bounded = true;
+  is_plain = true;
 
   // member: status
   {
     size_t array_size = 1;
 
+    last_member_size = array_size * sizeof(uint8_t);
     current_alignment += array_size * sizeof(uint8_t);
   }
   // member: result
@@ -1386,20 +1595,50 @@ size_t max_serialized_size_turtlesim__action__RotateAbsolute_GetResult_Response(
     size_t array_size = 1;
 
 
+    last_member_size = 0;
     for (size_t index = 0; index < array_size; ++index) {
-      current_alignment +=
+      bool inner_full_bounded;
+      bool inner_is_plain;
+      size_t inner_size;
+      inner_size =
         max_serialized_size_turtlesim__action__RotateAbsolute_Result(
-        full_bounded, current_alignment);
+        inner_full_bounded, inner_is_plain, current_alignment);
+      last_member_size += inner_size;
+      current_alignment += inner_size;
+      full_bounded &= inner_full_bounded;
+      is_plain &= inner_is_plain;
     }
   }
 
-  return current_alignment - initial_alignment;
+  size_t ret_val = current_alignment - initial_alignment;
+  if (is_plain) {
+    // All members are plain, and type is not empty.
+    // We still need to check that the in-memory alignment
+    // is the same as the CDR mandated alignment.
+    using DataType = turtlesim__action__RotateAbsolute_GetResult_Response;
+    is_plain =
+      (
+      offsetof(DataType, result) +
+      last_member_size
+      ) == ret_val;
+  }
+
+  return ret_val;
 }
 
-static size_t _RotateAbsolute_GetResult_Response__max_serialized_size(bool & full_bounded)
+static size_t _RotateAbsolute_GetResult_Response__max_serialized_size(char & bounds_info)
 {
-  return max_serialized_size_turtlesim__action__RotateAbsolute_GetResult_Response(
-    full_bounded, 0);
+  bool full_bounded;
+  bool is_plain;
+  size_t ret_val;
+
+  ret_val = max_serialized_size_turtlesim__action__RotateAbsolute_GetResult_Response(
+    full_bounded, is_plain, 0);
+
+  bounds_info =
+    is_plain ? ROSIDL_TYPESUPPORT_FASTRTPS_PLAIN_TYPE :
+    full_bounded ? ROSIDL_TYPESUPPORT_FASTRTPS_BOUNDED_TYPE : ROSIDL_TYPESUPPORT_FASTRTPS_UNBOUNDED_TYPE;
+  return ret_val;
 }
 
 
@@ -1517,6 +1756,7 @@ size_t get_serialized_size_turtlesim__action__RotateAbsolute_Feedback(
 
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_Feedback(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 const rosidl_message_type_support_t *
@@ -1529,6 +1769,7 @@ size_t get_serialized_size_unique_identifier_msgs__msg__UUID(
 ROSIDL_TYPESUPPORT_FASTRTPS_C_IMPORT_turtlesim
 size_t max_serialized_size_unique_identifier_msgs__msg__UUID(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_IMPORT_turtlesim
@@ -1616,7 +1857,7 @@ static bool _RotateAbsolute_FeedbackMessage__cdr_deserialize(
   }
 
   return true;
-}
+}  // NOLINT(readability/fn_size)
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t get_serialized_size_turtlesim__action__RotateAbsolute_FeedbackMessage(
@@ -1654,25 +1895,38 @@ static uint32_t _RotateAbsolute_FeedbackMessage__get_serialized_size(const void 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_FeedbackMessage(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment)
 {
   size_t initial_alignment = current_alignment;
 
   const size_t padding = 4;
   const size_t wchar_size = 4;
+  size_t last_member_size = 0;
+  (void)last_member_size;
   (void)padding;
   (void)wchar_size;
-  (void)full_bounded;
+
+  full_bounded = true;
+  is_plain = true;
 
   // member: goal_id
   {
     size_t array_size = 1;
 
 
+    last_member_size = 0;
     for (size_t index = 0; index < array_size; ++index) {
-      current_alignment +=
+      bool inner_full_bounded;
+      bool inner_is_plain;
+      size_t inner_size;
+      inner_size =
         max_serialized_size_unique_identifier_msgs__msg__UUID(
-        full_bounded, current_alignment);
+        inner_full_bounded, inner_is_plain, current_alignment);
+      last_member_size += inner_size;
+      current_alignment += inner_size;
+      full_bounded &= inner_full_bounded;
+      is_plain &= inner_is_plain;
     }
   }
   // member: feedback
@@ -1680,20 +1934,50 @@ size_t max_serialized_size_turtlesim__action__RotateAbsolute_FeedbackMessage(
     size_t array_size = 1;
 
 
+    last_member_size = 0;
     for (size_t index = 0; index < array_size; ++index) {
-      current_alignment +=
+      bool inner_full_bounded;
+      bool inner_is_plain;
+      size_t inner_size;
+      inner_size =
         max_serialized_size_turtlesim__action__RotateAbsolute_Feedback(
-        full_bounded, current_alignment);
+        inner_full_bounded, inner_is_plain, current_alignment);
+      last_member_size += inner_size;
+      current_alignment += inner_size;
+      full_bounded &= inner_full_bounded;
+      is_plain &= inner_is_plain;
     }
   }
 
-  return current_alignment - initial_alignment;
+  size_t ret_val = current_alignment - initial_alignment;
+  if (is_plain) {
+    // All members are plain, and type is not empty.
+    // We still need to check that the in-memory alignment
+    // is the same as the CDR mandated alignment.
+    using DataType = turtlesim__action__RotateAbsolute_FeedbackMessage;
+    is_plain =
+      (
+      offsetof(DataType, feedback) +
+      last_member_size
+      ) == ret_val;
+  }
+
+  return ret_val;
 }
 
-static size_t _RotateAbsolute_FeedbackMessage__max_serialized_size(bool & full_bounded)
+static size_t _RotateAbsolute_FeedbackMessage__max_serialized_size(char & bounds_info)
 {
-  return max_serialized_size_turtlesim__action__RotateAbsolute_FeedbackMessage(
-    full_bounded, 0);
+  bool full_bounded;
+  bool is_plain;
+  size_t ret_val;
+
+  ret_val = max_serialized_size_turtlesim__action__RotateAbsolute_FeedbackMessage(
+    full_bounded, is_plain, 0);
+
+  bounds_info =
+    is_plain ? ROSIDL_TYPESUPPORT_FASTRTPS_PLAIN_TYPE :
+    full_bounded ? ROSIDL_TYPESUPPORT_FASTRTPS_BOUNDED_TYPE : ROSIDL_TYPESUPPORT_FASTRTPS_UNBOUNDED_TYPE;
+  return ret_val;
 }
 
 

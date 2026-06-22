@@ -7,5 +7,6 @@
 #include "turtlesim/srv/detail/spawn__struct.hpp"
 #include "turtlesim/srv/detail/spawn__builder.hpp"
 #include "turtlesim/srv/detail/spawn__traits.hpp"
+#include "turtlesim/srv/detail/spawn__type_support.hpp"
 
 #endif  // TURTLESIM__SRV__SPAWN_HPP_

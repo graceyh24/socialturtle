@@ -23,6 +23,7 @@ size_t get_serialized_size_turtlesim__msg__Pose(
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__msg__Pose(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim

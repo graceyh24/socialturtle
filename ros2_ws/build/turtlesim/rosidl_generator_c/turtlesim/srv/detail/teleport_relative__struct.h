@@ -17,7 +17,7 @@ extern "C"
 
 // Constants defined in the message
 
-// Struct defined in srv/TeleportRelative in the package turtlesim.
+/// Struct defined in srv/TeleportRelative in the package turtlesim.
 typedef struct turtlesim__srv__TeleportRelative_Request
 {
   float linear;
@@ -37,7 +37,7 @@ typedef struct turtlesim__srv__TeleportRelative_Request__Sequence
 
 // Constants defined in the message
 
-// Struct defined in srv/TeleportRelative in the package turtlesim.
+/// Struct defined in srv/TeleportRelative in the package turtlesim.
 typedef struct turtlesim__srv__TeleportRelative_Response
 {
   uint8_t structure_needs_at_least_one_member;

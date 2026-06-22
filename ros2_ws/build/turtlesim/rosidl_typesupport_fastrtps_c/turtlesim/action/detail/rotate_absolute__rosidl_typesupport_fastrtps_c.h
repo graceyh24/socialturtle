@@ -23,6 +23,7 @@ size_t get_serialized_size_turtlesim__action__RotateAbsolute_Goal(
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_Goal(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
@@ -55,6 +56,7 @@ size_t get_serialized_size_turtlesim__action__RotateAbsolute_Result(
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_Result(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
@@ -87,6 +89,7 @@ size_t get_serialized_size_turtlesim__action__RotateAbsolute_Feedback(
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_Feedback(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
@@ -119,6 +122,7 @@ size_t get_serialized_size_turtlesim__action__RotateAbsolute_SendGoal_Request(
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_SendGoal_Request(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
@@ -151,6 +155,7 @@ size_t get_serialized_size_turtlesim__action__RotateAbsolute_SendGoal_Response(
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_SendGoal_Response(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
@@ -202,6 +207,7 @@ size_t get_serialized_size_turtlesim__action__RotateAbsolute_GetResult_Request(
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_GetResult_Request(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
@@ -234,6 +240,7 @@ size_t get_serialized_size_turtlesim__action__RotateAbsolute_GetResult_Response(
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_GetResult_Response(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
@@ -286,6 +293,7 @@ size_t get_serialized_size_turtlesim__action__RotateAbsolute_FeedbackMessage(
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__action__RotateAbsolute_FeedbackMessage(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim

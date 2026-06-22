@@ -92,7 +92,7 @@ static bool _TeleportAbsolute_Request__cdr_deserialize(
   }
 
   return true;
-}
+}  // NOLINT(readability/fn_size)
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t get_serialized_size_turtlesim__srv__TeleportAbsolute_Request(
@@ -140,20 +140,26 @@ static uint32_t _TeleportAbsolute_Request__get_serialized_size(const void * unty
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__srv__TeleportAbsolute_Request(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment)
 {
   size_t initial_alignment = current_alignment;
 
   const size_t padding = 4;
   const size_t wchar_size = 4;
+  size_t last_member_size = 0;
+  (void)last_member_size;
   (void)padding;
   (void)wchar_size;
-  (void)full_bounded;
+
+  full_bounded = true;
+  is_plain = true;
 
   // member: x
   {
     size_t array_size = 1;
 
+    last_member_size = array_size * sizeof(uint32_t);
     current_alignment += array_size * sizeof(uint32_t) +
       eprosima::fastcdr::Cdr::alignment(current_alignment, sizeof(uint32_t));
   }
@@ -161,6 +167,7 @@ size_t max_serialized_size_turtlesim__srv__TeleportAbsolute_Request(
   {
     size_t array_size = 1;
 
+    last_member_size = array_size * sizeof(uint32_t);
     current_alignment += array_size * sizeof(uint32_t) +
       eprosima::fastcdr::Cdr::alignment(current_alignment, sizeof(uint32_t));
   }
@@ -168,17 +175,40 @@ size_t max_serialized_size_turtlesim__srv__TeleportAbsolute_Request(
   {
     size_t array_size = 1;
 
+    last_member_size = array_size * sizeof(uint32_t);
     current_alignment += array_size * sizeof(uint32_t) +
       eprosima::fastcdr::Cdr::alignment(current_alignment, sizeof(uint32_t));
   }
 
-  return current_alignment - initial_alignment;
+  size_t ret_val = current_alignment - initial_alignment;
+  if (is_plain) {
+    // All members are plain, and type is not empty.
+    // We still need to check that the in-memory alignment
+    // is the same as the CDR mandated alignment.
+    using DataType = turtlesim__srv__TeleportAbsolute_Request;
+    is_plain =
+      (
+      offsetof(DataType, theta) +
+      last_member_size
+      ) == ret_val;
+  }
+
+  return ret_val;
 }
 
-static size_t _TeleportAbsolute_Request__max_serialized_size(bool & full_bounded)
+static size_t _TeleportAbsolute_Request__max_serialized_size(char & bounds_info)
 {
-  return max_serialized_size_turtlesim__srv__TeleportAbsolute_Request(
-    full_bounded, 0);
+  bool full_bounded;
+  bool is_plain;
+  size_t ret_val;
+
+  ret_val = max_serialized_size_turtlesim__srv__TeleportAbsolute_Request(
+    full_bounded, is_plain, 0);
+
+  bounds_info =
+    is_plain ? ROSIDL_TYPESUPPORT_FASTRTPS_PLAIN_TYPE :
+    full_bounded ? ROSIDL_TYPESUPPORT_FASTRTPS_BOUNDED_TYPE : ROSIDL_TYPESUPPORT_FASTRTPS_UNBOUNDED_TYPE;
+  return ret_val;
 }
 
 
@@ -284,7 +314,7 @@ static bool _TeleportAbsolute_Response__cdr_deserialize(
   }
 
   return true;
-}
+}  // NOLINT(readability/fn_size)
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t get_serialized_size_turtlesim__srv__TeleportAbsolute_Response(
@@ -320,30 +350,58 @@ static uint32_t _TeleportAbsolute_Response__get_serialized_size(const void * unt
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__srv__TeleportAbsolute_Response(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment)
 {
   size_t initial_alignment = current_alignment;
 
   const size_t padding = 4;
   const size_t wchar_size = 4;
+  size_t last_member_size = 0;
+  (void)last_member_size;
   (void)padding;
   (void)wchar_size;
-  (void)full_bounded;
+
+  full_bounded = true;
+  is_plain = true;
 
   // member: structure_needs_at_least_one_member
   {
     size_t array_size = 1;
 
+    last_member_size = array_size * sizeof(uint8_t);
     current_alignment += array_size * sizeof(uint8_t);
   }
 
-  return current_alignment - initial_alignment;
+  size_t ret_val = current_alignment - initial_alignment;
+  if (is_plain) {
+    // All members are plain, and type is not empty.
+    // We still need to check that the in-memory alignment
+    // is the same as the CDR mandated alignment.
+    using DataType = turtlesim__srv__TeleportAbsolute_Response;
+    is_plain =
+      (
+      offsetof(DataType, structure_needs_at_least_one_member) +
+      last_member_size
+      ) == ret_val;
+  }
+
+  return ret_val;
 }
 
-static size_t _TeleportAbsolute_Response__max_serialized_size(bool & full_bounded)
+static size_t _TeleportAbsolute_Response__max_serialized_size(char & bounds_info)
 {
-  return max_serialized_size_turtlesim__srv__TeleportAbsolute_Response(
-    full_bounded, 0);
+  bool full_bounded;
+  bool is_plain;
+  size_t ret_val;
+
+  ret_val = max_serialized_size_turtlesim__srv__TeleportAbsolute_Response(
+    full_bounded, is_plain, 0);
+
+  bounds_info =
+    is_plain ? ROSIDL_TYPESUPPORT_FASTRTPS_PLAIN_TYPE :
+    full_bounded ? ROSIDL_TYPESUPPORT_FASTRTPS_BOUNDED_TYPE : ROSIDL_TYPESUPPORT_FASTRTPS_UNBOUNDED_TYPE;
+  return ret_val;
 }
 
 

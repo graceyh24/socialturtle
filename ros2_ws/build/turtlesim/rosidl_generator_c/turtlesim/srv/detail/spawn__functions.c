@@ -239,22 +239,27 @@ turtlesim__srv__Spawn_Request__Sequence__copy(
   if (output->capacity < input->size) {
     const size_t allocation_size =
       input->size * sizeof(turtlesim__srv__Spawn_Request);
+    rcutils_allocator_t allocator = rcutils_get_default_allocator();
     turtlesim__srv__Spawn_Request * data =
-      (turtlesim__srv__Spawn_Request *)realloc(output->data, allocation_size);
+      (turtlesim__srv__Spawn_Request *)allocator.reallocate(
+      output->data, allocation_size, allocator.state);
     if (!data) {
       return false;
     }
+    // If reallocation succeeded, memory may or may not have been moved
+    // to fulfill the allocation request, invalidating output->data.
+    output->data = data;
     for (size_t i = output->capacity; i < input->size; ++i) {
-      if (!turtlesim__srv__Spawn_Request__init(&data[i])) {
-        /* free currently allocated and return false */
+      if (!turtlesim__srv__Spawn_Request__init(&output->data[i])) {
+        // If initialization of any new item fails, roll back
+        // all previously initialized items. Existing items
+        // in output are to be left unmodified.
         for (; i-- > output->capacity; ) {
-          turtlesim__srv__Spawn_Request__fini(&data[i]);
+          turtlesim__srv__Spawn_Request__fini(&output->data[i]);
         }
-        free(data);
         return false;
       }
     }
-    output->data = data;
     output->capacity = input->size;
   }
   output->size = input->size;
@@ -475,22 +480,27 @@ turtlesim__srv__Spawn_Response__Sequence__copy(
   if (output->capacity < input->size) {
     const size_t allocation_size =
       input->size * sizeof(turtlesim__srv__Spawn_Response);
+    rcutils_allocator_t allocator = rcutils_get_default_allocator();
     turtlesim__srv__Spawn_Response * data =
-      (turtlesim__srv__Spawn_Response *)realloc(output->data, allocation_size);
+      (turtlesim__srv__Spawn_Response *)allocator.reallocate(
+      output->data, allocation_size, allocator.state);
     if (!data) {
       return false;
     }
+    // If reallocation succeeded, memory may or may not have been moved
+    // to fulfill the allocation request, invalidating output->data.
+    output->data = data;
     for (size_t i = output->capacity; i < input->size; ++i) {
-      if (!turtlesim__srv__Spawn_Response__init(&data[i])) {
-        /* free currently allocated and return false */
+      if (!turtlesim__srv__Spawn_Response__init(&output->data[i])) {
+        // If initialization of any new item fails, roll back
+        // all previously initialized items. Existing items
+        // in output are to be left unmodified.
         for (; i-- > output->capacity; ) {
-          turtlesim__srv__Spawn_Response__fini(&data[i]);
+          turtlesim__srv__Spawn_Response__fini(&output->data[i]);
         }
-        free(data);
         return false;
       }
     }
-    output->data = data;
     output->capacity = input->size;
   }
   output->size = input->size;

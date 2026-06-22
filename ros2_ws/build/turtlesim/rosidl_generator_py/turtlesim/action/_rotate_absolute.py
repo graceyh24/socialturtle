@@ -5,6 +5,10 @@
 
 # Import statements for member types
 
+import builtins  # noqa: E402, I100
+
+import math  # noqa: E402, I100
+
 import rosidl_parser.definition  # noqa: E402, I100
 
 
@@ -108,7 +112,7 @@ class RotateAbsolute_Goal(metaclass=Metaclass_RotateAbsolute_Goal):
         from copy import copy
         return copy(cls._fields_and_field_types)
 
-    @property
+    @builtins.property
     def theta(self):
         """Message field 'theta'."""
         return self._theta
@@ -119,10 +123,18 @@ class RotateAbsolute_Goal(metaclass=Metaclass_RotateAbsolute_Goal):
             assert \
                 isinstance(value, float), \
                 "The 'theta' field must be of type 'float'"
+            assert not (value < -3.402823466e+38 or value > 3.402823466e+38) or math.isinf(value), \
+                "The 'theta' field must be a float in [-3.402823466e+38, 3.402823466e+38]"
         self._theta = value
 
 
 # Import statements for member types
+
+# already imported above
+# import builtins
+
+# already imported above
+# import math
 
 # already imported above
 # import rosidl_parser.definition
@@ -228,7 +240,7 @@ class RotateAbsolute_Result(metaclass=Metaclass_RotateAbsolute_Result):
         from copy import copy
         return copy(cls._fields_and_field_types)
 
-    @property
+    @builtins.property
     def delta(self):
         """Message field 'delta'."""
         return self._delta
@@ -239,10 +251,18 @@ class RotateAbsolute_Result(metaclass=Metaclass_RotateAbsolute_Result):
             assert \
                 isinstance(value, float), \
                 "The 'delta' field must be of type 'float'"
+            assert not (value < -3.402823466e+38 or value > 3.402823466e+38) or math.isinf(value), \
+                "The 'delta' field must be a float in [-3.402823466e+38, 3.402823466e+38]"
         self._delta = value
 
 
 # Import statements for member types
+
+# already imported above
+# import builtins
+
+# already imported above
+# import math
 
 # already imported above
 # import rosidl_parser.definition
@@ -348,7 +368,7 @@ class RotateAbsolute_Feedback(metaclass=Metaclass_RotateAbsolute_Feedback):
         from copy import copy
         return copy(cls._fields_and_field_types)
 
-    @property
+    @builtins.property
     def remaining(self):
         """Message field 'remaining'."""
         return self._remaining
@@ -359,10 +379,15 @@ class RotateAbsolute_Feedback(metaclass=Metaclass_RotateAbsolute_Feedback):
             assert \
                 isinstance(value, float), \
                 "The 'remaining' field must be of type 'float'"
+            assert not (value < -3.402823466e+38 or value > 3.402823466e+38) or math.isinf(value), \
+                "The 'remaining' field must be a float in [-3.402823466e+38, 3.402823466e+38]"
         self._remaining = value
 
 
 # Import statements for member types
+
+# already imported above
+# import builtins
 
 # already imported above
 # import rosidl_parser.definition
@@ -484,7 +509,7 @@ class RotateAbsolute_SendGoal_Request(metaclass=Metaclass_RotateAbsolute_SendGoa
         from copy import copy
         return copy(cls._fields_and_field_types)
 
-    @property
+    @builtins.property
     def goal_id(self):
         """Message field 'goal_id'."""
         return self._goal_id
@@ -498,7 +523,7 @@ class RotateAbsolute_SendGoal_Request(metaclass=Metaclass_RotateAbsolute_SendGoa
                 "The 'goal_id' field must be a sub message of type 'UUID'"
         self._goal_id = value
 
-    @property
+    @builtins.property
     def goal(self):
         """Message field 'goal'."""
         return self._goal
@@ -514,6 +539,9 @@ class RotateAbsolute_SendGoal_Request(metaclass=Metaclass_RotateAbsolute_SendGoa
 
 
 # Import statements for member types
+
+# already imported above
+# import builtins
 
 # already imported above
 # import rosidl_parser.definition
@@ -630,7 +658,7 @@ class RotateAbsolute_SendGoal_Response(metaclass=Metaclass_RotateAbsolute_SendGo
         from copy import copy
         return copy(cls._fields_and_field_types)
 
-    @property
+    @builtins.property
     def accepted(self):
         """Message field 'accepted'."""
         return self._accepted
@@ -643,7 +671,7 @@ class RotateAbsolute_SendGoal_Response(metaclass=Metaclass_RotateAbsolute_SendGo
                 "The 'accepted' field must be of type 'bool'"
         self._accepted = value
 
-    @property
+    @builtins.property
     def stamp(self):
         """Message field 'stamp'."""
         return self._stamp
@@ -695,6 +723,9 @@ class RotateAbsolute_SendGoal(metaclass=Metaclass_RotateAbsolute_SendGoal):
 
 
 # Import statements for member types
+
+# already imported above
+# import builtins
 
 # already imported above
 # import rosidl_parser.definition
@@ -805,7 +836,7 @@ class RotateAbsolute_GetResult_Request(metaclass=Metaclass_RotateAbsolute_GetRes
         from copy import copy
         return copy(cls._fields_and_field_types)
 
-    @property
+    @builtins.property
     def goal_id(self):
         """Message field 'goal_id'."""
         return self._goal_id
@@ -821,6 +852,9 @@ class RotateAbsolute_GetResult_Request(metaclass=Metaclass_RotateAbsolute_GetRes
 
 
 # Import statements for member types
+
+# already imported above
+# import builtins
 
 # already imported above
 # import rosidl_parser.definition
@@ -937,7 +971,7 @@ class RotateAbsolute_GetResult_Response(metaclass=Metaclass_RotateAbsolute_GetRe
         from copy import copy
         return copy(cls._fields_and_field_types)
 
-    @property
+    @builtins.property
     def status(self):
         """Message field 'status'."""
         return self._status
@@ -952,7 +986,7 @@ class RotateAbsolute_GetResult_Response(metaclass=Metaclass_RotateAbsolute_GetRe
                 "The 'status' field must be an integer in [-128, 127]"
         self._status = value
 
-    @property
+    @builtins.property
     def result(self):
         """Message field 'result'."""
         return self._result
@@ -1004,6 +1038,9 @@ class RotateAbsolute_GetResult(metaclass=Metaclass_RotateAbsolute_GetResult):
 
 
 # Import statements for member types
+
+# already imported above
+# import builtins
 
 # already imported above
 # import rosidl_parser.definition
@@ -1125,7 +1162,7 @@ class RotateAbsolute_FeedbackMessage(metaclass=Metaclass_RotateAbsolute_Feedback
         from copy import copy
         return copy(cls._fields_and_field_types)
 
-    @property
+    @builtins.property
     def goal_id(self):
         """Message field 'goal_id'."""
         return self._goal_id
@@ -1139,7 +1176,7 @@ class RotateAbsolute_FeedbackMessage(metaclass=Metaclass_RotateAbsolute_Feedback
                 "The 'goal_id' field must be a sub message of type 'UUID'"
         self._goal_id = value
 
-    @property
+    @builtins.property
     def feedback(self):
         """Message field 'feedback'."""
         return self._feedback

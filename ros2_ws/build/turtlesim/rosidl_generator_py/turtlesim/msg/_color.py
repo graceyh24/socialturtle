@@ -5,6 +5,8 @@
 
 # Import statements for member types
 
+import builtins  # noqa: E402, I100
+
 import rosidl_parser.definition  # noqa: E402, I100
 
 
@@ -120,7 +122,7 @@ class Color(metaclass=Metaclass_Color):
         from copy import copy
         return copy(cls._fields_and_field_types)
 
-    @property
+    @builtins.property
     def r(self):
         """Message field 'r'."""
         return self._r
@@ -135,7 +137,7 @@ class Color(metaclass=Metaclass_Color):
                 "The 'r' field must be an unsigned integer in [0, 255]"
         self._r = value
 
-    @property
+    @builtins.property
     def g(self):
         """Message field 'g'."""
         return self._g
@@ -150,7 +152,7 @@ class Color(metaclass=Metaclass_Color):
                 "The 'g' field must be an unsigned integer in [0, 255]"
         self._g = value
 
-    @property
+    @builtins.property
     def b(self):
         """Message field 'b'."""
         return self._b

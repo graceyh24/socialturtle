@@ -7,5 +7,6 @@
 #include "turtlesim/msg/detail/color__struct.hpp"
 #include "turtlesim/msg/detail/color__builder.hpp"
 #include "turtlesim/msg/detail/color__traits.hpp"
+#include "turtlesim/msg/detail/color__type_support.hpp"
 
 #endif  // TURTLESIM__MSG__COLOR_HPP_

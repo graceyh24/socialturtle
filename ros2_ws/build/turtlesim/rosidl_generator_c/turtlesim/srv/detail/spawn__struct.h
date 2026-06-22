@@ -21,12 +21,13 @@ extern "C"
 // Member 'name'
 #include "rosidl_runtime_c/string.h"
 
-// Struct defined in srv/Spawn in the package turtlesim.
+/// Struct defined in srv/Spawn in the package turtlesim.
 typedef struct turtlesim__srv__Spawn_Request
 {
   float x;
   float y;
   float theta;
+  /// Optional.  A unique name will be created and returned if this is empty
   rosidl_runtime_c__String name;
 } turtlesim__srv__Spawn_Request;
 
@@ -48,7 +49,7 @@ typedef struct turtlesim__srv__Spawn_Request__Sequence
 // already included above
 // #include "rosidl_runtime_c/string.h"
 
-// Struct defined in srv/Spawn in the package turtlesim.
+/// Struct defined in srv/Spawn in the package turtlesim.
 typedef struct turtlesim__srv__Spawn_Response
 {
   rosidl_runtime_c__String name;

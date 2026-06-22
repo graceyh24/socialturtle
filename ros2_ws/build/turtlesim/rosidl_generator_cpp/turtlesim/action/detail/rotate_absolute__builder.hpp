@@ -5,10 +5,11 @@
 #ifndef TURTLESIM__ACTION__DETAIL__ROTATE_ABSOLUTE__BUILDER_HPP_
 #define TURTLESIM__ACTION__DETAIL__ROTATE_ABSOLUTE__BUILDER_HPP_
 
-#include "turtlesim/action/detail/rotate_absolute__struct.hpp"
-#include <rosidl_runtime_cpp/message_initialization.hpp>
 #include <algorithm>
 #include <utility>
+
+#include "turtlesim/action/detail/rotate_absolute__struct.hpp"
+#include "rosidl_runtime_cpp/message_initialization.hpp"
 
 
 namespace turtlesim

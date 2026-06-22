@@ -7,5 +7,6 @@
 #include "turtlesim/srv/detail/set_pen__struct.hpp"
 #include "turtlesim/srv/detail/set_pen__builder.hpp"
 #include "turtlesim/srv/detail/set_pen__traits.hpp"
+#include "turtlesim/srv/detail/set_pen__type_support.hpp"
 
 #endif  // TURTLESIM__SRV__SET_PEN_HPP_

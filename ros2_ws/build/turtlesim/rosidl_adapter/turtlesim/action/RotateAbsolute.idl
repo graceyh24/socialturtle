@@ -6,18 +6,18 @@
 module turtlesim {
   module action {
     @verbatim (language="comment", text=
-      " The desired heading in radians")
+      "The desired heading in radians")
     struct RotateAbsolute_Goal {
       float theta;
     };
+    @verbatim (language="comment", text=
+      "The angular displacement in radians to the starting position")
     struct RotateAbsolute_Result {
-      @verbatim (language="comment", text=
-        " The angular displacement in radians to the starting position")
       float delta;
     };
+    @verbatim (language="comment", text=
+      "The remaining rotation in radians")
     struct RotateAbsolute_Feedback {
-      @verbatim (language="comment", text=
-        " The remaining rotation in radians")
       float remaining;
     };
   };

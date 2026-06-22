@@ -5,10 +5,11 @@
 #ifndef TURTLESIM__SRV__DETAIL__KILL__BUILDER_HPP_
 #define TURTLESIM__SRV__DETAIL__KILL__BUILDER_HPP_
 
-#include "turtlesim/srv/detail/kill__struct.hpp"
-#include <rosidl_runtime_cpp/message_initialization.hpp>
 #include <algorithm>
 #include <utility>
+
+#include "turtlesim/srv/detail/kill__struct.hpp"
+#include "rosidl_runtime_cpp/message_initialization.hpp"
 
 
 namespace turtlesim

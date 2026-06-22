@@ -22,5 +22,6 @@
         "/home/tianpeng/turtlebot3_ws/build/goal_publisher",
         "/home/tianpeng/turtlebot3_ws/install/goal_publisher/lib/python3.8/site-packages",
         "/opt/ros/foxy/lib/python3.8/site-packages"
-    ]
+    ],
+    "ROS2.distro": "humble"
 }

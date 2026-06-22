@@ -23,6 +23,7 @@ size_t get_serialized_size_turtlesim__srv__Kill_Request(
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__srv__Kill_Request(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
@@ -55,6 +56,7 @@ size_t get_serialized_size_turtlesim__srv__Kill_Response(
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim
 size_t max_serialized_size_turtlesim__srv__Kill_Response(
   bool & full_bounded,
+  bool & is_plain,
   size_t current_alignment);
 
 ROSIDL_TYPESUPPORT_FASTRTPS_C_PUBLIC_turtlesim

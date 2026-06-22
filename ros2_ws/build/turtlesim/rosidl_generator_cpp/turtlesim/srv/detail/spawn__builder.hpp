@@ -5,10 +5,11 @@
 #ifndef TURTLESIM__SRV__DETAIL__SPAWN__BUILDER_HPP_
 #define TURTLESIM__SRV__DETAIL__SPAWN__BUILDER_HPP_
 
-#include "turtlesim/srv/detail/spawn__struct.hpp"
-#include <rosidl_runtime_cpp/message_initialization.hpp>
 #include <algorithm>
 #include <utility>
+
+#include "turtlesim/srv/detail/spawn__struct.hpp"
+#include "rosidl_runtime_cpp/message_initialization.hpp"
 
 
 namespace turtlesim

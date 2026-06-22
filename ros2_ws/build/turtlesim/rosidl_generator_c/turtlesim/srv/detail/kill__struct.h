@@ -21,7 +21,7 @@ extern "C"
 // Member 'name'
 #include "rosidl_runtime_c/string.h"
 
-// Struct defined in srv/Kill in the package turtlesim.
+/// Struct defined in srv/Kill in the package turtlesim.
 typedef struct turtlesim__srv__Kill_Request
 {
   rosidl_runtime_c__String name;
@@ -40,7 +40,7 @@ typedef struct turtlesim__srv__Kill_Request__Sequence
 
 // Constants defined in the message
 
-// Struct defined in srv/Kill in the package turtlesim.
+/// Struct defined in srv/Kill in the package turtlesim.
 typedef struct turtlesim__srv__Kill_Response
 {
   uint8_t structure_needs_at_least_one_member;

@@ -84,10 +84,10 @@ CMakeFiles/turtlesim: rosidl_cmake/srv/TeleportAbsolute_Response.msg
 CMakeFiles/turtlesim: /home/tianpeng/Grace/ros2_ws/src/ros_tutorials/turtlesim/srv/TeleportRelative.srv
 CMakeFiles/turtlesim: rosidl_cmake/srv/TeleportRelative_Request.msg
 CMakeFiles/turtlesim: rosidl_cmake/srv/TeleportRelative_Response.msg
-CMakeFiles/turtlesim: /opt/ros/foxy/share/action_msgs/msg/GoalInfo.idl
-CMakeFiles/turtlesim: /opt/ros/foxy/share/action_msgs/msg/GoalStatus.idl
-CMakeFiles/turtlesim: /opt/ros/foxy/share/action_msgs/msg/GoalStatusArray.idl
-CMakeFiles/turtlesim: /opt/ros/foxy/share/action_msgs/srv/CancelGoal.idl
+CMakeFiles/turtlesim: /opt/ros/humble/share/action_msgs/msg/GoalInfo.idl
+CMakeFiles/turtlesim: /opt/ros/humble/share/action_msgs/msg/GoalStatus.idl
+CMakeFiles/turtlesim: /opt/ros/humble/share/action_msgs/msg/GoalStatusArray.idl
+CMakeFiles/turtlesim: /opt/ros/humble/share/action_msgs/srv/CancelGoal.idl
 
 turtlesim: CMakeFiles/turtlesim
 turtlesim: CMakeFiles/turtlesim.dir/build.make

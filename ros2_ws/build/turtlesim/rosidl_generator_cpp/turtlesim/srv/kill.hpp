@@ -7,5 +7,6 @@
 #include "turtlesim/srv/detail/kill__struct.hpp"
 #include "turtlesim/srv/detail/kill__builder.hpp"
 #include "turtlesim/srv/detail/kill__traits.hpp"
+#include "turtlesim/srv/detail/kill__type_support.hpp"
 
 #endif  // TURTLESIM__SRV__KILL_HPP_

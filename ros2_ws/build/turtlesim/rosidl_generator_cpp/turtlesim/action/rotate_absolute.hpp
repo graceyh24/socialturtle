@@ -7,5 +7,6 @@
 #include "turtlesim/action/detail/rotate_absolute__struct.hpp"
 #include "turtlesim/action/detail/rotate_absolute__builder.hpp"
 #include "turtlesim/action/detail/rotate_absolute__traits.hpp"
+#include "turtlesim/action/detail/rotate_absolute__type_support.hpp"
 
 #endif  // TURTLESIM__ACTION__ROTATE_ABSOLUTE_HPP_

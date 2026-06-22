@@ -5,6 +5,10 @@
 
 # Import statements for member types
 
+import builtins  # noqa: E402, I100
+
+import math  # noqa: E402, I100
+
 import rosidl_parser.definition  # noqa: E402, I100
 
 
@@ -126,7 +130,7 @@ class Spawn_Request(metaclass=Metaclass_Spawn_Request):
         from copy import copy
         return copy(cls._fields_and_field_types)
 
-    @property
+    @builtins.property
     def x(self):
         """Message field 'x'."""
         return self._x
@@ -137,9 +141,11 @@ class Spawn_Request(metaclass=Metaclass_Spawn_Request):
             assert \
                 isinstance(value, float), \
                 "The 'x' field must be of type 'float'"
+            assert not (value < -3.402823466e+38 or value > 3.402823466e+38) or math.isinf(value), \
+                "The 'x' field must be a float in [-3.402823466e+38, 3.402823466e+38]"
         self._x = value
 
-    @property
+    @builtins.property
     def y(self):
         """Message field 'y'."""
         return self._y
@@ -150,9 +156,11 @@ class Spawn_Request(metaclass=Metaclass_Spawn_Request):
             assert \
                 isinstance(value, float), \
                 "The 'y' field must be of type 'float'"
+            assert not (value < -3.402823466e+38 or value > 3.402823466e+38) or math.isinf(value), \
+                "The 'y' field must be a float in [-3.402823466e+38, 3.402823466e+38]"
         self._y = value
 
-    @property
+    @builtins.property
     def theta(self):
         """Message field 'theta'."""
         return self._theta
@@ -163,9 +171,11 @@ class Spawn_Request(metaclass=Metaclass_Spawn_Request):
             assert \
                 isinstance(value, float), \
                 "The 'theta' field must be of type 'float'"
+            assert not (value < -3.402823466e+38 or value > 3.402823466e+38) or math.isinf(value), \
+                "The 'theta' field must be a float in [-3.402823466e+38, 3.402823466e+38]"
         self._theta = value
 
-    @property
+    @builtins.property
     def name(self):
         """Message field 'name'."""
         return self._name
@@ -180,6 +190,9 @@ class Spawn_Request(metaclass=Metaclass_Spawn_Request):
 
 
 # Import statements for member types
+
+# already imported above
+# import builtins
 
 # already imported above
 # import rosidl_parser.definition
@@ -285,7 +298,7 @@ class Spawn_Response(metaclass=Metaclass_Spawn_Response):
         from copy import copy
         return copy(cls._fields_and_field_types)
 
-    @property
+    @builtins.property
     def name(self):
         """Message field 'name'."""
         return self._name

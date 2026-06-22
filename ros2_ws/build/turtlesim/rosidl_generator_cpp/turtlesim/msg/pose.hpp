@@ -7,5 +7,6 @@
 #include "turtlesim/msg/detail/pose__struct.hpp"
 #include "turtlesim/msg/detail/pose__builder.hpp"
 #include "turtlesim/msg/detail/pose__traits.hpp"
+#include "turtlesim/msg/detail/pose__type_support.hpp"
 
 #endif  // TURTLESIM__MSG__POSE_HPP_
