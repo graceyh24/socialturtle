@@ -25,16 +25,9 @@ endif()
 
 install(
   DIRECTORY launch
-  DESTINATION share/${PROJECT_NAME}
-)
-
-install(
-  DIRECTORY worlds
-  DESTINATION share/${PROJECT_NAME}
-)
-
-install(
-  DIRECTORY models
+  rviz
+  worlds
+  models
   DESTINATION share/${PROJECT_NAME}
 )
 

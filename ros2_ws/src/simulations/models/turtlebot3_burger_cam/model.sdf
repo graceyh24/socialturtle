@@ -277,8 +277,8 @@
         <plugin name='realsense_rgb_plugin' filename='libgazebo_ros_camera.so'>
           <camera_name>camera</camera_name>
           <frame_name>camera_link</frame_name>
-          <image_topic_name>/camera/color/image_raw</image_topic_name>
-          <camera_info_topic_name>/camera/color/camera_info</camera_info_topic_name>
+          <image_topic_name>/camera/image_raw</image_topic_name>
+          <camera_info_topic_name>/camera/camera_info</camera_info_topic_name>
         </plugin>
       </sensor>
       <self_collide>0</self_collide>
