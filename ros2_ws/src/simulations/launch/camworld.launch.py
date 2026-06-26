@@ -27,47 +27,48 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
-    turtle_launch_dir = os.path.join(get_package_share_directory('turtlebot3_gazebo'), 'launch')
-    pkg_gazebo_ros = get_package_share_directory('gazebo_ros')
+    turtle_launch_dir = os.path.join(
+        get_package_share_directory("turtlebot3_gazebo"), "launch"
+    )
+    pkg_gazebo_ros = get_package_share_directory("gazebo_ros")
 
-    use_sim_time = LaunchConfiguration('use_sim_time', default='true')
-    x_pose = LaunchConfiguration('x_pose', default='-2.0')
-    y_pose = LaunchConfiguration('y_pose', default='-0.5')
+    use_sim_time = LaunchConfiguration("use_sim_time", default="true")
+    x_pose = LaunchConfiguration("x_pose", default="-2.0")
+    y_pose = LaunchConfiguration("y_pose", default="-0.5")
 
     world = os.path.join(
-        get_package_share_directory('turtlebot3_gazebo'),
-        'worlds',
-        'turtlebot3_world.world'
+        get_package_share_directory("simulations"), "worlds", "camworld.world"
     )
 
     gzserver_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(pkg_gazebo_ros, 'launch', 'gzserver.launch.py')
+            os.path.join(pkg_gazebo_ros, "launch", "gzserver.launch.py")
         ),
-        launch_arguments={'world': world}.items()
+        launch_arguments={"world": world}.items(),
     )
 
     gzclient_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(pkg_gazebo_ros, 'launch', 'gzclient.launch.py')
+            os.path.join(pkg_gazebo_ros, "launch", "gzclient.launch.py")
         )
     )
 
     robot_state_publisher_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(turtle_launch_dir, 'robot_state_publisher.launch.py')
+            os.path.join(turtle_launch_dir, "robot_state_publisher.launch.py")
         ),
-        launch_arguments={'use_sim_time': use_sim_time}.items()
+        launch_arguments={"use_sim_time": use_sim_time}.items(),
     )
 
     spawn_cambot_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(get_package_share_directory('simulations'), 'launch', 'spawn_cambot.launch.py')
+            os.path.join(
+                get_package_share_directory("simulations"),
+                "launch",
+                "spawn_cambot.launch.py",
+            )
         ),
-        launch_arguments={
-            'x_pose': x_pose,
-            'y_pose': y_pose
-        }.items()
+        launch_arguments={"x_pose": x_pose, "y_pose": y_pose}.items(),
     )
 
     ld = LaunchDescription()
@@ -75,7 +76,7 @@ def generate_launch_description():
     # Add the commands to the launch description
     ld.add_action(gzserver_cmd)
     ld.add_action(gzclient_cmd)
-    #ld.add_action(robot_state_publisher_cmd)
+    # ld.add_action(robot_state_publisher_cmd)
     ld.add_action(spawn_cambot_cmd)
 
     return ld

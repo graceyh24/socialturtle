@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+    <actor name="actor_test">
+      <pose>0 0 1.0 0 0 0</pose>
+      <skin>
+        <filename>model://actor/meshes/walk.dae</filename>
+        <scale>1.0</scale>
+      </skin>
+      <animation name="walk">
+  <filename>model://actor/meshes/walk.dae</filename>
+  <scale>1.0</scale>
+  <interpolate_x>true</interpolate_x>
+  </animation>
+
+  <animation name="stand">
+  <filename>model://actor/meshes/stand.dae</filename>
+  <scale>1.0</scale>
+  <interpolate_x>true</interpolate_x>
+</animation>
+    </actor>
+</sdf>
