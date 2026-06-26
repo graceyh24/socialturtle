@@ -2,14 +2,13 @@
 
 import math
 import numpy as np
-import cv2
 import rclpy
 
 from rclpy.node import Node
-from .human_detect import human_detect
-from sensor_msgs.msg import LaserScan, Image
+from sensor_msgs.msg import LaserScan
 from nav_msgs.msg import Odometry
 from geometry_msgs.msg import Twist
+from pynput import keyboard
 
 GET_TB3_DIRECTION = 0
 TB3_DRIVE_FORWARD = 1
@@ -46,10 +45,6 @@ class CollisionAvoid(Node):
             Odometry, "odom", self.odom_callback, 10
         )
 
-        self.camera_sub = self.create_subscription(
-            Image, "camera/image_raw", self.camera_callback, 10
-        )
-
         self.timer = self.create_timer(0.01, self.update_callback)
 
         self.get_logger().info("Turtlebot3 Auto-Collision Avoider Node Initialized")
@@ -76,9 +71,6 @@ class CollisionAvoid(Node):
                 self.scan_data[i] = msg.range_max
             else:
                 self.scan_data[i] = value
-
-    def camera_callback(self, msg):
-        human_detect(msg)
 
     def update_cmd_vel(self, linear, angular):
 
@@ -141,18 +133,11 @@ class CollisionAvoid(Node):
         else:
             self.state = GET_TB3_DIRECTION
 
+    # For stopping robot movement before quitting
     def fullstop(self):
-        msg = Twist()
-        msg.linear.x = 0.0
-        msg.linear.y = 0.0
-        msg.linear.z = 0.0
-        msg.angular.x = 0.0
-        msg.angular.y = 0.0
-        msg.angular.z = 0.0
-
-        for i in range(5):
-            self.cmd_vel_pub.publish(msg)
-            rclpy.spin_once(self, timeout_sec=0.05)
+        self.timer.cancel()
+        self.update_cmd_vel(0.0, 0.0)
+        self.get_logger().info("Robot Stopped")
 
 
 def main():
@@ -160,16 +145,21 @@ def main():
     rclpy.init()
     node = CollisionAvoid()
 
-    try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        # On CTRL-C, stop bot first befor exiting
-        node.get_logger().info("Stopping Turtlebot.")
+    # Best practice: press 'S' key before CTRL-C!
+    def activate_fullstop(key):
+        try:
+            if key.char.lower() == "s":
+                node.fullstop()
+        except AttributeError:
+            pass
 
-    finally:
-        node.fullstop()
-        node.destroy_node()
-        rclpy.shutdown()
+    listener = keyboard.Listener(on_press=activate_fullstop)
+    listener.start()
+    rclpy.spin(node)
+
+    node.fullstop()
+    node.destroy_node()
+    rclpy.shutdown()
 
 
 if __name__ == "__main__":
