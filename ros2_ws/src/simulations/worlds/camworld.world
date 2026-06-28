@@ -44,10 +44,10 @@
       </ode>
     </physics>
 
-    <model name="turtlebot3_world">
+    <model name="camworld">
       <static>1</static>
       <include>
-        <uri>model://turtlebot3_world</uri>
+        <uri>model://camworld</uri>
       </include>
     </model>
 

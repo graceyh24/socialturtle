@@ -245,7 +245,7 @@
       </collision>
     </link>
     <link name='camera_link'>
-      <pose>0.026595 -0.00054 0.116043 0 0 0</pose>
+      <pose>0.045962 -0.00054 0.127275 -1e-06 -0.623653 3e-06</pose>
       <inertial>
         <mass>0.061</mass>
         <inertia>
@@ -285,19 +285,21 @@
       <enable_wind>0</enable_wind>
       <kinematic>0</kinematic>
       <visual name='realsense_visual'>
-
-	  <pose>0 0 0 0 0 1.5708</pose>
-
-	  <geometry>
-	    <mesh>
-	      <uri>model://realsense/meshes/realsense.dae</uri>
-	    </mesh>
-	  </geometry>
-
-	</visual>
+        <pose>0 0 0 0 -0 1.5708</pose>
+        <geometry>
+          <mesh>
+            <uri>model://realsense/meshes/realsense.dae</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <shader type='pixel'/>
+        </material>
+        <transparency>0</transparency>
+        <cast_shadows>1</cast_shadows>
+      </visual>
     </link>
     <link name='caster_back_link'>
-      <pose>-0.081 -0 -0.004 -1.57 -0 -0</pose>
+      <pose>-0.081 -0 -0.004 -1.57 0 0</pose>
       <inertial>
         <mass>0.005</mass>
         <inertia>
