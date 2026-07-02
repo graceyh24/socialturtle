@@ -28,6 +28,7 @@ install(
   rviz
   worlds
   models
+  urdf
   DESTINATION share/${PROJECT_NAME}
 )
 

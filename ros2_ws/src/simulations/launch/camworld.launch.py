@@ -55,7 +55,11 @@ def generate_launch_description():
 
     robot_state_publisher_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(turtle_launch_dir, "robot_state_publisher.launch.py")
+            os.path.join(
+                get_package_share_directory("simulations"),
+                "launch",
+                "robot_state_publisher.launch.py",
+            )
         ),
         launch_arguments={"use_sim_time": use_sim_time}.items(),
     )
@@ -76,7 +80,7 @@ def generate_launch_description():
     # Add the commands to the launch description
     ld.add_action(gzserver_cmd)
     ld.add_action(gzclient_cmd)
-    # ld.add_action(robot_state_publisher_cmd)
+    ld.add_action(robot_state_publisher_cmd)
     ld.add_action(spawn_cambot_cmd)
 
     return ld

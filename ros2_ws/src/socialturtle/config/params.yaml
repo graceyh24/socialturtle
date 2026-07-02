@@ -1,0 +1,39 @@
+perception_node:
+  ros__parameters:
+    color_topic: /camera/image_raw
+    depth_topic: /camera/depth/image_raw
+    camera_info_topic: /camera/camera_info
+    score_threshold: 0.5
+    max_coast_frames: 15
+    max_lost_frames: 60
+    reacquire_threshold: 0.80
+    gate_pixels: 150.0
+    process_every_n: 1
+
+obstacle_monitor:
+  ros__parameters:
+    scan_topic: /scan
+    d0: 0.5
+    front_cone_deg: 100.0
+    estop_cone_deg: 25.0
+    estop_distance: 0.25
+    closing_rate_weight: 0.5
+    avoidance_gain: 1.5
+    max_bias: 1.2
+
+follower_controller:
+  ros__parameters:
+    desired_distance: 0.6096
+    hold_tolerance: 0.10
+    kp_dist: 0.6
+    ki_dist: 0.0
+    kd_dist: 0.05
+    k_bearing: 1.2
+    max_linear: 0.20
+    max_angular: 1.5
+    allow_backup: true
+    max_backup_speed: -0.05
+    wander_linear_speed: 0.10
+    wander_angular_speed: 0.4
+    wander_flip_period: 8.0
+    control_rate_hz: 10.0
