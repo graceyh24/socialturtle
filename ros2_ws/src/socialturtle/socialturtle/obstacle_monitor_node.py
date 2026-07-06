@@ -1,19 +1,19 @@
 import math
-import time
 import numpy as np
 import rclpy
 from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
 from std_msgs.msg import Float32, Bool
 
 
 class ObstacleMonitor(Node):
     """
-    LiDAR-based obstacle threat assessment. A simplified, single-scan
-    analogue of Paper 1's obstacle threat model (Sect. 3.2, Eqs. 27-29):
-    distance threat Td, plus an approximate closing-rate term standing in
-    for the full multi-object velocity threat Tv (which required point-
-    cloud clustering + centroid tracking, out of scope here).
+    LiDAR-based obstacle threat assessment. Simplified for static obstacles:
+    pure distance threat (Paper 1, Eq. 27) only -- no closing-rate/velocity
+    term, since a non-moving obstacle never "approaches" the robot. Re-add
+    the closing-rate term (see version history) once dynamic obstacles need
+    to be supported again.
     """
 
     def __init__(self):
@@ -24,7 +24,6 @@ class ObstacleMonitor(Node):
         self.declare_parameter("front_cone_deg", 100.0)
         self.declare_parameter("estop_cone_deg", 25.0)
         self.declare_parameter("estop_distance", 0.25)
-        self.declare_parameter("closing_rate_weight", 0.5)
         self.declare_parameter("avoidance_gain", 1.5)
         self.declare_parameter("max_bias", 1.2)
 
@@ -41,9 +40,6 @@ class ObstacleMonitor(Node):
         self.estop_distance: float = (
             self.get_parameter("estop_distance").get_parameter_value().double_value
         )
-        self.wv: float = (
-            self.get_parameter("closing_rate_weight").get_parameter_value().double_value
-        )
         self.gain: float = (
             self.get_parameter("avoidance_gain").get_parameter_value().double_value
         )
@@ -52,15 +48,12 @@ class ObstacleMonitor(Node):
         )
 
         self.sub = self.create_subscription(
-            LaserScan, self.scan_topic, self.scan_cb, 10
+            LaserScan, self.scan_topic, self.scan_cb, qos_profile_sensor_data
         )
         self.pub_bias = self.create_publisher(
             Float32, "/socialturtle/avoidance_bias", 10
         )
         self.pub_estop = self.create_publisher(Bool, "/socialturtle/estop", 10)
-
-        self._prev_min_front = None
-        self._prev_time = None
 
     def scan_cb(self, msg: LaserScan):
         n = len(msg.ranges)
@@ -88,18 +81,7 @@ class ObstacleMonitor(Node):
 
         w_angles = norm_angles[window_mask]
         w_ranges = ranges[window_mask]
-        Td = np.exp(-w_ranges / self.d0)  # Eq. 27
-
-        now = time.time()
-        closing_term = 0.0
-        if self._prev_min_front is not None and self._prev_time is not None:
-            dt = max(now - self._prev_time, 1e-3)
-            closing_rate = (self._prev_min_front - min_front) / dt
-            closing_term = max(0.0, closing_rate) * self.wv
-        self._prev_min_front = min_front
-        self._prev_time = now
-
-        Td = Td * (1.0 + closing_term)
+        Td = np.exp(-w_ranges / self.d0)  # Eq. 27, static distance threat only
 
         left_threat = float(np.sum(Td[w_angles > 0]))
         right_threat = float(np.sum(Td[w_angles < 0]))

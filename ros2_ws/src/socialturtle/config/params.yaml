@@ -1,12 +1,11 @@
 perception_node:
   ros__parameters:
-    color_topic: /camera/image_raw
+    color_topic: /camera/color/image_raw
     depth_topic: /camera/depth/image_raw
-    camera_info_topic: /camera/camera_info
+    camera_info_topic: /camera/color/camera_info
     score_threshold: 0.5
-    max_coast_frames: 15
+    max_coast_frames: 30
     max_lost_frames: 60
-    reacquire_threshold: 0.80
     gate_pixels: 150.0
     process_every_n: 1
 
@@ -17,7 +16,6 @@ obstacle_monitor:
     front_cone_deg: 100.0
     estop_cone_deg: 25.0
     estop_distance: 0.25
-    closing_rate_weight: 0.5
     avoidance_gain: 1.5
     max_bias: 1.2
 
@@ -25,6 +23,8 @@ follower_controller:
   ros__parameters:
     desired_distance: 0.6096
     hold_tolerance: 0.10
+    bearing_hold_tolerance: 0.15
+    pause_duration: 10.0
     kp_dist: 0.6
     ki_dist: 0.0
     kd_dist: 0.05

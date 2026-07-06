@@ -4,6 +4,7 @@ import cv2
 import numpy as np
 import rclpy
 from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Image, CameraInfo
 from geometry_msgs.msg import PointStamped
 from std_msgs.msg import String
@@ -54,63 +55,17 @@ def bgr_to_imgmsg(img: np.ndarray, header) -> Image:
     return msg
 
 
-class SimpleKalman2D:
-    """Constant-velocity 2D Kalman filter (mirrors Paper 2, Eqs. 4-8)."""
-
-    def __init__(self, x, y, process_noise=2.0, meas_noise=15.0):
-        self.x = np.array([x, y, 0.0, 0.0], dtype=float)
-        self.P = np.eye(4) * 100.0
-        self.q = process_noise
-        self.R = np.eye(2) * meas_noise
-        self.H = np.array([[1, 0, 0, 0], [0, 1, 0, 0]], dtype=float)
-
-    def predict(self, dt):
-        F = np.array(
-            [[1, 0, dt, 0], [0, 1, 0, dt], [0, 0, 1, 0], [0, 0, 0, 1]], dtype=float
-        )
-        Q = np.eye(4) * self.q
-        self.x = F @ self.x
-        self.P = F @ self.P @ F.T + Q
-        return self.x[0], self.x[1]
-
-    def update(self, zx, zy):
-        z = np.array([zx, zy], dtype=float)
-        y = z - self.H @ self.x
-        S = self.H @ self.P @ self.H.T + self.R
-        K = self.P @ self.H.T @ np.linalg.inv(S)
-        self.x = self.x + K @ y
-        self.P = (np.eye(4) - K @ self.H) @ self.P
-
-    @property
-    def center(self):
-        return float(self.x[0]), float(self.x[1])
-
-
-def upper_body_hist(bgr_crop):
-    """HSV histogram of the top 40% of a person crop — mirrors Paper 2's
-    'shirt' signature used for cosine-similarity reacquisition."""
-    if bgr_crop is None or bgr_crop.size == 0:
-        return None
-    h = bgr_crop.shape[0]
-    upper = bgr_crop[0 : max(1, int(h * 0.4)), :]
-    if upper.size == 0:
-        return None
-    hsv = cv2.cvtColor(upper, cv2.COLOR_BGR2HSV)
-    hist = cv2.calcHist([hsv], [0, 1, 2], None, [16, 16, 16], [0, 180, 0, 256, 0, 256])
-    cv2.normalize(hist, hist)
-    return hist.flatten()
-
-
-def cosine_similarity(a, b):
-    if a is None or b is None:
-        return 0.0
-    na, nb = np.linalg.norm(a), np.linalg.norm(b)
-    if na == 0 or nb == 0:
-        return 0.0
-    return float(np.dot(a, b) / (na * nb))
-
-
 class PerceptionNode(Node):
+    """
+    Simplified static-target version: no Kalman filter / velocity model, no
+    HSV-histogram re-identification. Assumes the tracked human does not move
+    significantly between frames, so a brief detection dropout is handled by
+    simply freezing the last known bbox rather than predicting motion -- for
+    a stationary target this is more correct than a motion model anyway.
+    Re-enable SimpleKalman2D + histogram reacquisition (see version history)
+    once dynamic-target support is needed again.
+    """
+
     def __init__(self):
         super().__init__("perception_node")
 
@@ -119,9 +74,8 @@ class PerceptionNode(Node):
         self.declare_parameter("camera_info_topic", "/camera/color/camera_info")
         self.declare_parameter("model_path", "")
         self.declare_parameter("score_threshold", 0.5)
-        self.declare_parameter("max_coast_frames", 15)
+        self.declare_parameter("max_coast_frames", 30)
         self.declare_parameter("max_lost_frames", 60)
-        self.declare_parameter("reacquire_threshold", 0.80)
         self.declare_parameter("gate_pixels", 150.0)
         self.declare_parameter("process_every_n", 1)
 
@@ -145,9 +99,6 @@ class PerceptionNode(Node):
         )
         self.max_lost: int = (
             self.get_parameter("max_lost_frames").get_parameter_value().integer_value
-        )
-        self.reacquire_threshold: float = (
-            self.get_parameter("reacquire_threshold").get_parameter_value().double_value
         )
         self.gate_pixels: float = (
             self.get_parameter("gate_pixels").get_parameter_value().double_value
@@ -176,10 +127,16 @@ class PerceptionNode(Node):
         self.fx = None
         self.cx = None
 
-        self.create_subscription(CameraInfo, info_topic, self.info_cb, 10)
+        self.create_subscription(
+            CameraInfo, info_topic, self.info_cb, qos_profile_sensor_data
+        )
 
-        color_sub = message_filters.Subscriber(self, Image, color_topic)
-        depth_sub = message_filters.Subscriber(self, Image, depth_topic)
+        color_sub = message_filters.Subscriber(
+            self, Image, color_topic, qos_profile=qos_profile_sensor_data
+        )
+        depth_sub = message_filters.Subscriber(
+            self, Image, depth_topic, qos_profile=qos_profile_sensor_data
+        )
         self.sync = message_filters.ApproximateTimeSynchronizer(
             [color_sub, depth_sub], queue_size=10, slop=0.1
         )
@@ -191,11 +148,10 @@ class PerceptionNode(Node):
         )
         self.pub_debug = self.create_publisher(Image, "/socialturtle/debug_image", 10)
 
-        self.kf = None
-        self.signature = None
+        self.locked_box = None  # (x1, y1, x2, y2, score) or None
         self.age_lost = 0
         self.state = "SEARCHING"
-        self.last_time = self.get_clock().now().nanoseconds / 1e9
+        self.last_valid_distance = -1.0
         self.frame_count = 0
 
         self.get_logger().info(f"Loaded person detector model: {model_path}")
@@ -221,13 +177,10 @@ class PerceptionNode(Node):
         return d
 
     def frame_cb(self, color_msg: Image, depth_msg: Image):
+        self.get_logger().info("DEBUG: frame_cb fired", throttle_duration_sec=2.0)
         self.frame_count += 1
         if self.frame_count % self.process_every_n != 0:
             return
-
-        now = self.get_clock().now().nanoseconds / 1e9
-        dt = max(now - self.last_time, 1e-3)
-        self.last_time = now
 
         bgr = imgmsg_to_bgr(color_msg)
         depth = imgmsg_to_depth(depth_msg)
@@ -243,82 +196,62 @@ class PerceptionNode(Node):
             score = det.categories[0].score if det.categories else 0.0
             boxes.append((x1, y1, x2, y2, score))
 
-        locked_box = None
-
-        if self.kf is not None:
-            pred_x, pred_y = self.kf.predict(dt)
+        if self.locked_box is not None:
+            lx1, ly1, lx2, ly2 = self.locked_box[:4]
+            lcx, lcy = (lx1 + lx2) / 2.0, (ly1 + ly2) / 2.0
             best, best_d = None, None
             for b in boxes:
                 cx = (b[0] + b[2]) / 2.0
                 cy = (b[1] + b[3]) / 2.0
-                d = math.hypot(cx - pred_x, cy - pred_y)
+                d = math.hypot(cx - lcx, cy - lcy)
                 if d < self.gate_pixels and (best_d is None or d < best_d):
                     best, best_d = b, d
+
             if best is not None:
-                cx = (best[0] + best[2]) / 2.0
-                cy = (best[1] + best[3]) / 2.0
-                self.kf.update(cx, cy)
+                self.locked_box = best
                 self.age_lost = 0
                 self.state = "LOCKED"
-                locked_box = best
-                crop = bgr[best[1] : best[3], best[0] : best[2]]
-                new_hist = upper_body_hist(crop)
-                if new_hist is not None:
-                    self.signature = new_hist
             else:
+                # No matching detection this frame: freeze the last known
+                # box in place rather than predicting motion, since the
+                # target is assumed static. self.locked_box is left as-is.
                 self.age_lost += 1
                 if self.age_lost <= self.max_coast:
                     self.state = "COASTING"
                 else:
                     self.state = "LOST"
                     if self.age_lost > self.max_lost:
-                        self.kf = (
-                            None  # give up; fall through to full reacquire search below
+                        self.locked_box = (
+                            None  # give up, fall through to fresh lock below
                         )
+                        self.last_valid_distance = -1.0
 
-        if self.kf is None and boxes:
-            best_sim, best_box = -1.0, None
-            if self.signature is not None:
-                for b in boxes:
-                    crop = bgr[b[1] : b[3], b[0] : b[2]]
-                    h = upper_body_hist(crop)
-                    sim = cosine_similarity(self.signature, h)
-                    if sim > best_sim:
-                        best_sim, best_box = sim, b
-
-            if (
-                best_box is not None
-                and self.signature is not None
-                and best_sim >= self.reacquire_threshold
-            ):
-                best = best_box
-            else:
-                # No prior signature, or no good match: lock onto the largest
-                # (closest / most prominent) person, as in Paper 2's initial lock.
-                best = max(boxes, key=lambda b: (b[2] - b[0]) * (b[3] - b[1]))
-
-            cx = (best[0] + best[2]) / 2.0
-            cy = (best[1] + best[3]) / 2.0
-            self.kf = SimpleKalman2D(cx, cy)
+        if self.locked_box is None and boxes:
+            # No re-identification: with a single static human assumed,
+            # just lock onto the largest (closest / most prominent) person.
+            self.locked_box = max(boxes, key=lambda b: (b[2] - b[0]) * (b[3] - b[1]))
             self.age_lost = 0
             self.state = "LOCKED"
-            locked_box = best
-            crop = bgr[best[1] : best[3], best[0] : best[2]]
-            self.signature = upper_body_hist(crop)
 
-        if self.kf is None:
+        if self.locked_box is None:
             self.state = "SEARCHING"
 
         state_msg = String()
         state_msg.data = self.state
         self.pub_state.publish(state_msg)
 
-        if self.kf is not None and self.fx is not None and self.cx is not None:
-            px, py = self.kf.center
+        published_distance = -1.0
+        if self.locked_box is not None and self.fx is not None and self.cx is not None:
+            lx1, ly1, lx2, ly2 = self.locked_box[:4]
+            px, py = (lx1 + lx2) / 2.0, (ly1 + ly2) / 2.0
             bearing = math.atan2(self.cx - px, self.fx)  # + = target left of center
-            distance = -1.0
-            if locked_box is not None:
-                distance = self.get_depth_at(depth, px, py, depth_msg.encoding)
+
+            distance = self.get_depth_at(depth, px, py, depth_msg.encoding)
+            if distance <= 0.0:
+                distance = self.last_valid_distance  # fall back through brief gaps
+            else:
+                self.last_valid_distance = distance
+            published_distance = distance
 
             target_msg = PointStamped()
             target_msg.header = color_msg.header
@@ -327,13 +260,74 @@ class PerceptionNode(Node):
             target_msg.point.z = 1.0
             self.pub_target.publish(target_msg)
 
-        self.publish_debug(bgr, boxes, locked_box, color_msg.header)
+        self.publish_debug(
+            bgr,
+            boxes,
+            self.locked_box,
+            color_msg.header,
+            depth,
+            depth_msg.encoding,
+            published_distance,
+        )
 
-    def publish_debug(self, bgr, boxes, locked_box, header):
+    def publish_debug(
+        self, bgr, boxes, locked_box, header, depth, encoding, published_distance
+    ):
         vis = bgr.copy()
         for b in boxes:
-            color = (0, 255, 0) if b is locked_box else (128, 128, 128)
+            is_locked = locked_box is not None and b[:4] == locked_box[:4]
+            color = (0, 255, 0) if is_locked else (128, 128, 128)
             cv2.rectangle(vis, (b[0], b[1]), (b[2], b[3]), color, 2)
+
+            box_cx = (b[0] + b[2]) / 2.0
+            box_cy = (b[1] + b[3]) / 2.0
+            raw_dist = self.get_depth_at(depth, box_cx, box_cy, encoding)
+            raw_label = f"{raw_dist:.2f}m" if raw_dist > 0 else "raw: N/A"
+            text_y = max(15, b[1] - 8)
+            cv2.putText(
+                vis, raw_label, (b[0], text_y), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2
+            )
+
+            if is_locked:
+                pub_label = (
+                    f"pub: {published_distance:.2f}m"
+                    if published_distance > 0
+                    else "pub: N/A"
+                )
+                pub_y = min(vis.shape[0] - 5, b[3] + 18)
+                cv2.putText(
+                    vis,
+                    pub_label,
+                    (b[0], pub_y),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.5,
+                    (0, 255, 0),
+                    2,
+                )
+
+        # If the locked box was frozen this frame (no fresh detection matched
+        # it), draw it separately since it won't appear in `boxes` above.
+        if locked_box is not None and not any(b[:4] == locked_box[:4] for b in boxes):
+            b = locked_box
+            cv2.rectangle(
+                vis, (b[0], b[1]), (b[2], b[3]), (0, 165, 255), 2
+            )  # orange = frozen/coasting
+            pub_label = (
+                f"pub: {published_distance:.2f}m (frozen)"
+                if published_distance > 0
+                else "pub: N/A (frozen)"
+            )
+            pub_y = min(vis.shape[0] - 5, b[3] + 18)
+            cv2.putText(
+                vis,
+                pub_label,
+                (b[0], pub_y),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.5,
+                (0, 165, 255),
+                2,
+            )
+
         cv2.putText(
             vis,
             f"state: {self.state}",
