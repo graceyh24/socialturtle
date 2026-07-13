@@ -23,39 +23,49 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     # Get the urdf file
-    TURTLEBOT3_MODEL = os.environ['TURTLEBOT3_MODEL']
-    model_folder = 'turtlebot3_burger_cam'
+    TURTLEBOT3_MODEL = os.environ["TURTLEBOT3_MODEL"]
+    model_folder = "turtlebot3_burger_cam"
     urdf_path = os.path.join(
-        get_package_share_directory('simulations'),
-        'models',
-        model_folder,
-        'model.sdf'
+        get_package_share_directory("simulations"), "models", model_folder, "model.sdf"
     )
 
     # Launch configuration variables specific to simulation
-    x_pose = LaunchConfiguration('x_pose', default='0.0')
-    y_pose = LaunchConfiguration('y_pose', default='0.0')
+    x_pose = LaunchConfiguration("x_pose", default="0.0")
+    y_pose = LaunchConfiguration("y_pose", default="0.0")
 
     # Declare the launch arguments
     declare_x_position_cmd = DeclareLaunchArgument(
-        'x_pose', default_value='0.0',
-        description='Specify namespace of the robot')
+        "x_pose", default_value="0.0", description="Specify namespace of the robot"
+    )
 
     declare_y_position_cmd = DeclareLaunchArgument(
-        'y_pose', default_value='0.0',
-        description='Specify namespace of the robot')
+        "y_pose", default_value="0.0", description="Specify namespace of the robot"
+    )
 
     start_gazebo_ros_spawner_cmd = Node(
-        package='gazebo_ros',
-        executable='spawn_entity.py',
+        package="gazebo_ros",
+        executable="spawn_entity.py",
         arguments=[
-            '-entity', TURTLEBOT3_MODEL,
-            '-file', urdf_path,
-            '-x', x_pose,
-            '-y', y_pose,
-            '-z', '0.01'
+            "-entity",
+            TURTLEBOT3_MODEL,
+            "-file",
+            urdf_path,
+            "-x",
+            x_pose,
+            "-y",
+            y_pose,
+            "-z",
+            "0.01",
         ],
-        output='screen',
+        parameters=[
+            {
+                "camera/image_raw.enable_pub_plugins": [
+                    "image_transport/raw",
+                    "image_transport/compressed",
+                ]
+            }
+        ],
+        output="screen",
     )
 
     ld = LaunchDescription()

@@ -70,8 +70,20 @@ class PlannerNode(Node):
         self.target_heading = 0.0
 
         # ─── in __init__ ───────────────────────────────────────────────────
-        self.search_rot_speed = 1.9  # [rad s-1]  spin while searching
+        self.search_rot_speed = 1  # [rad s-1]  spin while searching
         self._last_seen_bearing = 0.0  # updated every frame the target is visible
+
+        # Grace period before declaring the target truly lost and starting
+        # to spin-search. Without this, a single missed frame (motion blur,
+        # brief occlusion, momentary detection dropout) immediately
+        # triggers spinning — which then makes re-detection harder since
+        # the person sweeps out of the camera's FOV faster than new
+        # detections arrive, becoming a self-reinforcing "eternally spins"
+        # loop.
+        self.lost_grace_period = (
+            0.5  # [s] hold position this long before spin-searching
+        )
+        self._last_seen_time = self.get_clock().now()
 
         self.dead_ang = math.radians(3)  # ignore ±3°
         self.smooth_fac = 0.2  # 0–1  (low-pass on ω)
@@ -109,6 +121,20 @@ class PlannerNode(Node):
         if self.state == State.FOLLOWING:
             # ---------------------------------- if the target is *not* in view
             if not self.target_detected:
+                time_since_seen = (
+                    self.get_clock().now() - self._last_seen_time
+                ).nanoseconds / 1e9
+
+                if time_since_seen < self.lost_grace_period:
+                    # Briefly out of frame — hold position rather than
+                    # immediately spinning. A single missed frame (motion
+                    # blur, brief occlusion) shouldn't trigger a search;
+                    # spinning too early is what turns a momentary miss
+                    # into a genuine loss, since the person then sweeps
+                    # out of the FOV faster than new detections arrive.
+                    self._publish_cmd_vel(0.0, 0.0)
+                    return
+
                 # choose spin direction from the last bearing sign (+left, –right)
                 spin_dir = 1.0 if self._last_seen_bearing >= 0 else -1.0
                 self._publish_cmd_vel(
@@ -135,6 +161,9 @@ class PlannerNode(Node):
             self._prev_w = w
 
             v = max(0.0, v_raw)
+            self.get_logger().info(
+                f"Target angle {self.target_heading}, pubbing v ={v}:.2f, w={w}:.2f"
+            )
             self._publish_cmd_vel(v, w)
         else:
             # IDLE (or any other non-FOLLOWING state): explicitly command
@@ -184,6 +213,7 @@ class PlannerNode(Node):
         self.target_detected = msg.data
         if msg.data:
             self.last_target_seen = self.get_clock().now().seconds_nanoseconds()[0]
+            self._last_seen_time = self.get_clock().now()
 
     def _target_pose_cb(self, msg: PoseStamped):
         self.target_pose = msg

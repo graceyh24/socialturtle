@@ -6,6 +6,7 @@
         <filename>model://actor/meshes/walk.dae</filename>
         <scale>1.0</scale>
       </skin>
+
       <animation name="walking">
       <filename>model://actor/meshes/walk.dae</filename>
       <scale>1.0</scale>
@@ -18,34 +19,42 @@
       <interpolate_x>true</interpolate_x>
     </animation>
 
-
-
       <!-- Without this, the actor has no collision geometry at all — LIDAR
            rays and contact sensors pass straight through it as if it
            weren't there. This is Gazebo's standard collision plugin for
            its bundled actor skeleton, mapping approximate collision boxes
            onto each bone so sensors can actually detect the person. -->
-      <plugin name="actor_collisions" filename="libActorCollisionsPlugin.so">
-        <scaling collision="LHipCollision" scale="14.0 14.0 1.5" />
-        <scaling collision="LeftLegCollision" scale="8.0 8.0 3.0" />
-        <scaling collision="LeftFootCollision" scale="1.5 1.5 1.5" />
-        <scaling collision="RHipCollision" scale="14.0 14.0 1.5" />
-        <scaling collision="RightLegCollision" scale="8.0 8.0 3.0" />
-        <scaling collision="RightFootCollision" scale="1.5 1.5 1.5" />
-        <scaling collision="LeftShoulderCollision" scale="12.0 12.0 3.0" />
-        <scaling collision="LeftArmCollision" scale="8.0 8.0 3.0" />
-        <scaling collision="LeftButtockCollision" scale="8.0 8.0 3.0" />
-        <scaling collision="RightShoulderCollision" scale="12.0 12.0 3.0" />
-        <scaling collision="RightArmCollision" scale="8.0 8.0 3.0" />
-        <scaling collision="RightButtockCollision" scale="8.0 8.0 3.0" />
-        <scaling collision="HeadCollision" scale="5.0 5.0 3.0" />
+       
+        <plugin name="actor_collisions" filename="libActorCollisionsPlugin.so">
+      
+        <scaling collision="LHipJoint_LeftUpLeg_collision" scale="14.0 14.0 1.5" />
+        <scaling collision="LeftUpLeg_LeftLeg_collision" scale="8.0 8.0 1.2" />
+        <scaling collision="LeftLeg_LeftFoot_collision" scale="8.0 8.0 1.2" />
+        <scaling collision="LeftFoot_LeftToeBase_collision" scale="4.0 4.0 1.2" />
+        <scaling collision="RHipJoint_RightUpLeg_collision" scale="14.0 14.0 1.5" />
+        <scaling collision="RightUpLeg_RightLeg_collision" scale="8.0 8.0 1.2" />
+        <scaling collision="RightLeg_RightFoot_collision" scale="8.0 8.0 1.2" />
+        <scaling collision="RightFoot_RightToeBase_collision" scale="4.0 4.0 1.2" />
+ 
+        <scaling collision="LowerBack_Spine_collision" scale="10.0 10.0 1.3" />
+        <scaling collision="Spine_Spine1_collision" scale="10.0 10.0 1.3" />
+ 
+        <scaling collision="Neck_Neck1_collision" scale="5.0 5.0 1.2" />
+        <scaling collision="Neck1_Head_collision" scale="8.0 8.0 1.5" />
+ 
+        <scaling collision="LeftShoulder_LeftArm_collision" scale="6.0 6.0 1.2" />
+        <scaling collision="LeftArm_LeftForeArm_collision" scale="5.0 5.0 1.2" />
+        <scaling collision="LeftForeArm_LeftHand_collision" scale="4.0 4.0 1.2" />
+        <scaling collision="RightShoulder_RightArm_collision" scale="6.0 6.0 1.2" />
+        <scaling collision="RightArm_RightForeArm_collision" scale="5.0 5.0 1.2" />
+        <scaling collision="RightForeArm_RightHand_collision" scale="4.0 4.0 1.2" />
+ 
       </plugin>
 
-
       <!-- Load the ROS Actor Plugin -->
+      <!--
      <plugin name="actor_plugin" filename="libgazebo_ros2_actor_command.so">
       <follow_mode>velocity</follow_mode>
-      <!-- Remap cmd_vel like this -->
       <vel_topic>/actor1/cmd_vel</vel_topic> 
       <path_topic>/cmd_path</path_topic>
       <animation_factor>4.0</animation_factor>
@@ -54,7 +63,68 @@
       <angular_tolerance>0.0872</angular_tolerance>
       <angular_velocity>2.5</angular_velocity>
       <default_rotation>1.57</default_rotation>
-    </plugin>
+    </plugin> -->
+    <!-- Movement: native trajectory (already confirmed conflict-free) -->
+      <script>
+      <loop>true</loop>
+      <delay_start>0.0</delay_start>
+      <auto_start>true</auto_start>
+      <trajectory id="0" type="walking">
+        <waypoint>
+          <time>0.00</time>
+          <pose>2.000 0.000 0 0 0 1.5708</pose>
+        </waypoint>
+        <waypoint>
+          <time>2</time>
+          <pose>1.732 1.000 0 0 0 2.0944</pose>
+        </waypoint>
+        <waypoint>
+          <time>4</time>
+          <pose>1.000 1.732 0 0 0 2.6180</pose>
+        </waypoint>
+        <waypoint>
+          <time>6.28</time>
+          <pose>0.000 2.000 0 0 0 3.1416</pose>
+        </waypoint>
+        <waypoint>
+          <time>8.4</time>
+          <pose>-1.000 1.732 0 0 0 -2.6180</pose>
+        </waypoint>
+        <waypoint>
+          <time>10.5</time>
+          <pose>-1.732 1.000 0 0 0 -2.0944</pose>
+        </waypoint>
+        <waypoint>
+          <time>12.56</time>
+          <pose>-2.000 0.000 0 0 0 -1.5708</pose>
+        </waypoint>
+        <waypoint>
+          <time>14.66</time>
+          <pose>-1.732 -1.000 0 0 0 -1.0472</pose>
+        </waypoint>
+        <waypoint>
+          <time>16.8</time>
+          <pose>-1.000 -1.732 0 0 0 -0.5236</pose>
+        </waypoint>
+        <waypoint>
+          <time>18.8</time>
+          <pose>0.000 -2.000 0 0 0 0.0000</pose>
+        </waypoint>
+        <waypoint>
+          <time>21</time>
+          <pose>1.000 -1.732 0 0 0 0.5236</pose>
+        </waypoint>
+        <waypoint>
+          <time>23</time>
+          <pose>1.732 -1.000 0 0 0 1.0472</pose>
+        </waypoint>
+        <waypoint>
+          <time>25.12</time>
+          <pose>2.000 0.000 0 0 0 1.5708</pose>
+        </waypoint>
+      </trajectory>
+    </script>
 
     </actor>
+
 </sdf>
