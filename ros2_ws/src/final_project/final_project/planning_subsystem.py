@@ -88,7 +88,7 @@ class PlannerNode(Node):
         self.dead_ang = math.radians(3)  # ignore ±3°
         self.smooth_fac = 0.2  # 0–1  (low-pass on ω)
         self._prev_w = 0.0  # remember last command
-        self.follow_thresh = 1.0  # m – start walking toward person
+        self.follow_thresh = 0.8  # m – start walking toward person
         self.kp_lin = 0.5  # [-]  proportional gain for range      (tuned)
         self.kp_ang = 0.7  # [-]  proportional gain for bearing    (tuned)
         self.max_lin_vel = 0.55  # [m/s] absolute speed limits

@@ -631,6 +631,9 @@ class PerceptionNode(Node):
                         "odom",  # target frame
                         timeout=Duration(nanoseconds=200000000),
                     )
+                    self.get_logger().info(
+                        f"successfully transformed local {ps_local} to {ps_global}"
+                    )
 
                 except TransformException as ex:
                     self.get_logger().warn(f"TF transform failed: {ex}")
