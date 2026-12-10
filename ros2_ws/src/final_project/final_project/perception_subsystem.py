@@ -1,8 +1,9 @@
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
+from concurrent.futures import Future, ThreadPoolExecutor
 from sensor_msgs.msg import CompressedImage, LaserScan, Image, CameraInfo
-from std_msgs.msg import Bool, Float32
+from std_msgs.msg import Bool, Float32, String
 from geometry_msgs.msg import PoseStamped
 import cv2
 import numpy as np
@@ -20,8 +21,15 @@ from rclpy.duration import Duration
 from tf2_ros import TransformException  # type: ignore[attr-defined]
 import time
 from dataclasses import dataclass
-from typing import Optional
+from typing import Optional, Sequence
 from rclpy.time import Time
+from openai import APIError
+from .vlm_target_selector import (
+    OpenAITargetSelector,
+    VLMAction,
+    VLMActionDecision,
+    serialize_action_decision,
+)
 
 
 @dataclass
@@ -153,6 +161,44 @@ class PerceptionNode(Node):
     def __init__(self):
         super().__init__("PerceptionNode")
 
+        self.declare_parameter("target_description", "I am in the green shirt")
+        self.declare_parameter("vlm_model", "gpt-4o-mini")
+        self.declare_parameter("vlm_confidence_threshold", 0.8)
+        self.declare_parameter("vlm_query_interval_sec", 2.0)
+
+        self.target_description = str(
+            self.get_parameter("target_description").value
+        )
+        self.vlm_model = str(self.get_parameter("vlm_model").value)
+        self.vlm_confidence_threshold = float(
+            self.get_parameter("vlm_confidence_threshold").value
+        )
+        self.vlm_query_interval_sec = float(
+            self.get_parameter("vlm_query_interval_sec").value
+        )
+        if not 0.0 <= self.vlm_confidence_threshold <= 1.0:
+            raise ValueError(
+                "vlm_confidence_threshold must be between 0 and 1"
+            )
+        if self.vlm_query_interval_sec <= 0.0:
+            raise ValueError(
+                "vlm_query_interval_sec must be greater than 0"
+            )
+
+        api_key = os.environ.get("AIS_OPENAI_DIRECT_V2_PROD_API_KEY")
+        if not api_key:
+            raise RuntimeError(
+                "AIS_OPENAI_DIRECT_V2_PROD_API_KEY is required "
+                "for VLM target selection"
+            )
+        self.vlm_selector = OpenAITargetSelector(api_key, self.vlm_model)
+        self.vlm_executor = ThreadPoolExecutor(
+            max_workers=1, thread_name_prefix="vlm-target-selector"
+        )
+        self._vlm_future: Optional[Future[VLMActionDecision]] = None
+        self._last_vlm_query_time = 0.0
+        self._selection_confidence = 0.0
+
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
 
@@ -254,6 +300,7 @@ class PerceptionNode(Node):
             PoseStamped, "/see/person_location", 10
         )
         self.target_status_pub = self.create_publisher(Bool, "/see/target_in_frame", 10)
+        self.vlm_action_pub = self.create_publisher(String, "/see/vlm_action", 10)
 
         self.raw_image_vis_pub = self.create_publisher(
             Image, "/see/person_detector/image_raw", 10
@@ -286,6 +333,108 @@ class PerceptionNode(Node):
         )
 
         self.get_logger().info("PerceptionNode initialized")
+
+    def _consume_vlm_result(self, candidate_ids: Sequence[int]) -> None:
+        future = self._vlm_future
+        if future is None or not future.done():
+            return
+
+        self._vlm_future = None
+        try:
+            decision = future.result()
+        except (APIError, ValueError, RuntimeError) as exc:
+            self.tracked_id = None
+            self._selection_confidence = 0.0
+            self.position_filter.reset()
+            self.distance_filter.reset()
+            self.vlm_action_pub.publish(
+                String(
+                    data=serialize_action_decision(
+                        VLMActionDecision(
+                            action=VLMAction.STOP,
+                            person_id=None,
+                            turn_degrees=None,
+                            clarification_question=None,
+                            match_confidence=0.0,
+                            reason="VLM selection failed",
+                        )
+                    )
+                )
+            )
+            self.get_logger().error(f"VLM target selection failed: {exc}")
+            return
+
+        selected_id = (
+            decision.person_id
+            if decision.action in (VLMAction.APPROACH, VLMAction.INSPECT)
+            else None
+        )
+        publish_action = True
+        if selected_id is not None and selected_id not in candidate_ids:
+            self.get_logger().warn(
+                f"VLM selected stale box ID {selected_id}; "
+                "waiting for next query"
+            )
+            selected_id = None
+            publish_action = False
+
+        if selected_id != self.tracked_id:
+            self.position_filter.reset()
+            self.distance_filter.reset()
+        self.tracked_id = selected_id
+        self._selection_confidence = decision.match_confidence
+        if publish_action:
+            self.vlm_action_pub.publish(
+                String(data=serialize_action_decision(decision))
+            )
+        if selected_id is not None:
+            self.get_logger().info(
+                f"VLM chose {decision.action.value} for box ID {selected_id} "
+                f"with confidence {decision.match_confidence:.2f}: "
+                f"{decision.reason}"
+            )
+        elif decision.action is VLMAction.STOP:
+            self.get_logger().info(
+                f"VLM chose STOP: {decision.reason}"
+            )
+
+    def _maybe_request_vlm(
+        self, frame: np.ndarray, tracks: np.ndarray, candidate_ids: Sequence[int]
+    ) -> None:
+        if not candidate_ids or self._vlm_future is not None:
+            return
+
+        now = time.monotonic()
+        if now - self._last_vlm_query_time < self.vlm_query_interval_sec:
+            return
+
+        annotated_frame = frame.copy()
+        for x1, y1, x2, y2, track_id in tracks:
+            box = tuple(map(int, (x1, y1, x2, y2)))
+            box_id = int(track_id)
+            cv2.rectangle(annotated_frame, box[:2], box[2:], (255, 180, 0), 2)
+            cv2.putText(
+                annotated_frame,
+                f"ID:{box_id}",
+                (box[0], max(20, box[1] - 10)),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.6,
+                (255, 180, 0),
+                2,
+            )
+
+        self._vlm_future = self.vlm_executor.submit(
+            self.vlm_selector.select_action,
+            annotated_frame,
+            self.target_description,
+            tuple(candidate_ids),
+            self.vlm_confidence_threshold,
+        )
+        self._last_vlm_query_time = now
+
+    def destroy_node(self):
+        self.vlm_executor.shutdown(wait=False, cancel_futures=True)
+        return super().destroy_node()
 
     def lidar_callback(self, msg: LaserScan):
         self.lidar_data = msg
@@ -426,7 +575,7 @@ class PerceptionNode(Node):
         scores = results.boxes.conf.cpu().numpy().reshape(-1, 1)
 
         # Log detected persons
-        self.get_logger().info(f"Detected {len(boxes)} persons")
+        #self.get_logger().info(f"Detected {len(boxes)} persons")
 
         if boxes.size:
             dets = np.hstack((boxes, scores)).astype(np.float64)
@@ -438,30 +587,39 @@ class PerceptionNode(Node):
 
         # Check if we've lost the target for too long
         if self.frames_without_detection > self.max_frames_without_detection:
-            self.tracked_id = None  # Reset tracked ID
-            self.position_filter.reset()  # Reset position filter
+            self.tracked_id = None
+            self.position_filter.reset()
+            self.distance_filter.reset()
 
-        # Find best track - prioritize previous tracked ID for stability
-        best = None
-        max_area = 0
+        candidate_ids = tuple(int(track[4]) for track in tracks)
+        self._consume_vlm_result(candidate_ids)
+        self._maybe_request_vlm(frame, tracks, candidate_ids)
 
-        if len(tracks) > 0:
-            for x1, y1, x2, y2, track_id in tracks:
-                area = (x2 - x1) * (y2 - y1)
+        for x1, y1, x2, y2, track_id in tracks:
+            box = tuple(map(int, (x1, y1, x2, y2)))
+            box_id = int(track_id)
+            selected = box_id == self.tracked_id
+            color = (0, 0, 255) if selected else (255, 180, 0)
+            cv2.rectangle(frame, box[:2], box[2:], color, 2)
+            cv2.putText(
+                frame,
+                f"ID:{box_id}",
+                (box[0], max(20, box[1] - 10)),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.6,
+                color,
+                2,
+            )
 
-                # If this is our currently tracked ID, prefer it
-                if self.tracked_id is not None and track_id == self.tracked_id:
-                    best = (x1, y1, x2, y2, track_id)
-                    break
-
-                # Otherwise, use largest area as before
-                if area > max_area:
-                    max_area = area
-                    best = (x1, y1, x2, y2, track_id)
-
-            # Update tracked ID to current best
-            if best is not None:
-                self.tracked_id = best[4]
+        best = next(
+            (
+                track
+                for track in tracks
+                if self.tracked_id is not None
+                and int(track[4]) == self.tracked_id
+            ),
+            None,
+        )
 
         if best is not None and self.lidar_data is not None:
             x1, y1, x2, y2, track_id = best
@@ -470,7 +628,7 @@ class PerceptionNode(Node):
             # Draw visuals - centerpoint of bbox
             center_x = int((x1 + x2) / 2)
             center_y = int((y1 + y2) / 2)
-            self.get_logger().info(f"BBox center: {center_x}, {center_y}")
+            #self.get_logger().info(f"BBox center: {center_x}, {center_y}")
 
             # Compute heading and distances.
             heading = self.compute_heading((center_x, center_y))
@@ -485,15 +643,15 @@ class PerceptionNode(Node):
                 # If distance is unknown, fallback #1 to visual depth
                 depth = self.get_depth(center_x, center_y)
                 if (not math.isinf(depth)) and (not math.isnan(depth)):
-                    self.get_logger().info(f"fallback to depth: {depth}")
+                    #self.get_logger().info(f"fallback to depth: {depth}")
                     distance = depth
 
                 else:
                     # if both distance/depth unknown, fallback #2
-                    fallback_distance = 2.0  # Default fallback distance in meters
-                    self.get_logger().warn(
-                        "Using fallback distance for position calculation"
-                    )
+                    fallback_distance = 0.5  # Default fallback distance in meters
+                    # self.get_logger().warn(
+                    #     "Using fallback distance for position calculation"
+                    # )
                     distance = fallback_distance
 
             pos_x = distance * math.cos(heading)
@@ -514,18 +672,7 @@ class PerceptionNode(Node):
                 has_confidence,
             ) = self.position_filter.get_filtered_position()
 
-            # Draw bounding box and track ID
-            cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 0, 255), 2)
             cv2.circle(frame, (center_x, center_y), 5, (0, 255, 0), -1)
-            cv2.putText(
-                frame,
-                f"ID:{int(track_id)}",
-                (x1, y1 - 10),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.6,
-                (0, 255, 255),
-                2,
-            )  # type: ignore[call-overload]
 
             # Create distance labels
             if math.isnan(filtered_distance):
@@ -623,7 +770,7 @@ class PerceptionNode(Node):
                 ps_local.pose.orientation.w = qw
 
                 try:
-                    self.get_logger().info("Waiting for transform …")
+                    #self.get_logger().info("Waiting for transform …")
 
                     # one-shot transform, waits up to 0.2 s
                     ps_global = self.tf_buffer.transform(
@@ -631,9 +778,9 @@ class PerceptionNode(Node):
                         "odom",  # target frame
                         timeout=Duration(nanoseconds=200000000),
                     )
-                    self.get_logger().info(
-                        f"successfully transformed local {ps_local} to {ps_global}"
-                    )
+                    #self.get_logger().info(
+                    #    f"successfully transformed local {ps_local} to {ps_global}"
+                    #)
 
                 except TransformException as ex:
                     self.get_logger().warn(f"TF transform failed: {ex}")
@@ -693,9 +840,9 @@ class PerceptionNode(Node):
                 )
             )
             idx = idx % len(self.lidar_data.ranges)
-            self.get_logger().info(
-                f"Angle {math.degrees(angle):.1f}° -> theta {theta} -> {idx}"
-            )
+            # self.get_logger().info(
+            #     f"Angle {math.degrees(angle):.1f}° -> theta {theta} -> {idx}"
+            # )
 
             # Ensure index is in valid range
             if idx < 0 or idx >= len(self.lidar_data.ranges):

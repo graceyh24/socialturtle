@@ -1,3 +1,4 @@
+import json
 from tf2_ros import Buffer, TransformListener, TransformException  # type: ignore[attr-defined]
 import rclpy
 from rclpy.node import Node
@@ -32,6 +33,7 @@ class PlannerNode(Node):
 
         # Internal state
         self.state = State.IDLE
+        self._manual_stop = False
         self.target_detected = False
         self.last_target_seen = self.get_clock().now().seconds_nanoseconds()[0]
         self.last_nav_time = 0.0
@@ -47,6 +49,9 @@ class PlannerNode(Node):
         )
         self.create_subscription(
             Float32, "/see/target_heading", self._target_heading_cb, 10
+        )
+        self.create_subscription(
+            String, "/see/vlm_action", self._vlm_action_cb, 10
         )
 
         # CLI inputs
@@ -88,7 +93,25 @@ class PlannerNode(Node):
         self.dead_ang = math.radians(3)  # ignore ±3°
         self.smooth_fac = 0.2  # 0–1  (low-pass on ω)
         self._prev_w = 0.0  # remember last command
-        self.follow_thresh = 0.8  # m – start walking toward person
+        self.declare_parameter("approach_follow_distance",2)
+        self.declare_parameter("inspect_follow_distance", 4)
+        self.approach_follow_distance = float(
+            self.get_parameter("approach_follow_distance").value
+        )
+        self.inspect_follow_distance = float(
+            self.get_parameter("inspect_follow_distance").value
+        )
+        if (
+            not math.isfinite(self.approach_follow_distance)
+            or not math.isfinite(self.inspect_follow_distance)
+            or self.approach_follow_distance <= 0.0
+            or self.inspect_follow_distance <= self.approach_follow_distance
+        ):
+            raise ValueError(
+                "inspect_follow_distance must be greater than "
+                "approach_follow_distance, and both must be positive"
+            )
+        self.follow_thresh = self.approach_follow_distance
         self.kp_lin = 0.5  # [-]  proportional gain for range      (tuned)
         self.kp_ang = 0.7  # [-]  proportional gain for bearing    (tuned)
         self.max_lin_vel = 0.55  # [m/s] absolute speed limits
@@ -109,11 +132,72 @@ class PlannerNode(Node):
     def _cli_cb(self, msg: String):
         if msg.data == "stop":
             self.get_logger().info("Stop command received           State = Idle")
+            self._manual_stop = True
             self.state = State.IDLE
 
         elif msg.data == "follow":
             self.get_logger().info("Follow command received         State = Following")
+            self._manual_stop = False
+            self.follow_thresh = self.approach_follow_distance
             self.state = State.FOLLOWING
+
+    def _vlm_action_cb(self, msg: String):
+        try:
+            decision = json.loads(msg.data)
+        except json.JSONDecodeError:
+            self.get_logger().error("Ignoring malformed VLM action JSON; stopping")
+            self.state = State.IDLE
+            self._prev_w = 0.0
+            self._publish_cmd_vel(0.0, 0.0)
+            return
+
+        if not isinstance(decision, dict) or not isinstance(
+            decision.get("action"), str
+        ):
+            self.get_logger().error("Ignoring malformed VLM action; stopping")
+            self.state = State.IDLE
+            self._prev_w = 0.0
+            self._publish_cmd_vel(0.0, 0.0)
+            return
+
+        action = decision["action"]
+        args = decision.get("args")
+        if not isinstance(args, dict):
+            self.get_logger().error("VLM action has no args object; stopping")
+            self.state = State.IDLE
+            self._prev_w = 0.0
+            self._publish_cmd_vel(0.0, 0.0)
+            return
+
+        if action == "STOP":
+            self.state = State.IDLE
+            self._prev_w = 0.0
+            self._publish_cmd_vel(0.0, 0.0)
+            return
+
+        if action not in ("APPROACH", "INSPECT"):
+            self.get_logger().warning(
+                f"Ignoring unsupported VLM action {action}; stopping"
+            )
+            self.state = State.IDLE
+            self._prev_w = 0.0
+            self._publish_cmd_vel(0.0, 0.0)
+            return
+        if type(args.get("id")) is not int:
+            self.get_logger().error("VLM approach/inspect action has no integer id")
+            self.state = State.IDLE
+            self._prev_w = 0.0
+            self._publish_cmd_vel(0.0, 0.0)
+            return
+        if self._manual_stop:
+            return
+
+        if action == "APPROACH":
+            self.follow_thresh = self.approach_follow_distance
+        else:
+            self.follow_thresh = self.inspect_follow_distance
+        self._prev_w = 0.0
+        self.state = State.FOLLOWING
 
     # --------------------------------------------------------------------- FSM
     def _fsm_step(self):

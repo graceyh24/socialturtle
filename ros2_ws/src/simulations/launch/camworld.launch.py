@@ -20,17 +20,30 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription
+from launch.actions import IncludeLaunchDescription, SetEnvironmentVariable
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 
 def generate_launch_description():
+    turtlebot3_share = get_package_share_directory("turtlebot3_gazebo")
     turtle_launch_dir = os.path.join(
-        get_package_share_directory("turtlebot3_gazebo"), "launch"
+        turtlebot3_share, "launch"
     )
     pkg_gazebo_ros = get_package_share_directory("gazebo_ros")
+    gazebo_model_path = os.pathsep.join(
+        path
+        for path in (
+            os.path.join(
+                get_package_share_directory("simulations"),
+                "models",
+            ),
+            os.path.join(turtlebot3_share, "models"),
+            os.environ.get("GAZEBO_MODEL_PATH", ""),
+        )
+        if path
+    )
 
     use_sim_time = LaunchConfiguration("use_sim_time", default="true")
     x_pose = LaunchConfiguration("x_pose", default="-2.0")
@@ -78,6 +91,7 @@ def generate_launch_description():
     ld = LaunchDescription()
 
     # Add the commands to the launch description
+    ld.add_action(SetEnvironmentVariable("GAZEBO_MODEL_PATH", gazebo_model_path))
     ld.add_action(gzserver_cmd)
     ld.add_action(gzclient_cmd)
     ld.add_action(robot_state_publisher_cmd)

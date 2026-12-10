@@ -3,10 +3,12 @@
     <actor name="actor1">
       <pose>0 0 0 0 0 0</pose>
       <skin>
-        <filename>model://actor/meshes/walk.dae</filename>
+        <filename>model://actor/meshes/stand.dae</filename>
         <scale>1.0</scale>
       </skin>
 
+      <!-- Keep the actor in its standing pose without an animation. -->
+      <!--
       <animation name="walking">
       <filename>model://actor/meshes/walk.dae</filename>
       <scale>1.0</scale>
@@ -18,6 +20,7 @@
       <scale>1.0</scale>
       <interpolate_x>true</interpolate_x>
     </animation>
+      -->
 
       <!-- Without this, the actor has no collision geometry at all — LIDAR
            rays and contact sensors pass straight through it as if it
@@ -64,7 +67,7 @@
       <angular_velocity>2.5</angular_velocity>
       <default_rotation>1.57</default_rotation>
     </plugin> -->
-    <!-- Movement: native trajectory (already confirmed conflict-free) -->
+      <!--
       <script>
       <loop>true</loop>
       <delay_start>0.0</delay_start>
@@ -124,6 +127,7 @@
         </waypoint>
       </trajectory>
     </script>
+      -->
 
     </actor>
 
