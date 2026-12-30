@@ -7,6 +7,7 @@ Terminal dashboard / teleop for the person‑follower stack
 
 from tf2_ros import Buffer, TransformListener, TransformException  # type: ignore[attr-defined]
 import curses, math, rclpy, threading, time
+import textwrap
 from rclpy.node import Node
 from geometry_msgs.msg import Pose2D, PoseStamped
 from std_msgs.msg import UInt8, String, Float32
@@ -14,7 +15,10 @@ from visualization_msgs.msg import Marker
 from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
 from rclpy.executors import MultiThreadedExecutor
 
-_STATES = {0: "IDLE", 1: "FOLLOWING"}
+_STATES = {
+    0: "IDLE", 1: "FOLLOWING", 2: "EXPLORING", 3: "INSPECTING",
+    4: "APPROACHING", 5: "SETTLING",
+}
 
 
 class Dashboard(Node):
@@ -23,6 +27,7 @@ class Dashboard(Node):
 
         self.stdscr = stdscr
         self.state = 0
+        self.clarification_prompt = ""
         self.target_x = 0.0  # float("nan")
         self.target_y = 0.0  # float("nan")
         self.map_x = 0.0  # Position in map frame
@@ -57,6 +62,10 @@ class Dashboard(Node):
             Float32, "/see/target_heading", self._target_heading_cb, 10
         )
 
+        self.create_subscription(
+            String, "/see/clarification_prompt", self._clarification_cb,
+            QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL),
+        )
         self.cmd_pub = self.create_publisher(String, "/think/ctrl_cmd", 10)
         self.marker_pub = self.create_publisher(Marker, "/person_marker", 10)
 
@@ -68,6 +77,9 @@ class Dashboard(Node):
 
         self.target_distance = 0.0
         self.target_heading = 0.0
+
+    def _clarification_cb(self, msg: String):
+        self.clarification_prompt = msg.data
 
     def _state_cb(self, msg):
         self.state = msg.data
@@ -105,6 +117,10 @@ class Dashboard(Node):
                 self.cmd_pub.publish(String(data="stop"))
             elif key == ord("f"):  # resume following
                 self.cmd_pub.publish(String(data="follow"))
+            elif key == ord("e"):
+                self.cmd_pub.publish(String(data="explore"))
+            elif key == ord("r"):
+                self.cmd_pub.publish(String(data="retry_clarification"))
 
     # ------------------ Screen refresh -----------------
     def draw(self):
@@ -127,7 +143,9 @@ class Dashboard(Node):
             f"Bearing: {math.degrees(self.target_heading):5.1f}°",
         )
         put(7, 0, f"Last Command: {_STATES.get(self.last_command,'-')}")
-        put(8, 0, "[s] Idle   [f] Follow")
+        put(8, 0, "[s] Idle   [f] Follow   [e] Explore")
+        for line, text in enumerate(textwrap.wrap(self.clarification_prompt, max(1, w - 1)), 10):
+            put(line, 0, text)
 
         self.stdscr.refresh()
 

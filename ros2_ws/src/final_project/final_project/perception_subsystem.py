@@ -1,13 +1,16 @@
 import rclpy
+from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 from concurrent.futures import Future, ThreadPoolExecutor
+from queue import Empty
 from sensor_msgs.msg import CompressedImage, LaserScan, Image, CameraInfo
-from std_msgs.msg import Bool, Float32, String
+from std_msgs.msg import Bool, Float32, Int64, String
 from geometry_msgs.msg import PoseStamped
 import cv2
 import numpy as np
 import array
+import json
 import math
 import os
 from ultralytics import YOLO
@@ -17,13 +20,18 @@ from tf2_ros import Buffer, TransformListener
 import tf2_geometry_msgs  # <- comes with tf2_ros package
 from tf_transformations import quaternion_from_euler
 from collections import deque
-from rclpy.duration import Duration
 from tf2_ros import TransformException  # type: ignore[attr-defined]
 import time
 from dataclasses import dataclass
 from typing import Optional, Sequence
 from rclpy.time import Time
 from openai import APIError
+from .coverage_perception import CoveragePerception, map_qos
+from .inspection import upper_body_cropped
+from .transcribe_target import (
+    DEFAULT_DEVICE, DEFAULT_SECONDS, DEFAULT_MODEL, MicrophoneTranscriber,
+)
+from .voice_listener import DEFAULT_WAKE_PHRASE, VoiceListener, command_was_cut_off
 from .vlm_target_selector import (
     OpenAITargetSelector,
     VLMAction,
@@ -161,9 +169,9 @@ class PerceptionNode(Node):
     def __init__(self):
         super().__init__("PerceptionNode")
 
-        self.declare_parameter("target_description", "I am in the green shirt")
+        self.declare_parameter("target_description", "")
         self.declare_parameter("vlm_model", "gpt-4o-mini")
-        self.declare_parameter("vlm_confidence_threshold", 0.8)
+        self.declare_parameter("vlm_confidence_threshold", 0.7)
         self.declare_parameter("vlm_query_interval_sec", 2.0)
 
         self.target_description = str(
@@ -196,11 +204,48 @@ class PerceptionNode(Node):
             max_workers=1, thread_name_prefix="vlm-target-selector"
         )
         self._vlm_future: Optional[Future[VLMActionDecision]] = None
+        self._ready_since_ns = 0
+        self._active_motion = None
+        self._requested_candidate_ids = frozenset()
         self._last_vlm_query_time = 0.0
         self._selection_confidence = 0.0
+        self._search_end_status = None
+        self._unsearched_cells_at_stop = None
+        self._last_empty_request = None
+        self._manual_stop = False
+        self._clarification_question = None
+        self._voice_recording = False
+        self._voice_ready = False
+        self._transcriber = MicrophoneTranscriber(
+            self.declare_parameter("clarification_mic_device", DEFAULT_DEVICE).value,
+            self.declare_parameter("clarification_record_seconds", DEFAULT_SECONDS).value,
+            self.declare_parameter("clarification_whisper_model", DEFAULT_MODEL).value,
+        )
+        self._voice = VoiceListener(
+            self._transcriber, self.declare_parameter("wake_phrase", DEFAULT_WAKE_PHRASE).value
+        )
+        self.clarification_pub = self.create_publisher(
+            String, "/see/clarification_prompt", map_qos()
+        )
+        self.create_subscription(String, "/think/explore_status", self._explore_status_cb, map_qos())
+        self.create_subscription(Int64, "/think/decision_ready_since", self._decision_ready_cb, 1)
+        self.create_subscription(String, "/think/motion_result", self._motion_result_cb, 10)
+        self.create_subscription(String, "/think/ctrl_cmd", self._clarification_control_cb, 10)
+        self.create_timer(
+            0.1, self._consume_voice_events, clock=Clock(clock_type=ClockType.STEADY_TIME)
+        )
 
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
+        self.coverage = None
+        if self.declare_parameter("explore_enabled", False).value:
+            self.coverage = CoveragePerception(
+                self,
+                self.declare_parameter("explore_view_range", 3.0).value,
+                math.radians(self.declare_parameter("explore_fov_degrees", 60.0).value),
+                self.declare_parameter("explore_base_frame", "base_footprint").value,
+                self.declare_parameter("explore_camera_frame", "camera_link").value,
+            )
 
         device = "cuda:0" if torch.cuda.is_available() else "cpu"
         self.get_logger().info(f"Loading YOLO detector on device: {device}")
@@ -287,7 +332,7 @@ class PerceptionNode(Node):
             CompressedImage,
             "/camera/color/image_raw/compressed",
             self.image_callback,
-            10,
+            QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT),
         )
         self.create_subscription(LaserScan, "/scan", self.lidar_callback, 10)
 
@@ -333,6 +378,192 @@ class PerceptionNode(Node):
         )
 
         self.get_logger().info("PerceptionNode initialized")
+        if self._voice.wake_phrase:
+            self._voice.start()
+
+    def _explore_status_cb(self, msg: String):
+        try:
+            report = json.loads(msg.data)
+            status = report["status"]
+        except (ValueError, KeyError, TypeError):
+            return
+        self._search_end_status = status if status in ("complete", "no_safe_viewpoint") else None
+        self._unsearched_cells_at_stop = report.get("unsearched_cells")
+        if status in ("goal_canceled", "interrupted", "map_changed"):
+            self._last_empty_request = None
+
+    def _cancel_vlm_request(self):
+        if self._vlm_future is not None:
+            self._vlm_future.cancel()
+            self._vlm_future = None
+            self._last_empty_request = None
+
+    def _decision_ready_cb(self, msg: Int64):
+        if msg.data != self._ready_since_ns:
+            self._cancel_vlm_request()
+            self._ready_since_ns = msg.data
+
+    def _motion_result_cb(self, msg: String):
+        try:
+            result = json.loads(msg.data)
+            motion_id, status = result["motion_id"], result["status"]
+        except (ValueError, KeyError, TypeError):
+            return
+        if self._active_motion is None or self._active_motion != motion_id:
+            return
+        self._active_motion = None
+        self._ready_since_ns = 0
+        self._last_empty_request = None
+        self._last_vlm_query_time = 0.0
+        if status == "arrived":
+            self._finish_target_session("Search successful. Found the target and reached the approach distance.")
+        elif status == "failed":
+            self._finish_target_session(result.get("reason") or "Could not complete the motion.")
+        else:
+            self._clear_tracking()
+
+    def _clarification_control_cb(self, msg: String):
+        if msg.data in ("stop", "follow", "explore"):
+            self._cancel_vlm_request()
+            self._ready_since_ns = 0
+        if msg.data == "stop":
+            self._manual_stop = True
+            self._clarification_question = None
+            self._voice_recording = False
+            self._voice.cancel()
+            self.clarification_pub.publish(String())
+        elif msg.data in ("follow", "explore"):
+            self._manual_stop = False
+            self._last_empty_request = None
+            if self._clarification_question is None and self._voice_recording:
+                self._voice.cancel()
+                self._voice_recording = False
+        elif msg.data == "retry_clarification" and self._clarification_question:
+            self._start_clarification_recording()
+
+    def _start_clarification_recording(self):
+        if self._voice_recording:
+            return
+        self._voice_recording = True
+        question = self._clarification_question
+        self.get_logger().info(f"Clarification question: {question}")
+        self.clarification_pub.publish(String(data=f"{question} Preparing microphone…"))
+        self._voice.request_reply()
+
+    def _consume_voice_events(self):
+        while True:
+            try:
+                event = self._voice.events.get_nowait()
+            except Empty:
+                return
+            if event.token == self._voice.token:
+                self._handle_voice_event(event)
+
+    def _handle_voice_event(self, event):
+        question = self._clarification_question
+        seconds = self._transcriber.seconds
+        if event.kind == "ready":
+            if self._voice.wake_phrase and not self._voice_ready:
+                self._voice_ready = True
+                self.clarification_pub.publish(
+                    String(data=f'Listening for "{self._voice.wake_phrase}".')
+                )
+        elif event.kind == "wake" and question is None:
+            self._voice_recording = True
+            self._cancel_vlm_request()
+            self._active_motion = None
+            self._ready_since_ns = 0
+            decision = VLMActionDecision(
+                action=VLMAction.STOP, person_id=None, clarification_question=None,
+                match_confidence=0.0, reason="Waiting for a new spoken target description",
+            )
+            self.vlm_action_pub.publish(String(data=serialize_action_decision(decision)))
+            self._clear_tracking()
+            self.clarification_pub.publish(
+                String(data=f"Speak your new target description now ({seconds:g} seconds).")
+            )
+        elif event.kind == "reply_listening" and question:
+            self.clarification_pub.publish(String(data=f"{question} Speak now ({seconds:g} seconds)."))
+        elif event.kind in ("error", "reply_error", "command_error"):
+            self.get_logger().error(f"Voice input failed: {event.text}")
+            self._voice_recording = False
+            if event.kind == "error":
+                self._voice_ready = False
+            if question:
+                retry = f"{question} Press r to retry."
+            elif event.kind == "command_error":
+                retry = f'Say "{self._voice.wake_phrase}" to retry.'
+            else:
+                retry = "Check the input device."
+            self.clarification_pub.publish(String(data=f"Microphone error: {event.text}. {retry}"))
+        elif event.kind == "reply" and question:
+            self._voice_recording = False
+            if not event.text:
+                self.clarification_pub.publish(
+                    String(data=f"{question} No speech heard. Press r to retry.")
+                )
+                return
+            self._apply_spoken_description(
+                f"{self.target_description}\nClarification: {question} User replied: {event.text}",
+                event.text,
+            )
+            self._voice.cancel()
+        elif event.kind == "command" and question is None:
+            self._voice_recording = False
+            if command_was_cut_off(event.text):
+                self.clarification_pub.publish(String(data=(
+                    f'Command cut off. Say "{self._voice.wake_phrase}" again, '
+                    'then give a short description after the prompt.'
+                )))
+            elif event.text.strip():
+                self._apply_spoken_description(event.text, event.text)
+            else:
+                self.clarification_pub.publish(
+                    String(data=f'No command heard. Say "{self._voice.wake_phrase}" to retry.')
+                )
+
+    def _clear_tracking(self):
+        self.tracked_id = None
+        self._selection_confidence = 0.0
+        self.position_filter.reset()
+        self.distance_filter.reset()
+        self.target_status_pub.publish(Bool(data=False))
+
+    def _apply_spoken_description(self, description, transcript):
+        self._ready_since_ns = 0
+        self.vlm_action_pub.publish(String(data=serialize_action_decision(
+            VLMActionDecision(VLMAction.STOP, None, None, 0.0, "Received spoken description")
+        )))
+        self.target_description = description
+        self._clarification_question = None
+        self._last_empty_request = None
+        self._last_vlm_query_time = 0.0
+        self._search_end_status = None
+        self._clear_tracking()
+        if self.coverage:
+            self.coverage.restart_search()
+        self.clarification_pub.publish(String(data=f"Heard: {transcript}"))
+        self.get_logger().info(f"Heard: {transcript}")
+
+    def _report_no_match(self):
+        if self.coverage is None:
+            message = "No match found in the current camera view."
+        elif self._search_end_status == "no_safe_viewpoint":
+            message = "No match found in the viewpoints I could search."
+            remaining = self._unsearched_cells_at_stop
+            if type(remaining) is int and remaining > 0:
+                message += f" {remaining} map cells are still unseen."
+        else:
+            message = "I finished searching the room and found no match."
+        self._finish_target_session(message)
+
+    def _finish_target_session(self, message):
+        self.target_description = ""
+        self._clear_tracking()
+        if self._voice.wake_phrase:
+            message += f' Listening for "{self._voice.wake_phrase}".'
+        self.clarification_pub.publish(String(data=message))
+        self.get_logger().info(message)
 
     def _consume_vlm_result(self, candidate_ids: Sequence[int]) -> None:
         future = self._vlm_future
@@ -340,9 +571,12 @@ class PerceptionNode(Node):
             return
 
         self._vlm_future = None
+        if self._manual_stop:
+            return
         try:
             decision = future.result()
         except (APIError, ValueError, RuntimeError) as exc:
+            self._last_empty_request = None
             self.tracked_id = None
             self._selection_confidence = 0.0
             self.position_filter.reset()
@@ -353,7 +587,6 @@ class PerceptionNode(Node):
                         VLMActionDecision(
                             action=VLMAction.STOP,
                             person_id=None,
-                            turn_degrees=None,
                             clarification_question=None,
                             match_confidence=0.0,
                             reason="VLM selection failed",
@@ -370,13 +603,33 @@ class PerceptionNode(Node):
             else None
         )
         publish_action = True
+        search_exhausted = False
+        summary = self.coverage.current_summary() if self.coverage else None
+        if decision.action is VLMAction.EXPLORE_ROOM:
+            publish_action = bool(
+                summary and summary["unsearched_cells"] and not self._search_end_status
+            )
+            if not publish_action:
+                self._last_empty_request = None
+        elif decision.action is VLMAction.ASK_CLARIFICATION:
+            if any(person_id not in candidate_ids for person_id in decision.matching_ids):
+                return
+        elif decision.action is VLMAction.STOP:
+            search_exhausted = self.coverage is None or bool(self._search_end_status) or (
+                summary is not None and summary["unsearched_cells"] == 0
+            )
+            if search_exhausted and set(candidate_ids) - self._requested_candidate_ids:
+                return
+            if not search_exhausted and (not candidate_ids or summary is not None):
+                return
         if selected_id is not None and selected_id not in candidate_ids:
-            self.get_logger().warn(
+            self.get_logger().debug(
                 f"VLM selected stale box ID {selected_id}; "
                 "waiting for next query"
             )
             selected_id = None
             publish_action = False
+            self._last_vlm_query_time = 0.0
 
         if selected_id != self.tracked_id:
             self.position_filter.reset()
@@ -384,24 +637,46 @@ class PerceptionNode(Node):
         self.tracked_id = selected_id
         self._selection_confidence = decision.match_confidence
         if publish_action:
+            motion_id = None
+            if decision.action in (VLMAction.APPROACH, VLMAction.INSPECT, VLMAction.EXPLORE_ROOM):
+                motion_id = time.monotonic_ns()
+                self._active_motion = motion_id
             self.vlm_action_pub.publish(
-                String(data=serialize_action_decision(decision))
+                String(data=serialize_action_decision(decision, motion_id))
             )
-        if selected_id is not None:
+        if decision.action is VLMAction.ASK_CLARIFICATION:
+            self._clarification_question = decision.clarification_question
+            self._start_clarification_recording()
+        elif selected_id is not None:
+            detail = ""
+            if decision.action is VLMAction.INSPECT:
+                direction = "back up for framing, " if decision.retreat_for_framing else ""
+                detail = f"({direction}stand-off {decision.inspection_distance_m:.2f} m) "
             self.get_logger().info(
                 f"VLM chose {decision.action.value} for box ID {selected_id} "
-                f"with confidence {decision.match_confidence:.2f}: "
+                f"{detail}with confidence {decision.match_confidence:.2f}: "
                 f"{decision.reason}"
             )
-        elif decision.action is VLMAction.STOP:
-            self.get_logger().info(
-                f"VLM chose STOP: {decision.reason}"
-            )
+        elif decision.action is VLMAction.STOP and publish_action:
+            if search_exhausted:
+                self._report_no_match()
+            else:
+                self.get_logger().info(f"VLM chose STOP: {decision.reason}")
 
     def _maybe_request_vlm(
         self, frame: np.ndarray, tracks: np.ndarray, candidate_ids: Sequence[int]
     ) -> None:
-        if not candidate_ids or self._vlm_future is not None:
+        if (not self.target_description.strip() or self._manual_stop or self._vlm_future is not None
+                or self._active_motion is not None
+                or self._clarification_question is not None or self._voice_recording):
+            return
+        coverage = self.coverage.current_summary() if self.coverage else None
+        if not candidate_ids and self.coverage and coverage is None and not self._search_end_status:
+            return
+        empty_context = (bool(coverage and coverage["unsearched_cells"]), self._search_end_status)
+        if candidate_ids:
+            self._last_empty_request = None
+        elif empty_context == self._last_empty_request:
             return
 
         now = time.monotonic()
@@ -409,9 +684,20 @@ class PerceptionNode(Node):
             return
 
         annotated_frame = frame.copy()
+        candidate_distances = {}
+        cropped_ids = []
         for x1, y1, x2, y2, track_id in tracks:
             box = tuple(map(int, (x1, y1, x2, y2)))
             box_id = int(track_id)
+            center = ((x1 + x2) / 2, (y1 + y2) / 2)
+            cropped = upper_body_cropped(y1, y2, frame.shape[0])
+            if cropped:
+                cropped_ids.append(box_id)
+            distance = self.get_depth(*map(int, center)) if cropped else float("nan")
+            if not math.isfinite(distance):
+                distance = self.get_lidar_distance(self.compute_heading(center), log=False)
+            if math.isfinite(distance) and distance > 0:
+                candidate_distances[box_id] = round(distance, 2)
             cv2.rectangle(annotated_frame, box[:2], box[2:], (255, 180, 0), 2)
             cv2.putText(
                 annotated_frame,
@@ -429,10 +715,18 @@ class PerceptionNode(Node):
             self.target_description,
             tuple(candidate_ids),
             self.vlm_confidence_threshold,
+            coverage,
+            bool(self._search_end_status),
+            candidate_distances,
+            tuple(cropped_ids),
         )
+        self._requested_candidate_ids = frozenset(candidate_ids)
+        if not candidate_ids:
+            self._last_empty_request = empty_context
         self._last_vlm_query_time = now
 
     def destroy_node(self):
+        self._voice.close()
         self.vlm_executor.shutdown(wait=False, cancel_futures=True)
         return super().destroy_node()
 
@@ -517,22 +811,25 @@ class PerceptionNode(Node):
         return theta_l
 
     def get_depth(self, x, y):
-        if self.depth_data is None:
+        image = self.depth_data
+        if image is None or not (0 <= x < image.width and 0 <= y < image.height):
             return float("nan")
-
-        # Reshape raw buffer into (height, width) float32 array
-        depth_arr = np.frombuffer(self.depth_data.data, dtype=np.float32).reshape(
-            self.depth_data.height, self.depth_data.width
+        encoding = {"32FC1": ("f4", 1.0), "16UC1": ("u2", 0.001)}.get(image.encoding)
+        if encoding is None:
+            return float("nan")
+        code, scale = encoding
+        dtype = np.dtype((">" if image.is_bigendian else "<") + code)
+        if image.step < image.width * dtype.itemsize or len(image.data) < image.step * image.height:
+            return float("nan")
+        depths = np.ndarray(
+            (image.height, image.width), dtype=dtype, buffer=image.data,
+            strides=(image.step, dtype.itemsize),
         )
-
-        if not (0 <= x < self.depth_data.width and 0 <= y < self.depth_data.height):
-            self.get_logger().error(
-                f"({x},{y}) out of bounds for {self.depth_data.width}x{self.depth_data.height}"
-            )
+        patch = depths[max(0, y - 2):y + 3, max(0, x - 2):x + 3]
+        valid = patch[np.isfinite(patch) & (patch > 0)]
+        if valid.size < (patch.size + 1) // 2:
             return float("nan")
-
-        depth = float(depth_arr[y, x])  # note: row=y, col=x
-        return depth
+        return float(np.median(valid)) * scale
 
     def image_callback(self, msg: Image):
         # Process only every Nth frame to reduce CPU load; skipped frames
@@ -556,6 +853,8 @@ class PerceptionNode(Node):
             self.get_logger().warn("Failed to convert incoming image; skipping frame")
             return
 
+        if self.coverage is not None:
+            self.coverage.observe(msg.header.stamp)
         t_decode = time.time()
 
         # Run YOLO detection — classes=[person_class_idx] filters at the
@@ -577,23 +876,25 @@ class PerceptionNode(Node):
         # Log detected persons
         #self.get_logger().info(f"Detected {len(boxes)} persons")
 
+        dets = np.hstack((boxes, scores)).astype(np.float64)
+        tracks = self.tracker.update(dets)  # type: ignore[arg-type]
         if boxes.size:
-            dets = np.hstack((boxes, scores)).astype(np.float64)
-            tracks = self.tracker.update(dets)  # type: ignore[arg-type]
             self.frames_without_detection = 0  # Reset counter when we have detections
         else:
-            tracks = np.empty((0, 5))
             self.frames_without_detection += 1
 
         # Check if we've lost the target for too long
-        if self.frames_without_detection > self.max_frames_without_detection:
+        if (self._active_motion is None
+                and self.frames_without_detection > self.max_frames_without_detection):
             self.tracked_id = None
             self.position_filter.reset()
             self.distance_filter.reset()
 
         candidate_ids = tuple(int(track[4]) for track in tracks)
-        self._consume_vlm_result(candidate_ids)
-        self._maybe_request_vlm(frame, tracks, candidate_ids)
+        frame_ns = Time.from_msg(msg.header.stamp).nanoseconds
+        if self._ready_since_ns and frame_ns >= self._ready_since_ns and self._active_motion is None:
+            self._consume_vlm_result(candidate_ids)
+            self._maybe_request_vlm(frame, tracks, candidate_ids)
 
         for x1, y1, x2, y2, track_id in tracks:
             box = tuple(map(int, (x1, y1, x2, y2)))
@@ -621,7 +922,7 @@ class PerceptionNode(Node):
             None,
         )
 
-        if best is not None and self.lidar_data is not None:
+        if best is not None:
             x1, y1, x2, y2, track_id = best
             x1, y1, x2, y2 = map(int, [x1, y1, x2, y2])
 
@@ -633,26 +934,25 @@ class PerceptionNode(Node):
             # Compute heading and distances.
             heading = self.compute_heading((center_x, center_y))
             distance = self.get_lidar_distance(heading)
+            if upper_body_cropped(y1, y2, frame.shape[0]):
+                depth = self.get_depth(center_x, center_y)
+                if math.isfinite(depth):
+                    distance = min(depth, distance) if math.isfinite(distance) else depth
 
             # Calculate position in robot frame
-            if not math.isnan(distance):
+            if math.isfinite(distance) and distance > 0:
                 # smooth distance
                 distance = self.distance_filter.update(distance + 0.1)
 
             else:
                 # If distance is unknown, fallback #1 to visual depth
                 depth = self.get_depth(center_x, center_y)
-                if (not math.isinf(depth)) and (not math.isnan(depth)):
+                if math.isfinite(depth) and depth > 0:
                     #self.get_logger().info(f"fallback to depth: {depth}")
                     distance = depth
 
                 else:
-                    # if both distance/depth unknown, fallback #2
-                    fallback_distance = 0.5  # Default fallback distance in meters
-                    # self.get_logger().warn(
-                    #     "Using fallback distance for position calculation"
-                    # )
-                    distance = fallback_distance
+                    distance = float("nan")
 
             pos_x = distance * math.cos(heading)
             pos_y = distance * math.sin(heading)
@@ -776,14 +1076,13 @@ class PerceptionNode(Node):
                     ps_global = self.tf_buffer.transform(
                         ps_local,  # PoseStamped in base_link
                         "odom",  # target frame
-                        timeout=Duration(nanoseconds=200000000),
                     )
                     #self.get_logger().info(
                     #    f"successfully transformed local {ps_local} to {ps_global}"
                     #)
 
                 except TransformException as ex:
-                    self.get_logger().warn(f"TF transform failed: {ex}")
+                    self.get_logger().debug(f"TF transform failed: {ex}")
                     ps_global = ps_local
                 t_after_tf = time.time()
                 self.person_loc_pub.publish(ps_global)
@@ -795,13 +1094,21 @@ class PerceptionNode(Node):
         # Publish status and visualization
         self.target_status_pub.publish(self.target_msg)
         t_before_encode = time.time()
-        raw_out_msg = self._cv2_to_imgmsg(frame)
+        raw_out_msg = (
+            self._cv2_to_imgmsg(frame)
+            if self.raw_image_vis_pub.get_subscription_count() else None
+        )
         t_after_raw_encode = time.time()
-        compressed_out_msg = self._cv2_to_compressed_imgmsg(frame)
+        compressed_out_msg = (
+            self._cv2_to_compressed_imgmsg(frame)
+            if self.compressed_image_vis_pub.get_subscription_count() else None
+        )
         t_after_compressed_encode = time.time()
-        self.raw_image_vis_pub.publish(raw_out_msg)
+        if raw_out_msg is not None:
+            self.raw_image_vis_pub.publish(raw_out_msg)
         t_after_raw_publish = time.time()
-        self.compressed_image_vis_pub.publish(compressed_out_msg)
+        if compressed_out_msg is not None:
+            self.compressed_image_vis_pub.publish(compressed_out_msg)
         t_after_compressed_publish = time.time()
 
         t_end = time.time()
@@ -826,7 +1133,7 @@ class PerceptionNode(Node):
             )
         self._last_callback_end = time.time()
 
-    def get_lidar_distance(self, angle):
+    def get_lidar_distance(self, angle, *, log=True):
         if self.lidar_data is None:
             # No LiDAR scan received yet
             return float("nan")
@@ -855,26 +1162,18 @@ class PerceptionNode(Node):
             start_idx = max(0, idx - 20)
             end_idx = min(len(self.lidar_data.ranges), idx + 20)
             rngs = self.lidar_data.ranges[start_idx:end_idx]
-            # Filter out inf/nan values
-            valid_ranges = [r for r in rngs if not math.isinf(r) and not math.isnan(r)]
-
-            # Check if we have any valid ranges
+            valid_ranges = [
+                r for r in rngs
+                if math.isfinite(r) and self.lidar_data.range_min <= r <= self.lidar_data.range_max
+            ]
             if not valid_ranges:
-                self.get_logger().info(
-                    f"No valid ranges at angle {math.degrees(angle):.1f}°"
-                )
-                self.get_logger().info(
-                    f"fullscan looking for {start_idx} to {end_idx} : {', '.join(f'{r:.2f}' for r in self.lidar_data.ranges)}°"
-                )
                 return float("nan")
 
-            # Return minimum valid range
             min_distance = min(valid_ranges)
-
-            # Debug log the calculated distance
-            self.get_logger().info(
-                f"Lidar distance at {math.degrees(angle):.1f}°: {min_distance:.2f}m"
-            )
+            if log:
+                self.get_logger().debug(
+                    f"Lidar distance at {math.degrees(angle):.1f}°: {min_distance:.2f}m"
+                )
             return min_distance
         except Exception as e:
             self.get_logger().error(f"Error calculating lidar distance: {str(e)}")
@@ -890,7 +1189,7 @@ def main(args=None):
         pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
 
 if __name__ == "__main__":
